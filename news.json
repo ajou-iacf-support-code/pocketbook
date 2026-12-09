@@ -1,0 +1,469 @@
+{
+ "updated": "2026-12-09T20:03+09:00",
+ "sources": {
+  "ajou": {
+   "name": "아주대 산단 공지",
+   "group": "ajou",
+   "ok": false,
+   "count": 0,
+   "note": "HTTPSConnectionPool(host='www.ajou.ac.kr', port=443): Max retries exceeded with url: /iacf/info/notice.do?mode=list&articleLimit=20&article.offset=0 (Caused by ConnectTimeoutError(<HTTPSConnection(hos",
+   "home": "https://www.ajou.ac.kr/iacf/info/notice.do"
+  },
+  "moe": {
+   "name": "교육부",
+   "group": "gen",
+   "ok": true,
+   "count": 10,
+   "note": "",
+   "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe"
+  },
+  "msit": {
+   "name": "과기정통부",
+   "group": "gen",
+   "ok": true,
+   "count": 10,
+   "note": "",
+   "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307"
+  },
+  "nrf": {
+   "name": "한국연구재단",
+   "group": "gen",
+   "ok": true,
+   "count": 30,
+   "note": "뉴스 검색(언론 보도)으로 수집",
+   "home": "https://www.nrf.re.kr"
+  }
+ },
+ "items": [
+  {
+   "t": "2027년 첨단산업 특성화대학 재정지원 사업 공고 안내",
+   "u": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
+   "d": "2026-12-09",
+   "pin": false,
+   "src": "moe",
+   "g": "gen"
+  },
+  {
+   "t": "정시 합격 예측서비스(EBSi) 실시, 나에게 맞는 대입 전략을 무료로 지원한다",
+   "u": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
+   "d": "2026-12-09",
+   "pin": false,
+   "src": "moe",
+   "g": "gen"
+  },
+  {
+   "t": "해외 한국어반 3,133개교 개설,전 세계 교실에서 배우는 한국어",
+   "u": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
+   "d": "2026-12-09",
+   "pin": false,
+   "src": "moe",
+   "g": "gen"
+  },
+  {
+   "t": "2027년 첨단산업·청년도약 인재양성 부트캠프 운영계획 공고 안내",
+   "u": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
+   "d": "2026-12-08",
+   "pin": false,
+   "src": "moe",
+   "g": "gen"
+  },
+  {
+   "t": "2026 보육사업 발전 유공자 포상식 개최",
+   "u": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
+   "d": "2026-12-08",
+   "pin": false,
+   "src": "moe",
+   "g": "gen"
+  },
+  {
+   "t": "인공지능 “진로쌤”으로 더 촘촘해지는 학교 진로·학업설계 상담",
+   "u": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
+   "d": "2026-12-08",
+   "pin": false,
+   "src": "moe",
+   "g": "gen"
+  },
+  {
+   "t": "기업의 문제를 직업계고 학생들이 해결하다",
+   "u": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
+   "d": "2026-12-08",
+   "pin": false,
+   "src": "moe",
+   "g": "gen"
+  },
+  {
+   "t": "학교 안전 강화 방안 발표",
+   "u": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
+   "d": "2026-12-07",
+   "pin": false,
+   "src": "moe",
+   "g": "gen"
+  },
+  {
+   "t": "2026 초.중등 진로교육 현황조사 결과 발표",
+   "u": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
+   "d": "2026-12-07",
+   "pin": false,
+   "src": "moe",
+   "g": "gen"
+  },
+  {
+   "t": "교육부 장관 직무대행-경찰청장 학교 현장 안전점검 실시 및 간담회 개최",
+   "u": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
+   "d": "2026-12-07",
+   "pin": false,
+   "src": "moe",
+   "g": "gen"
+  },
+  {
+   "t": "상세보기",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188073",
+   "d": "",
+   "pin": false,
+   "src": "msit",
+   "g": "gen"
+  },
+  {
+   "t": "상세보기",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188072",
+   "d": "",
+   "pin": false,
+   "src": "msit",
+   "g": "gen"
+  },
+  {
+   "t": "상세보기",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188066",
+   "d": "",
+   "pin": false,
+   "src": "msit",
+   "g": "gen"
+  },
+  {
+   "t": "상세보기",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188069",
+   "d": "",
+   "pin": false,
+   "src": "msit",
+   "g": "gen"
+  },
+  {
+   "t": "상세보기",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188068",
+   "d": "",
+   "pin": false,
+   "src": "msit",
+   "g": "gen"
+  },
+  {
+   "t": "상세보기",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188065",
+   "d": "",
+   "pin": false,
+   "src": "msit",
+   "g": "gen"
+  },
+  {
+   "t": "상세보기",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188063",
+   "d": "",
+   "pin": false,
+   "src": "msit",
+   "g": "gen"
+  },
+  {
+   "t": "상세보기",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188067",
+   "d": "",
+   "pin": false,
+   "src": "msit",
+   "g": "gen"
+  },
+  {
+   "t": "상세보기",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188064",
+   "d": "",
+   "pin": false,
+   "src": "msit",
+   "g": "gen"
+  },
+  {
+   "t": "상세보기",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188060",
+   "d": "",
+   "pin": false,
+   "src": "msit",
+   "g": "gen"
+  },
+  {
+   "t": "한국연구재단, 정책자문위원회 15명으로 확대",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1wQXBBRzlRSWNtMEdfY1JJSHZfallvMk1BWFhsY0V0TnJmTlg3WjZVYXVlODRtc2xrSVdQWVhweFFJbHRmaXdXSENtQUFLd1VvMWNPUGQzVmIxLWhzQzN2Q3pmeF93WGRFUFVJ?oc=5",
+   "d": "2026-12-06",
+   "pin": false,
+   "via": "BBS 불교방송",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "한국연구재단, 정책자문위원 4명 신규 위촉…11명에서 15명으로",
+   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBGeGNNbHY3bzFZLTBjUXlVOHQxeHRvT0V5a2VzQTBUSTgxWDdFQlRkVWNIOUJnMFpsd01Wd0hsN1NFcE0zbUFmbjFoVS1zRmZ1SEllNDJEYlpxb2JrVnJQejVmNURLUQ?oc=5",
+   "d": "2026-12-09",
+   "pin": false,
+   "via": "한국대학신문",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "[인사] 한국연구재단",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1LZUJ5Z1FET0VLRU9ZWnlEVjRyUlM2bDQ5R3ZmRXVHc3ktRjhZa1E5RkZQN3BvMGlNeEhncG1pYkZobkUtZjFLUE1jaHJoYVprSzhoTVlkMnJIaGlpV1ozcE92ekQwdXdaRW9hYQ?oc=5",
+   "d": "2026-11-23",
+   "pin": false,
+   "via": "한국사회복지저널",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "한국연구재단, 자연과학단장에 충북대 김영조 교수 선임",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1rVEQyWWVVSnp6V2NncU8zcUlsLVdYN2tSU3FtbTlMNTBfdmc0a0xvRzJrVWk3S2dUbVhGTkNNd1JCbzRuVUxmTkFVNzFCXzIzVk9hMWNmTWU3MFM4bFo1VW12R2s1eWJTSUxCaQ?oc=5",
+   "d": "2026-11-23",
+   "pin": false,
+   "via": "대학지성 In&Out",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "[인사] 한국연구재단 외",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5FS3llZmlrQXEzUzUzQW5DY1pwRGtKSU01OVpuZXlzaDQwUmhoVm9qX2E1VVJ4UGN4UGdlNUJkbG5ub1RVMVNyMVczTTEzd2hfX3F5UkNLaG5MV3E4NGZyOE5IVU1QTGFTVkpOb3Fn0gFzQVVfeXFMT1M0aWM5UXlYMHdwVmRQLXdNaFpUWHVZN29UZVJmNEt2aFpKUW9hemhOdm1oeThNSVEybWdsaUlYNHRZZWRUYUpESGt3ZFNJTkkyVk84bmhvNTB3clVQeURhOHNydkFtZmJBQmt3czVhTm9fcw?oc=5",
+   "d": "2026-11-23",
+   "pin": false,
+   "via": "한국일보",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "한국연구재단 정책자문위원 15인 체제로…\"50주년 논의\"",
+   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1lNjU5Nkg0UlRxSDRqN2YzMFZESkdGT0ZPWGpRMmlwVHVNaHVCRkc5VzN2RWFDZmVNZ0VlVUlwaVdmM1NOeGgxdGpEUnJYN2ZSaTVBNndB?oc=5",
+   "d": "2026-12-06",
+   "pin": false,
+   "via": "지디넷코리아",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "AI·기술사업화 전문가 수혈…한국연구재단, R&D 정책자문 강화",
+   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBzeDI3cUpqbzEzSnJRMm9qRlhmOUVXRW1hOVNYbEZMY2VFWkltbVJ4MkZIak9JWmc1LVRibHlZVFBNOUVabWF0bzh0OW1fbU9qb294UF9B?oc=5",
+   "d": "2026-12-06",
+   "pin": false,
+   "via": "헤럴드경제",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "한국연구재단, 기초연구본부장에 성맹제 중앙대 교수",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1DQTNSSnR0T3ZkY2l3S1VCdWJJcmVXX3B5SmtNak4tdXRIclkyRTlWSWN1VUZ6V0lIaTlPZlI0SG9vZjBiT2VCRnRnQnJhTm53VENMWGhicTJldC1menFqMnctWUF5dVowV2o40gFwQVVfeXFMUEQ5UnZ6M1pIMjVPNUVwSkNDdGdlZWJ4dFFDZ0hzOUFEZHRJdGxnaEhGX0hQeE9uRHJjNGw0UDhQTjYza3Z3UFV3MlRzNkE0cXJON2tMRkVrTTR0M2lrbUY5LUpLQXBvZ1F0OF96VGRKXw?oc=5",
+   "d": "2026-11-26",
+   "pin": false,
+   "via": "머니투데이",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "한국연구재단, 생분해성 마스크 필터 소개",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9oRHI2NFhUaURIeFJQc0RSRExERDVUdEdHbDFPWGhIeVlNb3VOTmtjaDFqS0NudEx0QnZNaHZjZlZrVTdicEI4WWJXd2FzdnRVMjJ6QjlYNzZ3LTNrWE05d2lySmt6ODNjLTNBTw?oc=5",
+   "d": "2026-11-23",
+   "pin": false,
+   "via": "충청뉴스",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "한국연구재단, 기초연구본부장에 성맹제 교수 선임",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1wcmtMVkxXR2wtTmw3eDhZXzltakN2NUpRRklobXN0d2otbzN0ZHNlb1MtRmVhM3FNVWs1cXJBcmprYnNPRmdPN0dSNTZWYTZkdjdHcXlHZG9UX08wazExOU9BdHFfRy1IbEE?oc=5",
+   "d": "2026-11-26",
+   "pin": false,
+   "via": "금강일보",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "샬롬나비 “한국연구재단 ‘젠더 혁신정책’, 학문 자유 침해… 백지화해야” : 교계교단",
+   "u": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5NZUQtUlBVaDhGeGJzdmx0YkxFMlRQWXNFZzdLYkRMdUVWdHhXLVBzMWFPeHV3b0JmRzJwTmM4amJDZlVDdm5XY1JJTW1kTlIyTmN0RElMaw?oc=5",
+   "d": "2026-11-23",
+   "pin": false,
+   "via": "크리스천투데이",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "샬롬나비, 한국연구재단 ‘젠더 혁신정책’ 백지화 촉구",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9IQUFtNTRvZUtLb1dYSjBWTjlXeTlSUnB6anVGenhpRHRKc1U2V2RfX1VDQ3AwQ3AwZGxaT1dycERpMGc4SmJfMjJDVzA0NjJCTjdEQVVFUkV0cVp5aFFqTG01NmJuTHZYYmg40gFvQVVfeXFMTm8tMUV4emFKaUdWbFBTakJMNlhNMmRLbFZKdzA1alp5WFRacHFMT2RTX0VmVmEzY2ZiaWxrUGpWWTU5SlVWVGFkYlZqVjNkVEVGTzBYcjd5NXFxSzN0NEdPcGU0X21KSmhNMDB5Qkh3?oc=5",
+   "d": "2026-11-23",
+   "pin": false,
+   "via": "자유일보",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "[CIRCLE 세미나] 한국연구재단 CIRCLE 기후산업 선순환 연구단, '햇빛소득마을'의 법제도 과제를 짚다",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFA1ZTBpOURBYXhJM1ZSQlliMEdpbHk0UW9YbkJ6bG5XdVdDSDRabWlQNnBCUW8xc0oyRHdfR1VEamVrOFRjMDNmRWE3amMwMU9mS1FLQ3lWTmg2NGNBWkk4UzhIU0EySHN3?oc=5",
+   "d": "2026-12-03",
+   "pin": false,
+   "via": "라이프인",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "연구재단, 정책자문위원 11명→15명···AI·기술사업화 전문가 합류",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5pdmZweldRM1ZpVWtyOWV6djRhWi1TQUpXNUM1cEdvTTlIRWp3ZUljeVlRYmZjamloTERjZ0tRWXlqY0pKaDhGU2c3RWRBckRzZ2ZIMURzSjhCeHlwWWI1RjNUbEdLdVZaY2c?oc=5",
+   "d": "2026-12-06",
+   "pin": false,
+   "via": "헬로디디",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "김영조 충북대 교수, 한국연구재단 자연과학단장 선임",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE10S2FwRjl0dG9qTURwYlFMYWR0VmZWVmNYcVhNRndXOEFnTGtLd1BDR1VlY2JILVQxYlIxaDlRMVpGWks3RlJvUl9ONHNOOVpEVjdydUtlZGxXbk9jbWEzZkdfaVd3NXNIbWQ5N2FZSdIBc0FVX3lxTE5qeUo2VTU5QkZiMm5lNUdTdG9yaVJJZVNBak95TWM3eHJDbXhvenVUNG9fWGswYWI2WHQ3WUxBQlBLbkdFcmRWT1FpX0dyRWtiaVdqd1JVX29feThxN2dRem04OUVLckRiM0t3UTZyUXRtNlU?oc=5",
+   "d": "2026-11-23",
+   "pin": false,
+   "via": "대전일보",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "학술지 게재 후 박사논문에 사용하면? 한국연구재단 \"자기표절 아니다\"",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1MZHlia1hnQ3BlS1FmOUpOTGUtVTRZcFZVcnJpdlJIVTVTZ05aZzJuSGdQOEN1UGt2ajB3ckVEaFp2c3hzMzQ0TlJXX1lWUTY5bkpnYVRzUllRdnl6eWR2WXpHRjZRR254?oc=5",
+   "d": "2026-11-29",
+   "pin": false,
+   "via": "하이테크정보",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "한국연구재단, 자연과학단장에 김영조 충북대 교수 선임",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBkNXdZZmo4UnNHY3lvT0wyTWxZU2pPTDRkbWlYOFRQaE82QWhGMUp2V3I4Z2ZNUk5qUTJRNElrcDlCSHZUenY1NnRHRW50R21PaTVaRk1rd3FDbENERkFLOEhNS1dkMGtrTlk3cA?oc=5",
+   "d": "2026-11-23",
+   "pin": false,
+   "via": "충청뉴스",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "한국연구재단, 티오아세틸렌 기반 화학단백체 분석법 소개",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5TRFN4S0JjLTFmRVJiUjlnVHFRQXFtZm52VnYtQjNFOXRFdkxkYWZ2WUJ0ckFiQUY4Skh3a05TVkpxUUtXRUowWmlPNFM2bnhtRzFJWEN0dFZmTUY4dWR0YmFkNlVsb2E3VExwLQ?oc=5",
+   "d": "2026-12-08",
+   "pin": false,
+   "via": "충청뉴스",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "순천향대 산학협력단, ‘한국연구재단 이사장상’ 수상…연구비 관리 일원화 성과",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5HSFR0U2FUdHlxNUNnbnJmSWxfbTlrSGVlVkFkT0RNX0tLR3lFeTRFbHNoNF9aaThVSWwzMTI0VTcydWNhc3VkSUQ1ZUR0ckVIdmI4WUUzNDhWYWg4N3JpdVF4RE1IUC1kUGp2Tg?oc=5",
+   "d": "2026-12-07",
+   "pin": false,
+   "via": "충청뉴스",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "순천향대 산학협력단,한국연구재단 이사장상 수상",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE84VDl6THhPNXcyMjQ2UENtV3Z3UFBIMExHZno4Ykt4eEtTY2oyRFF1SEFQQlJTZWFKTS14SnVkUVlWUXdiM2h5QzRKMnd5YnFqWkZxbHNxczRnTGVjWTZEUnVRMTJnWXBnaXFYQVotTGs?oc=5",
+   "d": "2026-12-07",
+   "pin": false,
+   "via": "충청일보",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "순천향대 산학협력단, 연구행정 혁신 공로… 한국연구재단 이사장상",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE11WXc4Rlp2MEdNWm1zLWdrZ1FWRjZ3V3hsdG52MFVGVUs5ZklpT2VqZFhpYWJzbVJBX3FvTWJUNTdMN0EwdVhKdVJBWHpweHh4SGtaYWE5N0x6UE53cl9wdVV3ZGxQQ1gtVmc?oc=5",
+   "d": "2026-12-07",
+   "pin": false,
+   "via": "천지일보",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "김영조 충북대 교수, 한국연구재단 자연과학단장 선임",
+   "u": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9BMTlXRjhqYUhVREdPemQ3RW83dXk5eUdoTm41RDREakdzQTA3SmRSN1FwZnI4V0dRM1JXMnNXRC1xNy1OS0c5YVRmS3dqdXRSUG11WjFQRUJKVGxOSVJDSUhR?oc=5",
+   "d": "2026-11-23",
+   "pin": false,
+   "via": "충북일보",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "부속병원 연구비 한곳서 관리…순천향대 산학협력단, 한국연구재단 이사장상",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9NNTQtN2t1TG8yUWdQOU1GTWJFMEN5eDdFZ194aW9rYVVpU1I0S3FzVkxyZEdwT1ZoZGZpOGFiZU1KN3M5MGJSYlJ6bEx3VGhMVGk4cFpNYjRURVFjcWtQbnhualNZd0l2bnc?oc=5",
+   "d": "2026-12-07",
+   "pin": false,
+   "via": "뉴스밴드",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "연구재단 기초연구본부장에 성맹제 중앙대 교수 선임",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1lZGxwb2NEYmk2dlVzQXpkNTRyb2F6SlFScVlERkNadzFPa3NtcDNyaFFDb3FoRW1tVFNlNXE0dnN1dGZXNzlaTHg5LW1rREtyaWVUWVZWMGZYMFB4RTVHTHhKeThldlNYSFE?oc=5",
+   "d": "2026-11-27",
+   "pin": false,
+   "via": "헬로디디",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "한국연구재단, 정책자문위원회 15인 체제로 확대...11월 '정책' 관심도 3.7% 상승",
+   "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTFAyNUV5Z0lQeEtBNG5GSjV3eFd2S1kwbXphc1F2b01HOHNZOU94SG5iWnNWby1hMF9jZzRyWTktVjlWTFk0M2Zjd19iY3V6MG13ZWNadW52YjRTQk5vX1lqb2tuaEhXVnZpUm9Yei1TV3dlSnNtakNFUGYwcWE?oc=5",
+   "d": "2026-12-06",
+   "pin": false,
+   "via": "빅데이터뉴스",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "순천향대, 연구행정 혁신 성과로 한국연구재단 이사장상 수상",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1rYl96aTZFQjlNTmVSakM2bjJtUWxsSWdhYzhCUDVSTW5FNjR6dTlPXzhHdUowM3ZfaGdOYXhJRVdPSndseWQ1YXNaVE1kV0RZY3doNm5wT3RvaEJZZzIzcTN3bEdEdWU4TWx1aGF3?oc=5",
+   "d": "2026-12-07",
+   "pin": false,
+   "via": "아시아투데이",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "순천향대 산학협력단, 연구행정 혁신 성과로 한국연구재단 이사장상 수상",
+   "u": "https://news.google.com/rss/articles/CBMiREFVX3lxTFBlNmV6eEwxa1FHLWN6UDJlTjlUSXhCX0hHdjU2aUlQYjRacTFPM2ttLTNfU2lwLWV1VF9uTTJvcU5RZWJ2?oc=5",
+   "d": "2026-12-07",
+   "pin": false,
+   "via": "뉴스파고",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "조선대 G-LAMP 사업단, 교육부장관 표창·한국연구재단 이사장상 동시 수상 > 뉴스",
+   "u": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBVb0VNY0tMNkcxdXVSbzltbGFmdU05anE5eTR4ZWhaYzczckhoRUJJV2xBM1MwY2R0RVItb3prMG0tb0FwdlQ0RTI2cw?oc=5",
+   "d": "2026-11-23",
+   "pin": false,
+   "via": "더코리아",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "순천향대 산학협력단 한국연구재단 이사장상.. 부속병원 연구비 통합 관리/연구행정통합시스템 도입",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfb1BDSUp6NVlNeVZHdG5rbkF1X09UYkZMbEs4UkN6akhZRi1jcU5CZXkyTkNnSlRTRVFnd1hPOWtCRnpPWHUwaWthV3hVZ3J5YmUwVGFUNTM3S3V5QmgwMUt0VzVwYktleldLNA?oc=5",
+   "d": "2026-12-07",
+   "pin": false,
+   "via": "베리타스알파",
+   "src": "nrf",
+   "g": "gen"
+  },
+  {
+   "t": "[인사] 한국연구재단, 기초연구본부장에 성맹제 교수 선임",
+   "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE56V0VWUmZRYW8yOUNvOVV3WlpHTkE3UENuUEZTTTF3VlczZDBlYy04OHA1dDZxZDg1UDljTEVnOEljTHI4TTZ0SE5uR3ZhYUhmckpYaWFCTG9lMjJzakFVS2d1dnFpX05sQ0xKVS04OWdvMEU?oc=5",
+   "d": "2026-11-26",
+   "pin": false,
+   "via": "충남일보",
+   "src": "nrf",
+   "g": "gen"
+  }
+ ]
+}
