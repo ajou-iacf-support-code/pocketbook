@@ -79,7 +79,7 @@ textarea:focus{outline:none;border-color:var(--nrd)}
 .rl .n{font-weight:600}.rl .d{font-size:13px;color:var(--mute)}
 .ok{font-size:12px;font-weight:600;color:var(--ind);white-space:nowrap}
 .note{font-size:13px;color:var(--mute);margin:18px 2px;line-height:1.55}
-nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
 nav.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--mute);text-decoration:none;font-size:12.5px;font-weight:600}
 nav.bar a svg{width:22px;height:22px}
 nav.bar a[aria-current=page]{color:var(--nrd)}
@@ -93,6 +93,14 @@ nav.bar a{position:relative}.dot{position:absolute;top:9px;left:calc(50% + 8px);
 .news.has-img{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}
 .thumb{width:96px;height:68px;border-radius:8px;object-fit:cover;background:var(--bg);display:block}
 @media(max-width:360px){.news.has-img{grid-template-columns:76px minmax(0,1fr)}.thumb{width:76px;height:56px}}
+.ai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+.ai .btn{text-decoration:none;text-align:center;color:var(--ink);padding:10px 6px;font-size:14px;line-height:1.25}
+.ai .btn small{display:block;font-weight:400;font-size:11.5px;color:var(--mute)}
+.mini{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;font-size:14px}
+.mini b{display:block;font-size:15px}.mini span{color:var(--mute);font-size:13px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:999px;font-size:14px;z-index:20;display:none;max-width:90vw;text-align:center}
+.toast.on{display:block}
+details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;max-height:320px;overflow:auto}
 .btn.wide{display:block;text-align:center;text-decoration:none;margin:12px 0}
 .tag.src{background:transparent;border:1px solid var(--line)}
 .tag.pin{background:var(--ink);color:var(--paper)}.new{color:#e5383b;font-weight:700;font-size:12px}
@@ -146,6 +154,31 @@ nav.bar a{position:relative}.dot{position:absolute;top:9px;left:calc(50% + 8px);
   <p class="note" id="ninfo"></p>
 </section>
 
+<section class="view" id="v-ask">
+  <h2>질문하기</h2>
+  <p class="lead">상황을 적으면 포켓북에서 관련 규정을 찾아 붙여, Claude·ChatGPT·Gemini에 바로 물어볼 수 있게 해 드립니다. 답변은 각 서비스(무료 계정 가능)에서 받습니다.</p>
+  <textarea id="aq" placeholder="예: 산업체 과제에서 같은 연구실 박사후연구원에게 자문료를 줄 수 있나요?"></textarea>
+  <div class="tabs" role="group" aria-label="과제 유형" id="aty">
+    <button class="tab" data-t="all" aria-pressed="true">유형 모름</button>
+    <button class="tab" data-t="nrd" aria-pressed="false">국가R&amp;D</button>
+    <button class="tab" data-t="ind" aria-pressed="false">산업체</button>
+    <button class="tab" data-t="loc" aria-pressed="false">지자체 용역</button>
+  </div>
+  <button class="btn pri" id="ago" type="button" style="width:100%;margin-top:8px">관련 규정 찾기</button>
+  <div id="ares" hidden>
+    <h3 style="margin:16px 0 4px;font-size:16px">함께 보낼 규정</h3>
+    <div id="arefs"></div>
+    <div class="ai">
+      <a class="btn" id="go-claude" href="https://claude.ai/new" target="_blank" rel="noopener">Claude<small>질문 자동 입력</small></a>
+      <a class="btn" id="go-gpt" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT<small>질문 자동 입력</small></a>
+      <a class="btn" id="go-gem" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini<small>복사 후 붙여넣기</small></a>
+    </div>
+    <button class="btn" id="acopy" type="button" style="width:100%">질문 전체 복사</button>
+    <details class="pv"><summary>보낼 질문 미리 보기</summary><pre id="aprompt"></pre></details>
+  </div>
+  <p class="note">질문에 개인 이름·주민번호·과제 내부 금액 같은 정보는 넣지 마세요. 입력 내용은 선택한 AI 서비스로 전송됩니다. AI 답변은 참고용이며, 최종 판단은 원문과 지원기관 해석으로 확인하세요.</p>
+</section>
+
 <section class="view" id="v-rules">
   <h2>수록 규정과 원문</h2>
   <p class="lead">조문 요약을 넣은 규정에는 ‘요약 수록’ 표시가 있습니다. 나머지는 원문 링크만 연결했습니다.</p>
@@ -157,6 +190,7 @@ nav.bar a{position:relative}.dot{position:absolute;top:9px;left:calc(50% + 8px);
 
 <nav class="bar" aria-label="화면">
   <a href="#find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>찾기</a>
+  <a href="#ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.4"/><path d="M12 15h.01"/></svg>질문</a>
   <a href="#rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg>규정</a>
   <a href="#check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>점검</a>
   <a href="#news"><span class="dot" id="ndot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>소식</a>
@@ -203,10 +237,10 @@ const GRP={ajou:'산단 공지사항',gov:'정부 보도자료',rnd:'R&D 뉴스'
 const AJOU_HOME='https://www.ajou.ac.kr/iacf/info/notice.do';
 function allNews(){
   const SRC=(AUTO&&AUTO.sources)||{};
-  return ((AUTO&&AUTO.items)||[]).filter(x=>x&&x.t&&GRP[x.g]).map(x=>({g:x.g,src:x.src,sn:(SRC[x.src]||{}).name||x.src,t:x.t,u:x.u,dt:pd(x.d),pin:!!x.pin,via:x.via,img:/^https:\/\//.test(x.img||'')?x.img:''}));
+  return ((AUTO&&AUTO.items)||[]).filter(x=>x&&x.t&&GRP[x.g]).map(x=>({g:x.g,src:x.src,sn:(SRC[x.src]||{}).name||x.src,t:x.t,u:x.u,dt:pd(x.d),pin:!!x.pin,est:!!x.est,via:x.via,img:/^https:\/\//.test(x.img||'')?x.img:''}));
 }
 function card(x,now){const isNew=x.dt&&now-x.dt<7*864e5&&now>=x.dt;
-  const meta=`<div class="meta">${x.pin?'<span class="tag pin">공지</span>':''}${ng==='gov'?`<span class="tag src">${esc(x.sn)}</span>`:''}${x.via?`<span>${esc(x.via)}</span>`:''}<span>${esc(fd(x.dt))}</span>${isNew?'<span class="new">NEW</span>':''}</div>`;
+  const meta=`<div class="meta">${x.pin?'<span class="tag pin">공지</span>':''}${ng==='gov'?`<span class="tag src">${esc(x.sn)}</span>`:''}${x.via?`<span>${esc(x.via)}</span>`:''}<span>${esc(fd(x.dt))}${x.est&&x.dt?' 수집':''}</span>${isNew?'<span class="new">NEW</span>':''}</div>`;
   const body=`${meta}<h3>${esc(x.t)}</h3>${okU(x.u)||/^http:\/\//.test(x.u||'')?`<a class="more" href="${esc(x.u)}" target="_blank" rel="noopener">원문 보기 →</a>`:''}`;
   return x.img?`<article class="news has-img"><img class="thumb" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><div>${body}</div></article>`:`<article class="news">${body}</article>`}
 function news(){
@@ -296,15 +330,64 @@ function rules(){const ord={'요약 수록':0,'일부 수록':1,'링크':2};
 rules();
 
 /* 화면 전환 */
-const V={find:'#v-find',check:'#v-check',news:'#v-news',rules:'#v-rules'};
+/* 질문 */
+let aty='all',APROMPT='';
+const JOSA=/(으로부터|에게서|으로서|으로써|에서는|에서도|까지는|부터는|이라도|에서|에게|으로|까지|부터|이나|이랑|라도|하고|보다|처럼|만큼|은|는|이|가|을|를|에|의|로|와|과|도|만|요|나)$/;
+function qterms(q){return [...new Set(q.toLowerCase().replace(/[^0-9a-z가-힣\s]/g,' ').split(/\s+/).filter(Boolean).map(w=>w.length>2?w.replace(JOSA,''):w).filter(w=>w.length>=2&&!/^(있나요|있나|되나요|되나|가능|가능한가요|가능한지|어떻게|어떤|하나요|하나|해야|하려면|해도|되는지|건가요|인가요|인가|합니까|경우|관련|문의|질문|궁금|궁금해요|알려|주세요|넘는|이상|이하|수|할|있|없|때)$/.test(w)))]}
+function hasW(t,w){if(w.length>=3)return t.includes(w);return new RegExp('(^|[^가-힣])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(t)}
+function rank(q){const ts=qterms(q);if(!ts.length)return [];
+  return D.map(d=>{let sc=0;const tl=(d.t+' '+d.c).toLowerCase();for(const w of ts){const ws=[w,w.length>3?w.slice(0,-1):null].filter(Boolean);for(const v of ws){if(hasW(tl,v)){sc+=3;break}if(hasW(d.h,v)){sc+=1;break}}}
+    if(aty!=='all'&&d.ty.includes(aty))sc+=1.5;if(aty!=='all'&&!d.ty.includes(aty)&&!d.ty.includes('ajou'))sc-=2;return {d,sc}})
+   .filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).filter((x,i,arr)=>x.sc>=Math.max(1.5,arr[0].sc*0.4)).slice(0,4).map(x=>x.d)}
+function buildPrompt(q,refs,full){const TY={all:'모름',nrd:'국가연구개발사업(국가R&D)',ind:'산업체 과제',loc:'지자체 용역'};
+  const body=refs.map((d,i)=>{const pts=full?d.p:d.p.slice(0,4).map(x=>x.length>110?x.slice(0,108)+'…':x);
+    return `[${i+1}] ${d.t}\n- 요약: ${d.s}\n${pts.map(x=>'- '+x).join('\n')}\n- 근거: ${d.r.map(([k,a])=>(S[k]?S[k].n:k)+' '+a).join('; ')}`}).join('\n\n');
+  return `아주대학교 산학협력단 연구비 집행 관련 질문입니다. 아래 [참고 규정]을 우선 근거로 답해 주세요. 참고 규정만으로 판단이 어려우면 "확인 필요"라고 하고, 무엇을 확인해야 하는지 알려 주세요.
+
+[질문]
+${q}
+
+[과제 유형] ${TY[aty]}
+
+[참고 규정] (연구비 규정 포켓북, 2026.11.26. 기준 요약)
+${body||'(관련 항목을 찾지 못함)'}
+
+[답변 형식]
+1. 결론: 가능 / 불가 / 조건부 가능 / 확인 필요 중 하나와 한 줄 설명
+2. 근거: 규정명과 조문
+3. 확인할 점: 1~3개
+한국어로, 400~700자로 답해 주세요.`}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(e2){return false}}}
+function setLinks(q,refs){
+  APROMPT=buildPrompt(q,refs,true);$('#aprompt').textContent=APROMPT;
+  let short=buildPrompt(q,refs,false);
+  for(let n=refs.length;encodeURIComponent(short).length>7000&&n>0;n--)short=buildPrompt(q,refs.slice(0,n-1),false);
+  const enc=encodeURIComponent(short),fits=enc.length<=7000;
+  $('#go-claude').href=fits?'https://claude.ai/new?q='+enc:'https://claude.ai/new';
+  $('#go-gpt').href=fits?'https://chatgpt.com/?q='+enc:'https://chatgpt.com/';
+  $('#go-claude').dataset.fit=$('#go-gpt').dataset.fit=fits?'1':'';
+}
+function bindAsk(){
+  $('#aty').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;aty=b.dataset.t;document.querySelectorAll('#aty .tab').forEach(x=>x.setAttribute('aria-pressed',x===b));if(!$('#ares').hidden)$('#ago').click()});
+  $('#ago').addEventListener('click',()=>{const q=$('#aq').value.trim();if(q.length<4){toast('질문을 조금 더 자세히 적어 주세요');$('#aq').focus();return}
+    const refs=rank(q);
+    $('#arefs').innerHTML=refs.length?refs.map(d=>`<div class="mini"><b>${esc(d.t)}</b><span>${esc(d.s)}</span></div>`).join(''):'<div class="mini"><b>관련 항목을 찾지 못했습니다.</b><span>질문만 보내도 되지만, 단어를 바꾸면 더 정확한 근거를 붙일 수 있습니다.</span></div>';
+    setLinks(q,refs);$('#ares').hidden=false;$('#ares').scrollIntoView({behavior:'smooth',block:'start'})});
+  $('#acopy').addEventListener('click',async()=>{toast(await copyText(APROMPT)?'질문을 복사했습니다':'복사하지 못했습니다. 미리 보기에서 직접 복사하세요')});
+  for(const id of ['go-claude','go-gpt','go-gem'])$('#'+id).addEventListener('click',async e=>{const fit=e.currentTarget.dataset.fit;const ok=await copyText(APROMPT);
+    toast(id==='go-gem'||!fit?(ok?'질문을 복사했습니다. 열린 창에 붙여 넣으세요':'미리 보기에서 질문을 복사해 붙여 넣으세요'):'질문이 입력된 창을 엽니다(전체 질문도 복사됨)')});
+}
+const V={find:'#v-find',ask:'#v-ask',check:'#v-check',news:'#v-news',rules:'#v-rules'};
 function route(){const h=(location.hash||'#find').slice(1);const k=V[h]?h:'find';
   for(const [n,s] of Object.entries(V))$(s).classList.toggle('on',n===k);
   document.querySelectorAll('nav.bar a').forEach(a=>{if(a.getAttribute('href')==='#'+k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(k==='news')markSeen();
   scrollTo(0,0)}
 addEventListener('hashchange',route);
-bindNews();render();rq();news();route();load();loadAuto();
+bindNews();bindAsk();render();rq();news();route();load();loadAuto();
 }
 </script>
+<div class="toast" id="toast" role="status"></div>
 </body>
 </html>
