@@ -1,13 +1,21 @@
 """연구비 규정 포켓북 - 소식 자동 수집기
 
-GitHub Actions가 하루 3번 실행합니다. 각 사이트에서 '제목·날짜·링크'만 모아
-저장소 맨 위의 news.json 파일로 저장합니다(본문은 가져오지 않습니다).
+GitHub Actions가 하루 3번 실행합니다. 각 사이트에서 '제목·날짜·링크(신문기사는 썸네일 주소)'만
+모아 저장소 맨 위의 news.json 파일로 저장합니다(본문은 가져오지 않습니다).
 
-수집 대상을 바꾸려면 아래 SOURCES 목록만 고치면 됩니다.
+소식 메뉴 구성(그룹)
+  ajou : 산단 공지사항   - 아주대 산학협력단 홈페이지 공지사항
+  gov  : 정부 보도자료   - 한국연구재단, 과기정통부, 교육부
+  rnd  : R&D 뉴스        - 전국 대학 산학협력단 관련 신문기사
+
+실행 방법
+  python scripts/crawl.py              모든 출처
+  python scripts/crawl.py --skip ajou  아주대만 빼고(GitHub 서버용)
+  python scripts/crawl.py --only ajou  아주대만(학교 안 PC 러너용)
 """
 import json, re, sys, time, datetime as dt
 from pathlib import Path
-from urllib.parse import urljoin, quote
+from urllib.parse import urljoin, quote, urlparse, parse_qs
 import xml.etree.ElementTree as ET
 
 import requests
@@ -20,34 +28,43 @@ DETAIL_MAX = 12     # 한 번 실행에 날짜를 찾으려고 여는 상세 페
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 
-# 한국연구재단 보도자료 목록 주소를 알게 되면 여기에 넣으세요.
-# 비워 두거나 접속이 막히면 뉴스 검색(한국연구재단 기사)으로 대신합니다.
-NRF_URL = ""
+
+def google_rss(q):
+    return "https://news.google.com/rss/search?q=" + quote(q) + "&hl=ko&gl=KR&ceid=KR:ko"
+
+
+def bing_rss(q):
+    return "https://www.bing.com/news/search?q=" + quote(q) + "&format=rss&setlang=ko&cc=KR"
+
 
 SOURCES = [
-    # group: gen = ① 산학협력 일반 소식, ajou = ② 아주대 산단 소식
-    {"key": "ajou", "group": "ajou", "name": "아주대 산단 공지",
-     "url": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=list&articleLimit=20&article.offset=0",
+    {"key": "ajou", "group": "ajou", "name": "아주대 산학협력단",
+     "kind": "board", "url": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=list&articleLimit=20&article.offset=0",
      "link": r"articleNo=\d+", "list_date": False, "pin_word": "공지",
      "home": "https://www.ajou.ac.kr/iacf/info/notice.do"},
-    {"key": "moe", "group": "gen", "name": "교육부",
-     "url": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
+    {"key": "nrf", "group": "gov", "name": "한국연구재단",
+     "kind": "news", "google": '"한국연구재단" when:30d', "bing": '"한국연구재단"',
+     "home": "https://www.nrf.re.kr"},
+    {"key": "msit", "group": "gov", "name": "과기정통부",
+     "kind": "board", "url": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
+     "link": r"nttSeqNo=\d+", "list_date": True,
+     "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307"},
+    {"key": "moe", "group": "gov", "name": "교육부",
+     "kind": "board", "url": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
      "link": None, "list_date": True,
      "view": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq={seq}&lev=0&m=020402&s=moe",
      "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe"},
-    {"key": "msit", "group": "gen", "name": "과기정통부",
-     "url": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-     "link": r"nttSeqNo=\d+", "list_date": True,
-     "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307"},
-    {"key": "nrf", "group": "gen", "name": "한국연구재단",
-     "url": NRF_URL, "link": None, "list_date": True,
-     "rss": "https://news.google.com/rss/search?q=" + quote('"한국연구재단" when:30d') + "&hl=ko&gl=KR&ceid=KR:ko",
-     "home": "https://www.nrf.re.kr"},
+    {"key": "rnd", "group": "rnd", "name": "R&D 뉴스",
+     "kind": "news", "google": "산학협력단 대학 when:14d", "bing": "산학협력단",
+     "home": "https://news.google.com/search?q=" + quote("산학협력단") + "&hl=ko&gl=KR&ceid=KR:ko"},
 ]
 
 DATE_RE = re.compile(r"(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
 LABEL_DATE_RE = re.compile(r"(작성일|등록일|게시일|등록일자|작성일자|게시일자)\s*[:：]?\s*(20\d{2}\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2})")
 NOISE = re.compile(r"\s*(새\s*글|새글|NEW|첨부파일|첨부|파일\s*있음|자세히\s*보기|N)\s*$", re.I)
+SEQ_RES = [re.compile(r"boardSeq\D{0,8}(\d{4,})"),
+           re.compile(r"(?:goView|fn_?[Vv]iew|view\w*|detail\w*)\s*\(([^)]*)\)"),
+           re.compile(r"data-(?:seq|no|id|board-?seq)\s*=\s*['\"]?(\d{4,})")]
 
 S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept-Language": "ko-KR,ko;q=0.9"})
@@ -61,28 +78,36 @@ def norm_date(text):
     m = DATE_RE.search(text or "")
     if not m:
         return ""
-    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
     try:
-        return dt.date(y, mo, d).isoformat()
+        return dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat()
     except ValueError:
         return ""
 
 
-def get(url):
-    r = S.get(url, timeout=25)
-    r.raise_for_status()
-    if not r.encoding or r.encoding.lower() == "iso-8859-1":
-        r.encoding = r.apparent_encoding
-    if "Web firewall" in r.text or "contrary to the Web firewall" in r.text:
-        raise RuntimeError("사이트 방화벽이 자동 접속을 차단함")
-    return r.text
+def get(url, timeout=25):
+    last = None
+    for i in range(2):
+        try:
+            r = S.get(url, timeout=timeout)
+            r.raise_for_status()
+            if not r.encoding or r.encoding.lower() == "iso-8859-1":
+                r.encoding = r.apparent_encoding
+            if "contrary to the Web firewall" in r.text:
+                raise RuntimeError("사이트 방화벽이 자동 접속을 차단함")
+            return r.text
+        except requests.exceptions.ConnectTimeout as e:
+            last = RuntimeError("접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)")
+        except Exception as e:  # noqa: BLE001
+            last = e
+        time.sleep(2)
+    raise last
 
 
 def clean_title(s):
     s = re.sub(r"\s+", " ", s or "").strip()
     for _ in range(3):
         s = NOISE.sub("", s).strip()
-    return s
+    return re.sub(r"\s*부서\s*담당자\s*연락처.*$", "", s)
 
 
 def row_of(a):
@@ -93,91 +118,148 @@ def row_of(a):
     return a.parent
 
 
-def parse_list(src, html):
+def find_seq(blob):
+    for rx in SEQ_RES:
+        for m in rx.finditer(blob):
+            nums = re.findall(r"\d{4,}", m.group(1))
+            nums = [n for n in nums if n != "294"]
+            if nums:
+                return max(nums, key=len)
+    return None
+
+
+def parse_board(src, html, debug):
     soup = BeautifulSoup(html, "html.parser")
-    items, seen = [], set()
+    # 페이지 어디든 상세 주소가 통째로 있으면 그것부터 쓴다
+    if src.get("view"):
+        for a in soup.find_all("a", href=True):
+            if "boardSeq=" in a["href"]:
+                src = {**src, "link": r"boardSeq=\d+"}
+                break
     if src.get("link"):
         anchors = [a for a in soup.find_all("a", href=True) if re.search(src["link"], a["href"])]
     else:
-        # 링크 주소가 '#'인 게시판(교육부): 표의 행마다 제목 링크를 찾는다
         anchors = []
-        for tr in soup.select("tbody tr"):
+        for tr in soup.select("tbody tr") or soup.select("ul li"):
             a = max(tr.find_all("a"), key=lambda x: len(x.get("title") or x.get_text(strip=True)), default=None)
-            if a is not None:
+            if a is not None and len(a.get("title") or a.get_text(strip=True)) > 6:
                 anchors.append(a)
+    items, seen = [], set()
     for a in anchors:
         inner = a.select_one(".title, .tit, .subject, strong, p")
         title = clean_title(a.get("title") or (inner.get_text(" ", strip=True) if inner else a.get_text(" ", strip=True)))
-        title = re.sub(r"\s*부서\s*담당자\s*연락처.*$", "", title)
         if len(title) < 4:
             continue
         row = row_of(a)
         rtext = row.get_text(" ", strip=True) if row else ""
         href = a.get("href") or ""
-        if src.get("view"):
-            blob = str(row) if row else str(a)
-            m = re.search(r"boardSeq\D{0,6}(\d{4,})", blob) or re.search(r"\(\s*'?(\d{5,})'?", blob)
-            url = src["view"].format(seq=m.group(1)) if m else src["home"]
-        elif href and not href.startswith(("#", "javascript")):
+        if href and not href.startswith(("#", "javascript")):
             url = urljoin(src["url"], href)
             url = re.sub(r"&?article\.offset=\d+|&?articleLimit=\d+", "", url)
+        elif src.get("view"):
+            seq = find_seq(str(row) if row else str(a))
+            url = src["view"].format(seq=seq) if seq else src["home"]
+            if not seq and not debug:
+                debug.append(re.sub(r"\s+", " ", str(row) if row else str(a))[:600])
         else:
             url = src["home"]
         key = url if url != src["home"] else title
         if key in seen:
             continue
         seen.add(key)
-        first = (row.find(["td", "th"]) if row else None)
+        first = row.find(["td", "th"]) if row else None
         pin = bool(src.get("pin_word") and first and src["pin_word"] in first.get_text(strip=True))
         items.append({"t": title, "u": url, "d": norm_date(rtext) if src.get("list_date") else "", "pin": pin})
     return items
 
 
 def detail_date(url):
-    html = get(url)
-    text = BeautifulSoup(html, "html.parser").get_text(" ", strip=True)
+    text = BeautifulSoup(get(url), "html.parser").get_text(" ", strip=True)
     m = LABEL_DATE_RE.search(text)
     return norm_date(m.group(2)) if m else norm_date(text)
 
 
-def parse_rss(xml):
-    root = ET.fromstring(xml)
+def rss_date(s):
+    try:
+        return dt.datetime.strptime((s or "")[:25].strip(), "%a, %d %b %Y %H:%M:%S").replace(
+            tzinfo=dt.timezone.utc).astimezone(KST).date().isoformat()
+    except ValueError:
+        return ""
+
+
+def parse_google(xml):
     out = []
-    for it in root.iter("item"):
+    for it in ET.fromstring(xml).iter("item"):
         t = clean_title(it.findtext("title") or "")
         u = (it.findtext("link") or "").strip()
-        pd = it.findtext("pubDate") or ""
-        d = ""
-        try:
-            d = dt.datetime.strptime(pd[:25].strip(), "%a, %d %b %Y %H:%M:%S").replace(tzinfo=dt.timezone.utc).astimezone(KST).date().isoformat()
-        except ValueError:
-            pass
-        src = it.find("source")
-        press = (src.text or "").strip() if src is not None else ""
+        s = it.find("source")
+        press = (s.text or "").strip() if s is not None else ""
         if press and t.endswith(" - " + press):
             t = t[: -len(" - " + press)]
         if t and u.startswith("https://"):
-            out.append({"t": t, "u": u, "d": d, "pin": False, "via": press})
+            out.append({"t": t, "u": u, "d": rss_date(it.findtext("pubDate")), "via": press, "img": ""})
     return out
 
 
-def collect(src, old_items):
+def parse_bing(xml):
+    out = []
+    for it in ET.fromstring(xml).iter("item"):
+        t = clean_title(it.findtext("title") or "")
+        link = (it.findtext("link") or "").strip()
+        u = (parse_qs(urlparse(link).query).get("url") or [link])[0]
+        img = press = ""
+        for ch in it:
+            tag = ch.tag.split("}")[-1].lower()
+            if tag == "image" and (ch.text or "").strip():
+                img = ch.text.strip().replace("http://", "https://", 1)
+                img += ("&" if "?" in img else "?") + "w=240&h=160&c=14"
+            elif tag == "source" and (ch.text or "").strip():
+                press = ch.text.strip()
+        if not press and u:
+            press = urlparse(u).netloc.replace("www.", "")
+        if t and u.startswith(("https://", "http://")):
+            out.append({"t": t, "u": u, "d": rss_date(it.findtext("pubDate")), "via": press, "img": img})
+    return out
+
+
+def key_of(t):
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", t)[:40]
+
+
+def collect_news(src):
+    """구글 뉴스(제목·출처)와 빙 뉴스(썸네일)를 합친다. 같은 기사는 제목으로 묶는다."""
+    g, b, notes = [], [], []
+    try:
+        g = parse_google(get(google_rss(src["google"])))
+    except Exception as e:  # noqa: BLE001
+        notes.append(f"구글 뉴스 실패({e})")
+    try:
+        b = parse_bing(get(bing_rss(src["bing"])))
+    except Exception as e:  # noqa: BLE001
+        notes.append(f"빙 뉴스 실패({e})")
+    if not g and not b:
+        raise RuntimeError(" / ".join(notes) or "뉴스를 찾지 못함")
+    merged, idx = [], {}
+    for it in g + b:
+        k = key_of(it["t"])
+        if k in idx:
+            if not idx[k]["img"] and it["img"]:
+                idx[k]["img"] = it["img"]
+            continue
+        idx[k] = it
+        merged.append(it)
+    merged.sort(key=lambda x: x["d"], reverse=True)
+    for it in merged:
+        it["pin"] = False
+    return merged[:KEEP], " / ".join(notes)
+
+
+def collect_board(src, old_items):
     cache = {i["u"]: i.get("d", "") for i in old_items if i.get("d")}
-    note = ""
-    items = []
-    if src.get("url"):
-        try:
-            items = parse_list(src, get(src["url"]))
-            if not items:
-                raise RuntimeError("목록에서 글을 찾지 못함(화면 구조 변경 가능)")
-        except Exception as e:  # noqa: BLE001
-            if not src.get("rss"):
-                raise
-            note = f"직접 수집 실패({e}) → 뉴스 검색으로 대체"
-            items = []
-    if not items and src.get("rss"):
-        items = parse_rss(get(src["rss"]))
-        note = note or "뉴스 검색(언론 보도)으로 수집"
+    debug = []
+    items = parse_board(src, get(src["url"]), debug)
+    if not items:
+        raise RuntimeError("목록에서 글을 찾지 못함(화면 구조 변경 가능)")
     opened = 0
     for it in items:
         if not it["d"] and it["u"] in cache:
@@ -189,40 +271,58 @@ def collect(src, old_items):
                 time.sleep(0.5)
             except Exception:  # noqa: BLE001
                 pass
-    return items[:KEEP], note
+    note = ""
+    if debug:
+        note = "상세 주소를 찾지 못해 목록 페이지로 연결함"
+    return items[:KEEP], note, (debug[0] if debug else "")
 
 
-def main():
+def main(argv):
+    only = argv[argv.index("--only") + 1].split(",") if "--only" in argv else None
+    skip = argv[argv.index("--skip") + 1].split(",") if "--skip" in argv else []
     old = {}
     if OUT.exists():
         try:
             old = json.loads(OUT.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001
             old = {}
-    old_items = old.get("items", [])
+    old_items, old_src = old.get("items", []), old.get("sources", {})
     result = {"updated": now_kst().isoformat(timespec="minutes"), "sources": {}, "items": []}
+    ran = ok = 0
     for src in SOURCES:
-        prev = [i for i in old_items if i.get("src") == src["key"]]
+        k = src["key"]
+        prev = [i for i in old_items if i.get("src") == k]
+        if (only and k not in only) or k in skip:
+            result["items"] += prev
+            if k in old_src:
+                result["sources"][k] = old_src[k]
+            continue
+        ran += 1
+        info = {"name": src["name"], "group": src["group"], "home": src["home"], "at": result["updated"]}
         try:
-            items, note = collect(src, prev)
+            if src["kind"] == "news":
+                items, note = collect_news(src)
+                dbg = ""
+            else:
+                items, note, dbg = collect_board(src, prev)
             for i in items:
-                i.update({"src": src["key"], "g": src["group"]})
+                i.update({"src": k, "g": src["group"]})
             result["items"] += items
-            result["sources"][src["key"]] = {"name": src["name"], "group": src["group"], "ok": True,
-                                             "count": len(items), "note": note, "home": src["home"]}
+            info.update(ok=True, count=len(items), note=note)
+            if dbg:
+                info["debug"] = dbg
+            ok += 1
             print(f"[OK] {src['name']}: {len(items)}건 {note}")
         except Exception as e:  # noqa: BLE001
-            # 실패하면 지난번에 모은 글을 그대로 둔다
-            result["items"] += prev
-            result["sources"][src["key"]] = {"name": src["name"], "group": src["group"], "ok": False,
-                                             "count": len(prev), "note": str(e)[:200], "home": src["home"]}
+            result["items"] += prev   # 실패하면 지난번 글을 그대로 둔다
+            info.update(ok=False, count=len(prev), note=str(e)[:200])
             print(f"[실패] {src['name']}: {e}", file=sys.stderr)
+        result["sources"][k] = info
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
-    ok = sum(1 for s in result["sources"].values() if s["ok"])
-    print(f"완료: {ok}/{len(SOURCES)}개 출처 성공, 총 {len(result['items'])}건")
-    if ok == 0:
-        sys.exit(1)  # 전부 실패하면 GitHub가 관리자에게 알림 메일을 보냄
+    print(f"완료: {ok}/{ran}개 출처 성공, 총 {len(result['items'])}건")
+    if ran and ok == 0:
+        sys.exit(1)  # 이번에 돌린 출처가 전부 실패하면 GitHub가 관리자에게 알림 메일을 보냄
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
