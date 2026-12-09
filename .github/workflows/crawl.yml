@@ -19,7 +19,7 @@ concurrency:
 jobs:
   crawl:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -28,6 +28,7 @@ jobs:
       - name: 라이브러리 설치
         run: pip install requests beautifulsoup4
       - name: 소식 수집
+        # 학교 PC 러너(crawl-ajou.yml)를 쓰게 되면 아래 줄 끝에 --skip ajou 를 붙이세요.
         run: python scripts/crawl.py
       - name: 바뀐 내용 저장
         run: |
@@ -38,5 +39,6 @@ jobs:
             echo "새 소식 없음"
           else
             git commit -m "소식 자동 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+            git pull --rebase
             git push
           fi
