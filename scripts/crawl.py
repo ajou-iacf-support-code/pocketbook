@@ -62,6 +62,7 @@ SOURCES = [
 DATE_RE = re.compile(r"(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
 LABEL_DATE_RE = re.compile(r"(작성일|등록일|게시일|등록일자|작성일자|게시일자)\s*[:：]?\s*(20\d{2}\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2})")
 NOISE = re.compile(r"\s*(새\s*글|새글|NEW|첨부파일|첨부|파일\s*있음|자세히\s*보기|N)\s*$", re.I)
+GENERIC = re.compile(r"^(상세\s*보기|자세히\s*보기|바로\s*가기|더\s*보기|보기|새\s*창(\s*열림)?|링크|게시물\s*보기|첨부파일|다운로드)$")
 SEQ_RES = [re.compile(r"boardSeq\D{0,8}(\d{4,})"),
            re.compile(r"(?:goView|fn_?[Vv]iew|view\w*|detail\w*)\s*\(([^)]*)\)"),
            re.compile(r"data-(?:seq|no|id|board-?seq)\s*=\s*['\"]?(\d{4,})")]
@@ -144,14 +145,19 @@ def parse_board(src, html, debug):
             a = max(tr.find_all("a"), key=lambda x: len(x.get("title") or x.get_text(strip=True)), default=None)
             if a is not None and len(a.get("title") or a.get_text(strip=True)) > 6:
                 anchors.append(a)
-    items, seen = [], set()
+    items, seen = [], {}
     for a in anchors:
-        inner = a.select_one(".title, .tit, .subject, strong, p")
-        title = clean_title(a.get("title") or (inner.get_text(" ", strip=True) if inner else a.get_text(" ", strip=True)))
-        if len(title) < 4:
-            continue
+        title = pick_title(a)
         row = row_of(a)
+        if not title and row is not None:
+            # 링크 문구가 '상세보기'뿐이면 같은 줄에서 제목처럼 보이는 글자를 찾는다
+            cand = row.select_one(".title, .tit, .subject, strong, dt, h3, h4, p")
+            title = clean_title(cand.get_text(" ", strip=True)) if cand else ""
+        if len(title) < 4 or GENERIC.match(title.replace(" ", "")):
+            continue
         rtext = row.get_text(" ", strip=True) if row else ""
+        if not DATE_RE.search(rtext) and row is not None and row.parent is not None:
+            rtext = row.parent.get_text(" ", strip=True) if len(row.parent.find_all("a", href=True)) <= 3 else rtext
         href = a.get("href") or ""
         if href and not href.startswith(("#", "javascript")):
             url = urljoin(src["url"], href)
@@ -165,12 +171,30 @@ def parse_board(src, html, debug):
             url = src["home"]
         key = url if url != src["home"] else title
         if key in seen:
+            # 같은 글의 링크가 여러 개면 더 긴(제목다운) 쪽을 남긴다
+            if len(title) > len(seen[key]["t"]):
+                seen[key]["t"] = title
             continue
-        seen.add(key)
         first = row.find(["td", "th"]) if row else None
         pin = bool(src.get("pin_word") and first and src["pin_word"] in first.get_text(strip=True))
-        items.append({"t": title, "u": url, "d": norm_date(rtext) if src.get("list_date") else "", "pin": pin})
+        it = {"t": title, "u": url, "d": norm_date(rtext) if src.get("list_date") else "", "pin": pin}
+        seen[key] = it
+        items.append(it)
     return items
+
+
+def pick_title(a):
+    """링크의 title 속성 → 안쪽 제목 요소 → 링크 글자 순으로, '상세보기' 같은 안내 문구는 건너뛴다."""
+    cands = [a.get("title") or ""]
+    inner = a.select_one(".title, .tit, .subject, strong, p")
+    if inner is not None:
+        cands.append(inner.get_text(" ", strip=True))
+    cands.append(a.get_text(" ", strip=True))
+    for c in cands:
+        t = clean_title(c)
+        if len(t) >= 4 and not GENERIC.match(t.replace(" ", "")):
+            return t
+    return ""
 
 
 def detail_date(url):
