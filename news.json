@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-09T20:35+09:00",
+ "updated": "2026-12-09T20:50+09:00",
  "sources": {
   "ajou": {
    "name": "아주대 산학협력단",
    "group": "ajou",
    "home": "https://www.ajou.ac.kr/iacf/info/notice.do",
-   "at": "2026-12-09T20:35+09:00",
+   "at": "2026-12-09T20:50+09:00",
    "ok": false,
    "count": 0,
    "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
@@ -14,7 +14,7 @@
    "name": "한국연구재단",
    "group": "gov",
    "home": "https://www.nrf.re.kr",
-   "at": "2026-12-09T20:35+09:00",
+   "at": "2026-12-09T20:50+09:00",
    "ok": true,
    "count": 30,
    "note": ""
@@ -23,16 +23,17 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-09T20:35+09:00",
+   "at": "2026-12-09T20:50+09:00",
    "ok": true,
    "count": 10,
-   "note": ""
+   "note": "",
+   "debug": "<main id=\"skiphome\" tabindex=\"-1\"> <script> $(function(){ // 240105 <!--운영--> let serachText = 'null' if(serachText && serachText !== 'null') { $('#result .board_list').empty(); $('.board_paging span').remove(); $('.bd_total .navy').empty(); getSerachData() } // 신규등록 /* $('#btnNew').on('click', function(){ $(\"#memberId\").val(\"\"); $('form[name=actionForm]').attr('action', './form.do').submit(); }); */ $('#btn_search').on('click', function(){ //$(\"#bbsSeqNo\").val(\"\"); // $(\"#pageIndex\").val(pageNo); $(\"form[name=actionForm] > input[name=pageIndex]\").val(\"1\"); $(\"#search-form\").attr('action', './list.do').submit(); //$(\"#search-form\").submit(); }); // searchTxt에서 엔터를 누르면 검색되도록 설정. $(\"#searchTxt\").keydown(function(e){ // Enter keyCode 13 if(e.keyCode == 13) { $('#btn_search').click(); } }); }); //수정 및 상세화면 function fn_detail(key){ $(\"#nttSeqNo\").val(key); $(\"form[name=actionForm] > input[nam"
   },
   "moe": {
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-09T20:35+09:00",
+   "at": "2026-12-09T20:50+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -41,7 +42,7 @@
    "name": "R&D 뉴스",
    "group": "rnd",
    "home": "https://news.google.com/search?q=%EC%82%B0%ED%95%99%ED%98%91%EB%A0%A5%EB%8B%A8&hl=ko&gl=KR&ceid=KR:ko",
-   "at": "2026-12-09T20:35+09:00",
+   "at": "2026-12-09T20:50+09:00",
    "ok": true,
    "count": 30,
    "note": ""
@@ -353,6 +354,7 @@
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188073",
    "d": "",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "msit",
    "g": "gov"
   },
@@ -361,6 +363,7 @@
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188072",
    "d": "",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "msit",
    "g": "gov"
   },
@@ -369,6 +372,7 @@
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188066",
    "d": "",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "msit",
    "g": "gov"
   },
@@ -377,6 +381,7 @@
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188069",
    "d": "",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "msit",
    "g": "gov"
   },
@@ -385,6 +390,7 @@
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188068",
    "d": "",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "msit",
    "g": "gov"
   },
@@ -393,6 +399,7 @@
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188065",
    "d": "",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "msit",
    "g": "gov"
   },
@@ -401,6 +408,7 @@
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188063",
    "d": "",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "msit",
    "g": "gov"
   },
@@ -409,6 +417,7 @@
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188067",
    "d": "",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "msit",
    "g": "gov"
   },
@@ -417,6 +426,7 @@
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188064",
    "d": "",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "msit",
    "g": "gov"
   },
@@ -425,6 +435,7 @@
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188060",
    "d": "",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "msit",
    "g": "gov"
   },
@@ -433,6 +444,7 @@
    "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108042&lev=0&m=020402&s=moe",
    "d": "2026-12-09",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "moe",
    "g": "gov"
   },
@@ -441,6 +453,7 @@
    "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108041&lev=0&m=020402&s=moe",
    "d": "2026-12-09",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "moe",
    "g": "gov"
   },
@@ -449,6 +462,7 @@
    "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108040&lev=0&m=020402&s=moe",
    "d": "2026-12-09",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "moe",
    "g": "gov"
   },
@@ -457,6 +471,7 @@
    "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108020&lev=0&m=020402&s=moe",
    "d": "2026-12-08",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "moe",
    "g": "gov"
   },
@@ -465,6 +480,7 @@
    "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108019&lev=0&m=020402&s=moe",
    "d": "2026-12-08",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "moe",
    "g": "gov"
   },
@@ -473,6 +489,7 @@
    "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108018&lev=0&m=020402&s=moe",
    "d": "2026-12-08",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "moe",
    "g": "gov"
   },
@@ -481,6 +498,7 @@
    "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108014&lev=0&m=020402&s=moe",
    "d": "2026-12-08",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "moe",
    "g": "gov"
   },
@@ -489,6 +507,7 @@
    "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108015&lev=0&m=020402&s=moe",
    "d": "2026-12-07",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "moe",
    "g": "gov"
   },
@@ -497,6 +516,7 @@
    "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108006&lev=0&m=020402&s=moe",
    "d": "2026-12-07",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "moe",
    "g": "gov"
   },
@@ -505,6 +525,7 @@
    "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108008&lev=0&m=020402&s=moe",
    "d": "2026-12-07",
    "pin": false,
+   "seen": "2026-12-09",
    "src": "moe",
    "g": "gov"
   },
@@ -569,6 +590,16 @@
    "g": "rnd"
   },
   {
+   "t": "화순군, 조선대 산학협력단과 산업단지 입주협약 체결",
+   "u": "https://news.google.com/rss/articles/CBMiREFVX3lxTFB5SV9iRTkxUTB3QVlrcVVDem5QUW5qNzY1UjQzTnh2S3MyZFFEdkxxd1VId3h5VTlWTFkzOEMzZE1MTHZk?oc=5",
+   "d": "2026-12-09",
+   "via": "일등방송",
+   "img": "",
+   "pin": false,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "화순군, 조선대학교 산학협력단과 산업단지 입주협약 체결",
    "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE16Y2xaTHNiM0locnZELTM4by1JdFF6dHpEYVQ2NGxjaUI1NkV4S0FPN1VNVE41OGdCbnRqOGhVa0lSNEpYd01MRVhsdEdVLUpt?oc=5",
    "d": "2026-12-09",
@@ -614,16 +645,6 @@
    "d": "2026-12-09",
    "via": "베리타스알파",
    "img": "",
-   "pin": false,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "용인시산업진흥원, 단국대 산학협력단과 업무협약 체결",
-   "u": "https://www.globalnewsagency.kr/news/articleView.html?idxno=509694",
-   "d": "2026-12-09",
-   "via": "글로벌뉴스통신GNA",
-   "img": "https://www.bing.com/th?id=ONUT.DKNvRhtBm64JUp3t6d4QlQ&pid=News&w=240&h=160&c=14",
    "pin": false,
    "src": "rnd",
    "g": "rnd"
