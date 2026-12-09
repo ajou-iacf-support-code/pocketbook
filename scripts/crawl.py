@@ -85,9 +85,9 @@ def norm_date(text):
         return ""
 
 
-def get(url, timeout=25):
+def get(url, timeout=25, tries=2):
     last = None
-    for i in range(2):
+    for i in range(tries):
         try:
             r = S.get(url, timeout=timeout)
             r.raise_for_status()
@@ -281,7 +281,125 @@ def key_of(t):
     return re.sub(r"[^0-9A-Za-z가-힣]", "", t)[:40]
 
 
-def collect_news(src):
+IMG_MAX = 25        # 한 번 실행에 썸네일을 찾으려고 여는 기사 수(출처별)
+BAD_IMG = re.compile(r"(logo|icon|banner|btn|button|blank|spacer|default|noimg|no_image|sprite|share|kakao|facebook|twitter|naver_|ad[_-]|/ads?/)", re.I)
+
+
+def google_real_url(url):
+    """구글 뉴스 중계 주소를 실제 언론사 기사 주소로 바꾼다(실패하면 빈 값)."""
+    m = re.search(r"/(?:rss/)?articles/([^?/]+)", url)
+    if not m or "news.google.com" not in url:
+        return url
+    art = m.group(1)
+    html = get(f"https://news.google.com/rss/articles/{art}", timeout=10, tries=1)
+    soup = BeautifulSoup(html, "html.parser")
+    el = soup.select_one("[data-n-a-sg][data-n-a-ts]")
+    if el is None:
+        return ""
+    sg, ts = el["data-n-a-sg"], el["data-n-a-ts"]
+    inner = ('["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],'
+             '"X","X",1,[1,1,1],1,1,null,0,0,null,0],"%s",%s,"%s"]' % (art, ts, sg))
+    r = S.post("https://news.google.com/_/DotsSplashUi/data/batchexecute",
+               data={"f.req": json.dumps([[["Fbv4je", inner]]])},
+               headers={"Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"}, timeout=10)
+    r.raise_for_status()
+    for line in r.text.splitlines():
+        line = line.strip()
+        if not line.startswith("[["):
+            continue
+        try:
+            data = json.loads(line)
+        except ValueError:
+            continue
+        for row in data:
+            if isinstance(row, list) and len(row) > 2 and row[1] == "Fbv4je" and row[2]:
+                got = json.loads(row[2])
+                if len(got) > 1 and str(got[1]).startswith("http"):
+                    return got[1]
+    m2 = re.search(r'garturlres\\?",\\?"(https?://[^"\\]+)', r.text)
+    return m2.group(1) if m2 else ""
+
+
+def page_image(url):
+    """기사 페이지에서 대표 이미지(og:image 등)를 찾는다."""
+    html = get(url, timeout=10, tries=1)
+    soup = BeautifulSoup(html, "html.parser")
+    cands = []
+    for sel, attr in (('meta[property="og:image"]', "content"), ('meta[property="og:image:url"]', "content"),
+                      ('meta[name="twitter:image"]', "content"), ('meta[name="twitter:image:src"]', "content"),
+                      ('link[rel="image_src"]', "href"), ('meta[itemprop="image"]', "content")):
+        for el in soup.select(sel):
+            if el.get(attr):
+                cands.append(el[attr])
+    if True:
+        body = soup.select_one("article, #article, .article, #articleBody, .article_body, #article-view-content-div, .news_body, #newsct_article, .view_con") or soup
+        for im in body.find_all("img"):
+            src = im.get("data-src") or im.get("data-original") or im.get("src") or ""
+            w = im.get("width") or ""
+            if src and not src.startswith("data:") and not (w.isdigit() and int(w) < 120):
+                cands.append(src)
+            if len(cands) >= 3:
+                break
+    for c in cands:
+        c = urljoin(url, c.strip())
+        if c.startswith("//"):
+            c = "https:" + c
+        if c.startswith("http://"):
+            c = "https://" + c[7:]
+        if c.startswith("https://") and not BAD_IMG.search(c):
+            return c
+    return ""
+
+
+def bing_title_image(title):
+    """같은 제목으로 빙 뉴스를 검색해 썸네일을 얻는다(최후 수단)."""
+    for it in parse_bing(get(bing_rss('"' + title[:60] + '"'), timeout=10, tries=1))[:5]:
+        if it["img"] and (key_of(it["t"])[:18] == key_of(title)[:18]):
+            return it["img"], it["u"]
+    return "", ""
+
+
+def enrich_images(items, old_items):
+    """썸네일이 없는 기사: ① 실제 기사 주소 확인 → ② 기사 대표 이미지 → ③ 빙 제목 검색. 결과는 저장해 다시 찾지 않는다."""
+    cache = {}
+    for i in old_items:
+        cache[i["u"]] = i
+        if i.get("orig"):
+            cache[i["orig"]] = i
+    tried = 0
+    for it in items:
+        old = cache.get(it["u"])
+        if old:
+            if old.get("orig"):
+                it["orig"], it["u"] = old["orig"], old["u"]
+            if not it["img"] and old.get("img"):
+                it["img"] = old["img"]
+            if old.get("imgtry"):
+                it["imgtry"] = True
+        if it["img"] or it.get("imgtry") or tried >= IMG_MAX:
+            continue
+        tried += 1
+        it["imgtry"] = True
+        real = it["u"]
+        try:
+            if "news.google.com" in it["u"]:
+                real = google_real_url(it["u"])
+                if real:
+                    it["orig"], it["u"] = it["u"], real
+            if real:
+                it["img"] = page_image(real)
+        except Exception:  # noqa: BLE001
+            pass
+        if not it["img"]:
+            try:
+                img, _ = bing_title_image(it["t"])
+                it["img"] = img
+            except Exception:  # noqa: BLE001
+                pass
+        time.sleep(0.4)
+
+
+def collect_news(src, old_items=()):
     """구글 뉴스(제목·출처)와 빙 뉴스(썸네일)를 합친다. 같은 기사는 제목으로 묶는다."""
     g, b, notes = [], [], []
     try:
@@ -304,9 +422,12 @@ def collect_news(src):
         idx[k] = it
         merged.append(it)
     merged.sort(key=lambda x: x["d"], reverse=True)
+    merged = merged[:KEEP]
     for it in merged:
         it["pin"] = False
-    return merged[:KEEP], " / ".join(notes)
+    enrich_images(merged, old_items)
+    n = sum(1 for i in merged if i["img"])
+    return merged, " / ".join(notes + [f"썸네일 {n}/{len(merged)}건"])
 
 
 def collect_board(src, old_items):
@@ -379,7 +500,7 @@ def main(argv):
         info = {"name": src["name"], "group": src["group"], "home": src["home"], "at": result["updated"]}
         try:
             if src["kind"] == "news":
-                items, note = collect_news(src)
+                items, note = collect_news(src, prev)
                 dbg = ""
             else:
                 items, note, dbg = collect_board(src, prev)
