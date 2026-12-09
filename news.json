@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-09T20:50+09:00",
+ "updated": "2026-12-09T20:57+09:00",
  "sources": {
   "ajou": {
    "name": "아주대 산학협력단",
    "group": "ajou",
    "home": "https://www.ajou.ac.kr/iacf/info/notice.do",
-   "at": "2026-12-09T20:50+09:00",
+   "at": "2026-12-09T20:57+09:00",
    "ok": false,
    "count": 0,
    "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
@@ -14,7 +14,7 @@
    "name": "한국연구재단",
    "group": "gov",
    "home": "https://www.nrf.re.kr",
-   "at": "2026-12-09T20:50+09:00",
+   "at": "2026-12-09T20:57+09:00",
    "ok": true,
    "count": 30,
    "note": ""
@@ -23,17 +23,16 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-09T20:50+09:00",
+   "at": "2026-12-09T20:57+09:00",
    "ok": true,
    "count": 10,
-   "note": "",
-   "debug": "<main id=\"skiphome\" tabindex=\"-1\"> <script> $(function(){ // 240105 <!--운영--> let serachText = 'null' if(serachText && serachText !== 'null') { $('#result .board_list').empty(); $('.board_paging span').remove(); $('.bd_total .navy').empty(); getSerachData() } // 신규등록 /* $('#btnNew').on('click', function(){ $(\"#memberId\").val(\"\"); $('form[name=actionForm]').attr('action', './form.do').submit(); }); */ $('#btn_search').on('click', function(){ //$(\"#bbsSeqNo\").val(\"\"); // $(\"#pageIndex\").val(pageNo); $(\"form[name=actionForm] > input[name=pageIndex]\").val(\"1\"); $(\"#search-form\").attr('action', './list.do').submit(); //$(\"#search-form\").submit(); }); // searchTxt에서 엔터를 누르면 검색되도록 설정. $(\"#searchTxt\").keydown(function(e){ // Enter keyCode 13 if(e.keyCode == 13) { $('#btn_search').click(); } }); }); //수정 및 상세화면 function fn_detail(key){ $(\"#nttSeqNo\").val(key); $(\"form[name=actionForm] > input[nam"
+   "note": ""
   },
   "moe": {
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-09T20:50+09:00",
+   "at": "2026-12-09T20:57+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -42,7 +41,7 @@
    "name": "R&D 뉴스",
    "group": "rnd",
    "home": "https://news.google.com/search?q=%EC%82%B0%ED%95%99%ED%98%91%EB%A0%A5%EB%8B%A8&hl=ko&gl=KR&ceid=KR:ko",
-   "at": "2026-12-09T20:50+09:00",
+   "at": "2026-12-09T20:57+09:00",
    "ok": true,
    "count": 30,
    "note": ""
@@ -131,7 +130,7 @@
   },
   {
    "t": "한경식 교수, 한국낙농식품과학회 신임 회장에",
-   "u": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1KcS1CZjNkVHJFcXlGd0N4ZTlMODhFRXI5QVYwVG1TLU5qQlgydjh1UG1pWGNTVTVObldXUUktVWtPZm8xeWRKV1R6NHpOTlBORnJqc2xVbUdLU1pjLWlRVEFMMA?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9vSG1hZ1gtaUNuNnVrQXdvY2pUTGFPS2ZnMzdGUTRGZVV0QnB5VHhNY2lGQ1o3TWtodW5ZWk5SQTRkQ1k0Nm9vNktldFlDMGVmeWxtWW9RX1RkenVVbzhRR3lFUDdQQ2Rl?oc=5",
    "d": "2026-12-08",
    "via": "축산신문",
    "img": "",
@@ -291,9 +290,9 @@
   },
   {
    "t": "응급시 혈액 대체제·폭염 대비 무전력 냉방…연구 추진",
-   "u": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFByUlRoTVhnSTdmNDBTcmRNVTNLN3VWS0ZtN0lOUDdoSEVGTlRfWGhjbko1MWpQX2I5N0pnTmdGU05XT0VlYnhTZWwyNi1KQzJRdGhEUGl5Mk54YXPSAWBBVV95cUxPWXU3dlZoLUQzVkFmRExtQjIza2FhSGFDaTFKTU1iRkR1VmpxUVRrTmp3MjN1bEpKMUV5Z0RRbjdiWl8tMFViWDRvUW5ndUNwZlZrMV9TcHRJTld2cTkxY0I?oc=5",
+   "u": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9zMndBZGZOYmxIa1JnUFFGajFYc0kzaVRKa2kzNWdRM3pxN09Hc0htc3h3aHdMNmZSdWZvcXhXY3VBTW5FSHhBZm9oMmRCUDcxd3c?oc=5",
    "d": "2026-12-04",
-   "via": "연합뉴스",
+   "via": "매일경제 마켓",
    "img": "",
    "pin": false,
    "src": "nrf",
@@ -352,7 +351,7 @@
   {
    "t": "부처 역량 하나로 모아 ‘창업의 벽’ 허문다 국무총리 주재 「국가창업시대 전략위원회」 가동",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188073",
-   "d": "",
+   "d": "2026-12-09",
    "pin": false,
    "seen": "2026-12-09",
    "src": "msit",
@@ -361,7 +360,7 @@
   {
    "t": "(보도참고) 딥테크 창업을 통해 7대 SEED를 대한민국의 미래 성장동력으로 키운다",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188072",
-   "d": "",
+   "d": "2026-12-10",
    "pin": false,
    "seen": "2026-12-09",
    "src": "msit",
@@ -370,7 +369,7 @@
   {
    "t": "‘정보보호산업이 만드는 모두가 안전한 인공지능 대전환 시대’ ‘2026 정보보호 산업인의 밤’ 기념행사 개최",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188066",
-   "d": "",
+   "d": "2026-12-10",
    "pin": false,
    "seen": "2026-12-09",
    "src": "msit",
@@ -379,7 +378,7 @@
   {
    "t": "연구조합, 기술교류와 협력을 통해 산업기술 미래를 열다",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188069",
-   "d": "",
+   "d": "2026-12-10",
    "pin": false,
    "seen": "2026-12-09",
    "src": "msit",
@@ -388,7 +387,7 @@
   {
    "t": "과학기술인이 존중받는 나라, 출입국 심사부터 국가가 예우한다",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188068",
-   "d": "",
+   "d": "2026-12-10",
    "pin": false,
    "seen": "2026-12-09",
    "src": "msit",
@@ -397,7 +396,7 @@
   {
    "t": "첨단기술의 공통 병목과 미지 영역 개척, 융합연구로 돌파구 찾는다",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188065",
-   "d": "",
+   "d": "2026-12-09",
    "pin": false,
    "seen": "2026-12-09",
    "src": "msit",
@@ -406,7 +405,7 @@
   {
    "t": "배경훈 부총리, 「6G Vision Fest 2026」에서 한국 통신산업 재도약 미래상 제시 - 인공지능 기지국에서 저궤도 위성까지... 민관 생태계 협력 통해 6세대 이동통신 승부 건다 -",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188063",
-   "d": "",
+   "d": "2026-12-09",
    "pin": false,
    "seen": "2026-12-09",
    "src": "msit",
@@ -415,7 +414,7 @@
   {
    "t": "과기정통부, ‘양자내성암호 전환’ 민간 확산 발판 마련",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188067",
-   "d": "",
+   "d": "2026-12-09",
    "pin": false,
    "seen": "2026-12-09",
    "src": "msit",
@@ -424,7 +423,7 @@
   {
    "t": "[관계부처 합동] 한국이 제시하는 글로벌 과학기술의 미래, ｢2026 K-S&T 글로벌 포럼｣ 개최",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188064",
-   "d": "",
+   "d": "2026-12-10",
    "pin": false,
    "seen": "2026-12-09",
    "src": "msit",
@@ -433,7 +432,7 @@
   {
    "t": "과기정통부, 엔비디아와 함께 차세대 지능형 기지국 혁신 선도",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188060",
-   "d": "",
+   "d": "2026-12-09",
    "pin": false,
    "seen": "2026-12-09",
    "src": "msit",
@@ -540,16 +539,6 @@
    "g": "rnd"
   },
   {
-   "t": "거제대 산학협력단, 외국인노동자지원센터 운영 다시 맡는다",
-   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1oRWx2bVRZR2FNN1BmT2dqMDNlUnFzaFlfazh6Zm1NZ3pQbGFsMDRGWmpzZ1RYMEp3UGh5aWUxbHFqU2VNUFUyOGJMMUlObXFKV05kSmVORWlLMGE5b05kUnc1WGRwYkFRRUVOZURn?oc=5",
-   "d": "2026-12-09",
-   "via": "거제신문",
-   "img": "",
-   "pin": false,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "거제대 산학협력단, 거제외국인노동자지원센터 2027~2029년 재선정",
    "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5BVVV5M0ZTdlBFbzAzWDNVN0NoUGRfcGZxcGlVSU9zVmwybEZCR3hJUkZCaU1HbTdOOV9wUk5MTzZzNXVmUS1HZFZhQTVtc2owZzlqQUczS3RjYW1LNkwyTS1mWU9uUm5ILXRJ?oc=5",
    "d": "2026-12-09",
@@ -560,10 +549,10 @@
    "g": "rnd"
   },
   {
-   "t": "용인시산업진흥원, 단국대학교 산학협력단과 업무협약 체결",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBNN3FJSng4Sy1pOF8tUVdMTzVWRTRDYXVab2RJS0VNM2E0WF8yQXJuUWVRVS1LYlBXZjVKU0FmbHlQVXlrelQzQVlIZmVCa0VVSVVyT1N5TTdHYzl3QXFCM1V5TEJXenFSMEZr0gFrQVVfeXFMUE03cUlKeDhLLWk4Xy1RV0xPNVZFNENhdVpvZElLRU0zYTRYXzJBcm5RZVFVLUtiUFdmNUpTQWZseVBVeWt6VDNBWUhmZUJrRVVJVXJPU3lNN0djOXdBcUIzVXlMQld6cVIwRms?oc=5",
+   "t": "거제대 산학협력단, 외국인노동자지원센터 운영 다시 맡는다",
+   "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1oRWx2bVRZR2FNN1BmT2dqMDNlUnFzaFlfazh6Zm1NZ3pQbGFsMDRGWmpzZ1RYMEp3UGh5aWUxbHFqU2VNUFUyOGJMMUlObXFKV05kSmVORWlLMGE5b05kUnc1WGRwYkFRRUVOZURn?oc=5",
    "d": "2026-12-09",
-   "via": "서울매일신문",
+   "via": "거제신문",
    "img": "",
    "pin": false,
    "src": "rnd",
@@ -580,6 +569,16 @@
    "g": "rnd"
   },
   {
+   "t": "용인시산업진흥원, 단국대학교 산학협력단과 업무협약 체결",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBNN3FJSng4Sy1pOF8tUVdMTzVWRTRDYXVab2RJS0VNM2E0WF8yQXJuUWVRVS1LYlBXZjVKU0FmbHlQVXlrelQzQVlIZmVCa0VVSVVyT1N5TTdHYzl3QXFCM1V5TEJXenFSMEZr0gFrQVVfeXFMUE03cUlKeDhLLWk4Xy1RV0xPNVZFNENhdVpvZElLRU0zYTRYXzJBcm5RZVFVLUtiUFdmNUpTQWZseVBVeWt6VDNBWUhmZUJrRVVJVXJPU3lNN0djOXdBcUIzVXlMQld6cVIwRms?oc=5",
+   "d": "2026-12-09",
+   "via": "서울매일신문",
+   "img": "",
+   "pin": false,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "우송대, 4i ICC 우수기업 20개사와 산학협력 교류회 개최",
    "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9QNmdmTWE5MzNvMGJoN05pN0hZSkZvVFRmUE9VT0VqdGlfcnJfYzRwa3pUdnlyN1c5dU1nYkx0Rkx0ekJ5eUd2UHVnWlVmSVE1c2VsM21BY2gzaE9udXczaA?oc=5",
    "d": "2026-12-09",
@@ -590,20 +589,20 @@
    "g": "rnd"
   },
   {
-   "t": "화순군, 조선대 산학협력단과 산업단지 입주협약 체결",
-   "u": "https://news.google.com/rss/articles/CBMiREFVX3lxTFB5SV9iRTkxUTB3QVlrcVVDem5QUW5qNzY1UjQzTnh2S3MyZFFEdkxxd1VId3h5VTlWTFkzOEMzZE1MTHZk?oc=5",
+   "t": "화순군, 조선대학교 산학협력단과 산업단지 입주협약 체결",
+   "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE16Y2xaTHNiM0locnZELTM4by1JdFF6dHpEYVQ2NGxjaUI1NkV4S0FPN1VNVE41OGdCbnRqOGhVa0lSNEpYd01MRVhsdEdVLUpt?oc=5",
    "d": "2026-12-09",
-   "via": "일등방송",
+   "via": "경남포스트",
    "img": "",
    "pin": false,
    "src": "rnd",
    "g": "rnd"
   },
   {
-   "t": "화순군, 조선대학교 산학협력단과 산업단지 입주협약 체결",
-   "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE16Y2xaTHNiM0locnZELTM4by1JdFF6dHpEYVQ2NGxjaUI1NkV4S0FPN1VNVE41OGdCbnRqOGhVa0lSNEpYd01MRVhsdEdVLUpt?oc=5",
+   "t": "화순군, 조선대 산학협력단과 산업단지 입주협약 체결",
+   "u": "https://news.google.com/rss/articles/CBMiREFVX3lxTFB5SV9iRTkxUTB3QVlrcVVDem5QUW5qNzY1UjQzTnh2S3MyZFFEdkxxd1VId3h5VTlWTFkzOEMzZE1MTHZk?oc=5",
    "d": "2026-12-09",
-   "via": "경남포스트",
+   "via": "일등방송",
    "img": "",
    "pin": false,
    "src": "rnd",
@@ -650,6 +649,16 @@
    "g": "rnd"
   },
   {
+   "t": "용인시산업진흥원, 단국대 산학협력단과 업무협약 체결",
+   "u": "https://www.globalnewsagency.kr/news/articleView.html?idxno=509694",
+   "d": "2026-12-09",
+   "via": "글로벌뉴스통신GNA",
+   "img": "https://www.bing.com/th?id=ONUT.DKNvRhtBm64JUp3t6d4QlQ&pid=News&w=240&h=160&c=14",
+   "pin": false,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "우송대, ‘2026 SW중심대학 산학협력 기업포럼’ 성료",
    "u": "https://news.google.com/rss/articles/CBMickFVX3lxTE84Q3pPUWlsMVFtODNxOXdkOVgyNm4wM2d5NU1NTnRNeEhGWkI3bW5HQnFHcExJWnNZUU13Zi1kcUswM1VkWWxVSUl0bm5Pd3dIb3F6VF9oME10bWNDV1BIc0c0N0hBbmxaeDlrUmgxZlV1QQ?oc=5",
    "d": "2026-12-08",
@@ -670,10 +679,10 @@
    "g": "rnd"
   },
   {
-   "t": "우송대, 산학협력 기업 20곳과 AI·SW 인재양성 방안 모색",
-   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE54b3RMdW9tOFhSSEJVV3RKeGc0WHNZdkJVOHlsYXpkaTc3ak13N3EtTUdzWi1hX0hJbUh2Qy1xN3AtSTdfcm5rMVF4MjdlOURkNjg3aEh6bDh3cm9GdXpKOU1qSFJuZmUwOGtj?oc=5",
+   "t": "전문대교협, 교육혁신·산학협력 빛낸 ‘전문대학인상’ 6명 선정",
+   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBVUU5Kd1Z3UUdkSXdGV0U5dTdMc2xHSG5VakFQckxiMmxJYkxmdVIycTJJY2pTYnVsSXNIajNQMkFHRkZEOThCRDNzU3QyTFcxLXFpZWp3LVlkR0toS1hXZ0p1ZGR2Sy1uajR5ZFYzUQ?oc=5",
    "d": "2026-12-08",
-   "via": "충청뉴스",
+   "via": "서울신문",
    "img": "",
    "pin": false,
    "src": "rnd",
@@ -690,10 +699,10 @@
    "g": "rnd"
   },
   {
-   "t": "전문대교협, 교육혁신·산학협력 빛낸 ‘전문대학인상’ 6명 선정",
-   "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBVUU5Kd1Z3UUdkSXdGV0U5dTdMc2xHSG5VakFQckxiMmxJYkxmdVIycTJJY2pTYnVsSXNIajNQMkFHRkZEOThCRDNzU3QyTFcxLXFpZWp3LVlkR0toS1hXZ0p1ZGR2Sy1uajR5ZFYzUQ?oc=5",
+   "t": "우송대, 산학협력 기업 20곳과 AI·SW 인재양성 방안 모색",
+   "u": "https://news.google.com/rss/articles/CBMia0FVX3lxTE54b3RMdW9tOFhSSEJVV3RKeGc0WHNZdkJVOHlsYXpkaTc3ak13N3EtTUdzWi1hX0hJbUh2Qy1xN3AtSTdfcm5rMVF4MjdlOURkNjg3aEh6bDh3cm9GdXpKOU1qSFJuZmUwOGtj?oc=5",
    "d": "2026-12-08",
-   "via": "서울신문",
+   "via": "충청뉴스",
    "img": "",
    "pin": false,
    "src": "rnd",
@@ -814,16 +823,6 @@
    "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1aa0FIZ0ZKUkdtQl9BR0w2Z2ZUNUs0RG5Hb0JsTDEwNEx5VnBkZm4zaWhFX3pOb0xneG1lUG1HQVFVMnJFTW5OR25SZkxpMzJ3TjBnd3lPYXU3bDQ0OUhuMTlPekRrSTF0Ync?oc=5",
    "d": "2026-12-07",
    "via": "고양신문",
-   "img": "",
-   "pin": false,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "국립경국대 산학협력단, 발명특허대전 한국발명진흥회장상 수상",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5jR29Ga3VfdWZYdVAwaFlJU3lfdmhSb2s5ZnRiTm5UejZpQ3lpcnFrekhGdHphQmZRM0RQbmF6WGRhYjBpa2ZsZ0xYX01MWFlWTDN0anozQWZ3al9Nb2N6UDRrZjlsVzQ?oc=5",
-   "d": "2026-12-07",
-   "via": "국제i저널",
    "img": "",
    "pin": false,
    "src": "rnd",
