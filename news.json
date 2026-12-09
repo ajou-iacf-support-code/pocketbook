@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-09T20:26+09:00",
+ "updated": "2026-12-09T20:28+09:00",
  "sources": {
   "ajou": {
    "name": "아주대 산학협력단",
    "group": "ajou",
    "home": "https://www.ajou.ac.kr/iacf/info/notice.do",
-   "at": "2026-12-09T20:26+09:00",
+   "at": "2026-12-09T20:28+09:00",
    "ok": false,
    "count": 0,
    "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
@@ -14,7 +14,7 @@
    "name": "한국연구재단",
    "group": "gov",
    "home": "https://www.nrf.re.kr",
-   "at": "2026-12-09T20:26+09:00",
+   "at": "2026-12-09T20:28+09:00",
    "ok": true,
    "count": 30,
    "note": ""
@@ -23,7 +23,7 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-09T20:26+09:00",
+   "at": "2026-12-09T20:28+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -32,7 +32,7 @@
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-09T20:26+09:00",
+   "at": "2026-12-09T20:28+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -41,7 +41,7 @@
    "name": "R&D 뉴스",
    "group": "rnd",
    "home": "https://news.google.com/search?q=%EC%82%B0%ED%95%99%ED%98%91%EB%A0%A5%EB%8B%A8&hl=ko&gl=KR&ceid=KR:ko",
-   "at": "2026-12-09T20:26+09:00",
+   "at": "2026-12-09T20:28+09:00",
    "ok": true,
    "count": 30,
    "note": ""
@@ -159,20 +159,20 @@
    "g": "gov"
   },
   {
-   "t": "순천향대 산학협력단, 연구행정 혁신 공로… 한국연구재단 이사장상",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE11WXc4Rlp2MEdNWm1zLWdrZ1FWRjZ3V3hsdG52MFVGVUs5ZklpT2VqZFhpYWJzbVJBX3FvTWJUNTdMN0EwdVhKdVJBWHpweHh4SGtaYWE5N0x6UE53cl9wdVV3ZGxQQ1gtVmc?oc=5",
+   "t": "순천향대 산학협력단,한국연구재단 이사장상 수상",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE84VDl6THhPNXcyMjQ2UENtV3Z3UFBIMExHZno4Ykt4eEtTY2oyRFF1SEFQQlJTZWFKTS14SnVkUVlWUXdiM2h5QzRKMnd5YnFqWkZxbHNxczRnTGVjWTZEUnVRMTJnWXBnaXFYQVotTGs?oc=5",
    "d": "2026-12-07",
-   "via": "천지일보",
+   "via": "충청일보",
    "img": "",
    "pin": false,
    "src": "nrf",
    "g": "gov"
   },
   {
-   "t": "순천향대 산학협력단,한국연구재단 이사장상 수상",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE84VDl6THhPNXcyMjQ2UENtV3Z3UFBIMExHZno4Ykt4eEtTY2oyRFF1SEFQQlJTZWFKTS14SnVkUVlWUXdiM2h5QzRKMnd5YnFqWkZxbHNxczRnTGVjWTZEUnVRMTJnWXBnaXFYQVotTGs?oc=5",
+   "t": "순천향대 산학협력단, 연구행정 혁신 공로… 한국연구재단 이사장상",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE11WXc4Rlp2MEdNWm1zLWdrZ1FWRjZ3V3hsdG52MFVGVUs5ZklpT2VqZFhpYWJzbVJBX3FvTWJUNTdMN0EwdVhKdVJBWHpweHh4SGtaYWE5N0x6UE53cl9wdVV3ZGxQQ1gtVmc?oc=5",
    "d": "2026-12-07",
-   "via": "충청일보",
+   "via": "천지일보",
    "img": "",
    "pin": false,
    "src": "nrf",
@@ -189,21 +189,21 @@
    "g": "gov"
   },
   {
-   "t": "순천향대 산학협력단 한국연구재단 이사장상.. 부속병원 연구비 통합 관리/연구행정통합시스템 도입",
-   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfb1BDSUp6NVlNeVZHdG5rbkF1X09UYkZMbEs4UkN6akhZRi1jcU5CZXkyTkNnSlRTRVFnd1hPOWtCRnpPWHUwaWthV3hVZ3J5YmUwVGFUNTM3S3V5QmgwMUt0VzVwYktleldLNA?oc=5",
-   "d": "2026-12-07",
-   "via": "베리타스알파",
-   "img": "",
-   "pin": false,
-   "src": "nrf",
-   "g": "gov"
-  },
-  {
    "t": "순천향대, 연구행정 혁신 성과로 한국연구재단 이사장상 수상",
    "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1rYl96aTZFQjlNTmVSakM2bjJtUWxsSWdhYzhCUDVSTW5FNjR6dTlPXzhHdUowM3ZfaGdOYXhJRVdPSndseWQ1YXNaVE1kV0RZY3doNm5wT3RvaEJZZzIzcTN3bEdEdWU4TWx1aGF3?oc=5",
    "d": "2026-12-07",
    "via": "아시아투데이",
    "img": "https://www.bing.com/th?id=ONUT.LLXm_n3zUqf-g559jcAfLA&pid=News&w=240&h=160&c=14",
+   "pin": false,
+   "src": "nrf",
+   "g": "gov"
+  },
+  {
+   "t": "순천향대 산학협력단 한국연구재단 이사장상.. 부속병원 연구비 통합 관리/연구행정통합시스템 도입",
+   "u": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBfb1BDSUp6NVlNeVZHdG5rbkF1X09UYkZMbEs4UkN6akhZRi1jcU5CZXkyTkNnSlRTRVFnd1hPOWtCRnpPWHUwaWthV3hVZ3J5YmUwVGFUNTM3S3V5QmgwMUt0VzVwYktleldLNA?oc=5",
+   "d": "2026-12-07",
+   "via": "베리타스알파",
+   "img": "",
    "pin": false,
    "src": "nrf",
    "g": "gov"
@@ -239,21 +239,21 @@
    "g": "gov"
   },
   {
-   "t": "AI·기술사업화 전문가 수혈…한국연구재단, R&D 정책자문 강화",
-   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBzeDI3cUpqbzEzSnJRMm9qRlhmOUVXRW1hOVNYbEZMY2VFWkltbVJ4MkZIak9JWmc1LVRibHlZVFBNOUVabWF0bzh0OW1fbU9qb294UF9B?oc=5",
-   "d": "2026-12-06",
-   "via": "헤럴드경제",
-   "img": "https://www.bing.com/th?id=ONUT.e4WRFpczy6AkLEUNfc3GkQ&pid=News&w=240&h=160&c=14",
-   "pin": false,
-   "src": "nrf",
-   "g": "gov"
-  },
-  {
    "t": "연구재단, 정책자문위원 11명→15명···AI·기술사업화 전문가 합류",
    "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5pdmZweldRM1ZpVWtyOWV6djRhWi1TQUpXNUM1cEdvTTlIRWp3ZUljeVlRYmZjamloTERjZ0tRWXlqY0pKaDhGU2c3RWRBckRzZ2ZIMURzSjhCeHlwWWI1RjNUbEdLdVZaY2c?oc=5",
    "d": "2026-12-06",
    "via": "헬로디디",
    "img": "",
+   "pin": false,
+   "src": "nrf",
+   "g": "gov"
+  },
+  {
+   "t": "AI·기술사업화 전문가 수혈…한국연구재단, R&D 정책자문 강화",
+   "u": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBzeDI3cUpqbzEzSnJRMm9qRlhmOUVXRW1hOVNYbEZMY2VFWkltbVJ4MkZIak9JWmc1LVRibHlZVFBNOUVabWF0bzh0OW1fbU9qb294UF9B?oc=5",
+   "d": "2026-12-06",
+   "via": "헤럴드경제",
+   "img": "https://www.bing.com/th?id=ONUT.e4WRFpczy6AkLEUNfc3GkQ&pid=News&w=240&h=160&c=14",
    "pin": false,
    "src": "nrf",
    "g": "gov"
@@ -549,16 +549,6 @@
    "g": "rnd"
   },
   {
-   "t": "화순군, 조선대학교 산학협력단과 산업단지 입주협약 체결",
-   "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1LLWlvWHBubWJfNmh4Zlhya051OGctbDg2X0txNFAxZTBScExhQmJQOFFWZklOUjZQNDl5MnZXSXJuT3ZiUEVReGw3LXRtWnlpblp4SEVFVFNENEFvaTBYLXpNZ3M?oc=5",
-   "d": "2026-12-09",
-   "via": "정도일보",
-   "img": "",
-   "pin": false,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "우송대, 산학협력 우수기업 교류회… 4i ICC 20社 참여",
    "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTE11RDlOYjluUTZ6ZV8xV01iOUZ1ZFVLQ1hFSFpvZ0w2QUVZX1Nta1VkLWtDd1lIUzhsTnNfUHBSWGFxQXZzWjJkY1BXWGxCazNkeWNIb3hmdlBJUXFfQ3c1YU9ETzBiemNPeExsTld0WmZyVUU?oc=5",
    "d": "2026-12-09",
@@ -573,6 +563,16 @@
    "u": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9QNmdmTWE5MzNvMGJoN05pN0hZSkZvVFRmUE9VT0VqdGlfcnJfYzRwa3pUdnlyN1c5dU1nYkx0Rkx0ekJ5eUd2UHVnWlVmSVE1c2VsM21BY2gzaE9udXczaA?oc=5",
    "d": "2026-12-09",
    "via": "뉴스1",
+   "img": "",
+   "pin": false,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "화순군, 조선대학교 산학협력단과 산업단지 입주협약 체결",
+   "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE16Y2xaTHNiM0locnZELTM4by1JdFF6dHpEYVQ2NGxjaUI1NkV4S0FPN1VNVE41OGdCbnRqOGhVa0lSNEpYd01MRVhsdEdVLUpt?oc=5",
+   "d": "2026-12-09",
+   "via": "경남포스트",
    "img": "",
    "pin": false,
    "src": "rnd",
@@ -609,21 +609,21 @@
    "g": "rnd"
   },
   {
-   "t": "전주비전대 산학협력단 앵커사업단 백윤선 직원 '전북특별자치도의회의장상' 수상..창업 활성화 기여",
-   "u": "https://www.veritas-a.com/news/articleView.html?idxno=642048",
-   "d": "2026-12-09",
-   "via": "베리타스알파",
-   "img": "",
-   "pin": false,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "용인시산업진흥원, 단국대 산학협력단과 업무협약 체결",
    "u": "https://www.globalnewsagency.kr/news/articleView.html?idxno=509694",
    "d": "2026-12-09",
    "via": "글로벌뉴스통신GNA",
    "img": "https://www.bing.com/th?id=ONUT.DKNvRhtBm64JUp3t6d4QlQ&pid=News&w=240&h=160&c=14",
+   "pin": false,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "전주비전대 산학협력단 앵커사업단 백윤선 직원 '전북특별자치도의회의장상' 수상..창업 활성화 기여",
+   "u": "https://www.veritas-a.com/news/articleView.html?idxno=642048",
+   "d": "2026-12-09",
+   "via": "베리타스알파",
+   "img": "",
    "pin": false,
    "src": "rnd",
    "g": "rnd"
@@ -669,16 +669,6 @@
    "g": "rnd"
   },
   {
-   "t": "신성대, 한국대학신문 대학대상 산학협력 우수대학 선정",
-   "u": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1KN3JQVXk2dWJ1M2FEY1FFakVvVVlHOFd2YlF1VUxFS3cxZFhLWDgxWEJUMTdpOVpiaE5pRTlOTGprSXpBSkUwODA3NzNkYW03LXRSM09PLVpMb2swQXowcFlGbUwxUdIBakFVX3lxTE5fYjRpdHpZQS1mUWlMSFVxNUlmbnZmMktvOGxzdmJjcWNtbXRLTUZmYkZUQUYzTWpXUTFteG1rMV9qcndFcVU5ZXNaeXZPRGkzOG5NN3JQLUU2OUpnemdRdjNLODFRekdVR2c?oc=5",
-   "d": "2026-12-08",
-   "via": "서산시대",
-   "img": "",
-   "pin": false,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "전문대교협, 교육혁신·산학협력 빛낸 ‘전문대학인상’ 6명 선정",
    "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBVUU5Kd1Z3UUdkSXdGV0U5dTdMc2xHSG5VakFQckxiMmxJYkxmdVIycTJJY2pTYnVsSXNIajNQMkFHRkZEOThCRDNzU3QyTFcxLXFpZWp3LVlkR0toS1hXZ0p1ZGR2Sy1uajR5ZFYzUQ?oc=5",
    "d": "2026-12-08",
@@ -699,6 +689,16 @@
    "g": "rnd"
   },
   {
+   "t": "우송대 ‘2026 SW중심대학 산학협력 기업포럼’ 개최",
+   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBaOEZxV2RYNVlTc1ZkRDNSdmFsTWJTeTJDeDVKbW5FVG5tbzlHOFI4a0VJYWJfbThkbmtzeXh4T1FqNUFyb0FBMkxlRlp5QlcxUnd1YnVMc3Vyb0ZpV2RidUsxQmNla3RqWkE?oc=5",
+   "d": "2026-12-08",
+   "via": "금강일보",
+   "img": "",
+   "pin": false,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "우송대, SW중심대학 산학협력 기업포럼 열어",
    "u": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA5YWQwRFdZbFVKWVlSZUFSTVR4Qm4xQmpUVkE3SnQzeUVhTzJsbG5GaUFoT08xdjZ1eVR1c2VZTFpHS284MVJ6cTk0UGtWaUU3V250MVZNT0hFcGxjMG9vZ2xPWUpYdV9WemVqci1LMk4zSjQ?oc=5",
    "d": "2026-12-08",
@@ -713,16 +713,6 @@
    "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9faGpKaWpjbXBjMXFrX213akR0RFJFNHpqblF5dnhCSDF3SXJnek16WkNFVUFJckcwYTFLS0dOWkpaS3FERVpJel9Xcm1nVWRfNUpmdlNhVThfZW5FMG9FZWRkRTByamt5emFJeGh5OXM?oc=5",
    "d": "2026-12-08",
    "via": "충청일보",
-   "img": "",
-   "pin": false,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "우송대 ‘2026 SW중심대학 산학협력 기업포럼’ 개최",
-   "u": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBaOEZxV2RYNVlTc1ZkRDNSdmFsTWJTeTJDeDVKbW5FVG5tbzlHOFI4a0VJYWJfbThkbmtzeXh4T1FqNUFyb0FBMkxlRlp5QlcxUnd1YnVMc3Vyb0ZpV2RidUsxQmNla3RqWkE?oc=5",
-   "d": "2026-12-08",
-   "via": "금강일보",
    "img": "",
    "pin": false,
    "src": "rnd",
@@ -793,6 +783,16 @@
    "u": "https://news.google.com/rss/articles/CBMibkFVX3lxTE15dnRuYWNfRFVBUmVLSF9PTXhJeEFWVnFEN2otVEwyM3hXVlNxYmU1S0R1YmxvV01pb3ktYWhBNlpuX0Q5T1JIYVN5YkZpeFZOdnM3LUJzaFZaOU9JLVhHLVRxYVFUeEx3ZDJpOW5n?oc=5",
    "d": "2026-12-07",
    "via": "www.spressnews.com",
+   "img": "",
+   "pin": false,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "국립경국대 산학협력단, 발명특허대전 한국발명진흥회장상 수상",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5jR29Ga3VfdWZYdVAwaFlJU3lfdmhSb2s5ZnRiTm5UejZpQ3lpcnFrekhGdHphQmZRM0RQbmF6WGRhYjBpa2ZsZ0xYX01MWFlWTDN0anozQWZ3al9Nb2N6UDRrZjlsVzQ?oc=5",
+   "d": "2026-12-07",
+   "via": "국제i저널",
    "img": "",
    "pin": false,
    "src": "rnd",
