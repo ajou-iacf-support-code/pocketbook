@@ -210,10 +210,28 @@ def pick_title(a):
     return ""
 
 
+FILE_YMD_RE = re.compile(r"(?<!\d)(\d{2})(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])(?!\d)[^\n]{0,120}?\.(?:hwpx?|pdf|docx?|zip)", re.I)
+
+
+def file_date(text):
+    """첨부파일 이름 앞의 '261209' 같은 6자리 날짜(과기정통부 방식)를 읽는다."""
+    today = now_kst().date()
+    for m in FILE_YMD_RE.finditer(text):
+        try:
+            d = dt.date(2000 + int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            continue
+        if abs((today - d).days) <= 400:
+            return d.isoformat()
+    return ""
+
+
 def detail_date(url):
     text = BeautifulSoup(get(url), "html.parser").get_text(" ", strip=True)
     m = LABEL_DATE_RE.search(text)
-    return norm_date(m.group(2)) if m else norm_date(text)
+    if m:
+        return norm_date(m.group(2))
+    return file_date(text) or norm_date(text)
 
 
 def rss_date(s):
@@ -292,7 +310,7 @@ def collect_news(src):
 
 
 def collect_board(src, old_items):
-    cache = {i["u"]: i.get("d", "") for i in old_items if i.get("d")}
+    cache = {i["u"]: i.get("d", "") for i in old_items if i.get("d") and not i.get("est")}
     debug = []
     items = parse_board(src, get(src["url"]), debug)
     if not items:
@@ -325,6 +343,8 @@ def collect_board(src, old_items):
     if missing and not debug:
         try:
             soup = BeautifulSoup(get(src["url"]), "html.parser")
+            for t in soup(["script", "style"]):
+                t.decompose()
             a0 = next(a for a in soup.find_all("a", href=True) if src.get("link") and re.search(src["link"], a["href"]))
             node = a0
             for _ in range(4):
