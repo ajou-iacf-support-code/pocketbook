@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="규정포켓북">
+<meta name="description" content="아주대학교 산학협력단 연구비 집행 규정 검색">
+<title>연구비 규정 포켓북</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 실무자용 포켓 법전 — 차분하고 정확하게, 숫자와 조문이 먼저.
+   IDEA: 색 인덱스 탭이 달린 손바닥 규정집. 과제유형마다 탭 색이 있다.
+   PICTURE: 첫 화면은 큰 검색창과 상황 칩 — 쓰는 도구 자체가 그림.
+   COLOUR and TYPE: 종이 흰색 + 잉크 남색, 탭 4색(국가R&D 파랑·산업체 청록·지자체 벽돌·교내 보라). IBM Plex Sans KR.
+   LAYOUT: 상단 제목띠, 본문 단일 컬럼(최대 760px), 하단 고정 탭바(모바일). */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f6f9,#0e1422);--paper:light-dark(#ffffff,#161e30);--ink:light-dark(#14203a,#e6eaf3);--mute:light-dark(#5b6578,#9aa5ba);
+--line:light-dark(#dfe3ea,#2a3550);--band:light-dark(#12306b,#0a1a3d);--hi:light-dark(#fff3c4,#4a3d10);
+--nrd:light-dark(#1f5fd1,#7aa7ff);--ind:light-dark(#0b7d6e,#4fd1bd);--loc:light-dark(#b0442c,#ff9a83);--ajou:light-dark(#6a3fb0,#bc9bff);--warn:light-dark(#9a5b00,#ffc266)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:var(--band);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(5vw,16px) 22px}
+header h1{margin:0;font-size:26px;line-height:1.15;font-weight:700;text-wrap:balance}
+header p{margin:6px 0 0;font-size:14px;opacity:.85}
+main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px)}
+.view{display:none}.view.on{display:block}
+.search{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
+.sbox{display:flex;gap:8px;align-items:center;background:var(--paper);border:2px solid var(--nrd);border-radius:14px;padding:4px 6px 4px 14px}
+.sbox input{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;padding:10px 0;outline:none}
+.sbox button{min-height:40px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 0 4px;scrollbar-width:none}
+.tab{flex:none;border:0;border-radius:10px 10px 0 0;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--paper);color:var(--mute);border-bottom:3px solid transparent;min-height:42px}
+.tab[aria-pressed=true]{color:var(--ink);border-bottom-color:currentColor}
+.tab[data-t=nrd][aria-pressed=true]{color:var(--nrd)}.tab[data-t=ind][aria-pressed=true]{color:var(--ind)}.tab[data-t=loc][aria-pressed=true]{color:var(--loc)}.tab[data-t=ajou][aria-pressed=true]{color:var(--ajou)}
+.count{font-size:13px;color:var(--mute);margin:8px 2px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden}
+.card>button{all:unset;box-sizing:border-box;display:block;width:100%;padding:14px 16px;cursor:pointer}
+.card>button:focus-visible{outline:3px solid var(--nrd);outline-offset:-3px}
+.ct{font-size:17px;font-weight:600;line-height:1.35}
+.cs{font-size:14.5px;color:var(--mute);margin-top:4px}
+.badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.b{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;border:1px solid currentColor}
+.b.nrd{color:var(--nrd)}.b.ind{color:var(--ind)}.b.loc{color:var(--loc)}.b.ajou{color:var(--ajou)}.b.cat{color:var(--mute)}
+.body{display:none;padding:0 16px 16px;border-top:1px dashed var(--line)}
+.card.open .body{display:block}
+.body ul{margin:12px 0;padding-left:20px}.body li{margin:5px 0}
+.refs{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.ref{font-size:13.5px;padding:8px 10px;border-radius:8px;background:var(--bg);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ref a{color:var(--nrd);white-space:nowrap;font-weight:600}
+.warn{font-size:13.5px;color:var(--warn);margin-top:8px}
+mark{background:var(--hi);color:inherit;border-radius:3px}
+h2{font-size:22px;line-height:1.2;margin:8px 0 6px}
+.lead{color:var(--mute);font-size:15px;margin:0 0 14px}
+.q{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}
+.q p{margin:0 0 4px;font-weight:600}.q small{color:var(--mute);display:block;margin-bottom:10px}
+.yn{display:flex;gap:8px}.yn button{flex:1}
+.btn{font:inherit;font-size:15px;font-weight:600;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.btn.pri{background:var(--nrd);color:#fff;border-color:var(--nrd)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible{outline:3px solid var(--nrd);outline-offset:2px}
+.fb{margin-top:10px;font-size:14px;padding:10px;border-radius:8px;background:var(--hi);display:none}
+.fb.on{display:block}
+.res{background:var(--band);color:#fff;border-radius:14px;padding:16px;margin:14px 0}
+.res b{font-size:20px}
+textarea{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);color:var(--ink);min-height:110px;resize:vertical}
+textarea:focus{outline:none;border-color:var(--nrd)}
+.ans{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;font-size:15.5px;display:none}
+.ans.on{display:block}
+.rl .btn{flex:none;white-space:nowrap}
+.rl{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.rl .n{font-weight:600}.rl .d{font-size:13px;color:var(--mute)}
+.ok{font-size:12px;font-weight:600;color:var(--ind);white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:18px 2px;line-height:1.55}
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--mute);text-decoration:none;font-size:12.5px;font-weight:600}
+nav.bar a svg{width:22px;height:22px}
+nav.bar a[aria-current=page]{color:var(--nrd)}
+@media(min-width:900px){header{padding-left:calc(50vw - 380px);padding-right:calc(50vw - 380px)}}
+@media(prefers-reduced-motion:no-preference){.card.open .body{animation:fd .18s ease-out}@keyframes fd{from{opacity:0;transform:translateY(-4px)}}}
+</style>
+</head>
+<body>
+<header>
+  <h1>연구비 집행 규정 포켓북</h1>
+  <p>아주대학교 산학협력단 · 국가R&amp;D · 산업체 · 지자체 용역 · 교내 규정 · 2026.11.26. 기준 수록</p>
+</header>
+<main>
+<div id="stat" class="note" role="status" hidden style="margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--hi);color:var(--ink)"></div>
+<section class="view" id="v-find">
+  <div class="search">
+    <div class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="예: 회의비 식대, 자문료, 장비 3천만원" aria-label="규정 검색" autocomplete="off">
+      <button class="btn" id="clr" type="button" aria-label="검색어 지우기">지우기</button></div>
+    <div class="tabs" role="group" aria-label="과제 유형">
+      <button class="tab" data-t="all" aria-pressed="true">전체</button>
+      <button class="tab" data-t="nrd" aria-pressed="false">국가R&amp;D</button>
+      <button class="tab" data-t="ind" aria-pressed="false">산업체</button>
+      <button class="tab" data-t="loc" aria-pressed="false">지자체 용역</button>
+      <button class="tab" data-t="ajou" aria-pressed="false">교내 규정</button>
+    </div>
+  </div>
+  <div class="chips" id="chips" aria-label="자주 찾는 상황"></div>
+  <div class="count" id="cnt" aria-live="polite"></div>
+  <div id="list"></div>
+  <p class="note">요약은 원문을 쉽게 풀어 쓴 참고용입니다. 문의: 아주대학교 산학협력단 산학지원팀. 집행이 적절한지는 원문과 지원기관(전문기관)의 해석으로 최종 확인하세요. 지원기관 지침과 협약·계약서가 교내 기준보다 우선합니다(교외연구비 관리기준 제12조).</p>
+</section>
+
+<section class="view" id="v-check">
+  <h2>집행 전 8단계 점검</h2>
+  <p class="lead">한 건의 지출을 놓고 차례로 답해 보세요. ‘아니오’나 ‘모름’이면 확인할 근거를 바로 보여줍니다.</p>
+  <div id="qs"></div>
+  <div class="res" id="res" aria-live="polite"></div>
+  <button class="btn" id="reset" type="button">처음부터 다시</button>
+</section>
+
+<section class="view" id="v-rules">
+  <h2>수록 규정과 원문</h2>
+  <p class="lead">조문 요약을 넣은 규정에는 ‘요약 수록’ 표시가 있습니다. 나머지는 원문 링크만 연결했습니다.</p>
+  <div id="rlist"></div>
+  <h2 style="margin-top:22px">연구비 부당집행 신고</h2>
+  <p class="lead">산학감사팀(연암관 1107호) · 전화 031-219-1705, 1707 · 실명 제보 원칙, 제보자 신원 보호.</p>
+</section>
+</main>
+
+<nav class="bar" aria-label="화면">
+  <a href="#find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>찾기</a>
+  <a href="#check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>점검</a>
+  <a href="#rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg>규정</a>
+</nav>
+
+<script type="application/json" id="fallback">{"S": {"law": {"n": "국가연구개발혁신법", "d": "법률 제21421호 등, 2026.9.11. 시행", "u": "https://www.law.go.kr/법령/국가연구개발혁신법", "st": "일부 수록"}, "dec": {"n": "국가연구개발혁신법 시행령", "d": "2026.9.11. 시행분 기준", "u": "https://www.law.go.kr/법령/국가연구개발혁신법시행령", "st": "일부 수록"}, "std": {"n": "국가연구개발사업 연구개발비 사용 기준", "d": "과기정통부 고시 제2026-38호, 2026.5.6.", "u": "https://www.law.go.kr/행정규칙/국가연구개발사업연구개발비사용기준", "st": "요약 수록"}, "eqg": {"n": "국가연구개발 시설·장비 관리 등에 관한 세부지침", "d": "2026.4.23.", "u": "https://www.zeus.go.kr", "st": "일부 수록"}, "aj1": {"n": "아주대 교외연구비 관리기준", "d": "2026.9.7. 개정", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "요약 수록"}, "aj2": {"n": "아주대 산학협력단 학생연구자 지원규정", "d": "2026.2.4. 개정", "u": "https://www.ajou.ac.kr/iacf/info/standard02.do", "st": "요약 수록"}, "aj3": {"n": "아주대 연구시설·장비비 통합관리 기준", "d": "2024.8.30. 개정", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "요약 수록"}, "acc": {"n": "산학협력단회계처리규칙", "d": "교육부고시 제2025-21호, 2025.7.22.", "u": "https://www.law.go.kr/행정규칙/산학협력단회계처리규칙", "st": "일부 수록"}, "sh": {"n": "산업교육진흥 및 산학연협력촉진에 관한 법률", "d": "산학협력법", "u": "https://www.law.go.kr/법령/산업교육진흥및산학연협력촉진에관한법률", "st": "일부 수록"}, "lc": {"n": "지방자치단체를 당사자로 하는 계약에 관한 법률", "d": "지방계약법 및 시행령", "u": "https://www.law.go.kr/법령/지방자치단체를당사자로하는계약에관한법률", "st": "일부 수록"}, "lcr": {"n": "지방자치단체 입찰 및 계약 집행기준", "d": "행정안전부 예규(원가계산 포함)", "u": "https://www.law.go.kr/행정규칙/지방자치단체입찰및계약집행기준", "st": "일부 수록"}, "lsb": {"n": "지방보조금 관리에 관한 법률", "d": "지자체 보조금 사업인 경우", "u": "https://www.law.go.kr/법령/지방보조금관리에관한법률", "st": "링크"}, "vat": {"n": "부가가치세법", "d": "면세 요건은 시행령 확인", "u": "https://www.law.go.kr/법령/부가가치세법", "st": "일부 수록"}, "ajx1": {"n": "아주대학교 산학협력단 정관", "d": "교내 규정(요약 미수록)", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "링크"}, "ajx2": {"n": "아주대학교 직제규정", "d": "교내 규정(요약 미수록)", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "링크"}, "ajx3": {"n": "아주대학교 복무규정", "d": "교내 규정(요약 미수록)", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "링크"}, "ajx4": {"n": "아주대학교 인사규정", "d": "교내 규정(요약 미수록)", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "링크"}, "ajx5": {"n": "아주대학교 예산 및 회계규정", "d": "교내 규정(요약 미수록)", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "링크"}, "ajx6": {"n": "아주대학교 보수규정", "d": "교내 규정(요약 미수록)", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "링크"}, "ajx7": {"n": "아주대학교 업무분장규칙", "d": "교내 규정(요약 미수록)", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "링크"}, "ajx8": {"n": "아주대학교 위임전결규칙", "d": "교내 규정(요약 미수록)", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "링크"}, "ajx9": {"n": "아주대학교 구매관재규칙", "d": "교내 규정(요약 미수록)", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "링크"}, "ajx10": {"n": "아주대학교 연구장비심의위원회 규칙", "d": "교내 규정(요약 미수록)", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "링크"}, "ajx11": {"n": "아주대학교 연구보안 관리기준", "d": "교내 규정(요약 미수록)", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "링크"}, "ajx12": {"n": "아주대학교 이공계 연구생활장려금 지원 사업 운영규정", "d": "교내 규정(요약 미수록)", "u": "https://www.ajou.ac.kr/iacf/info/rules.do", "st": "링크"}}, "D": [{"t": "연구비는 언제까지 쓸 수 있나", "ty": ["nrd", "ajou", "ind", "loc"], "c": "공통", "s": "원칙은 연구기간(단계) 종료일 이전. 몇 가지 비용만 예외입니다.", "p": ["국가R&D: 보고서 발간·평가, 정산 수수료, 공공요금, 제세공과금, 연구수당, 종료일 전에 지출원인행위한 금액은 사용실적 보고일까지 사용 가능", "논문게재료·저술출판비는 중앙행정기관이 인정하면 종료 후 2년까지 사용 가능(실제 금액은 2년 안에 시스템 입력)", "교내 기준: 연구기간 밖 영수증은 원칙적으로 불인정. 결과보고서 인쇄비·논문게재료 등 지원기관이 인정한 경우만 예외", "연구책임자는 종료일까지 집행을 마쳐야 하며, 산학협력단이 종료 3개월 전부터 안내"], "r": [["std", "제22조제4항"], ["std", "제80조제3항"], ["aj1", "제4조제14항, 제7조제1항"]], "w": "", "k": "사용기간 기간외 종료 이후 영수증 논문게재료 사후"}, {"t": "결제 수단과 증빙 영수증", "ty": ["nrd", "ajou", "ind", "loc"], "c": "공통", "s": "직접비는 연구비카드 또는 계좌이체. 현금은 수입 등 불가피한 경우만.", "p": ["국가R&D 직접비: 연구비카드(발급 전 법인카드 포함) 또는 계좌이체. 외국 물품 수입처럼 불가피할 때만 현금", "교내: 카드 외 지출은 (세금)계산서가 원칙", "3만원 이하 현금거래는 간이영수증 인정. 3만원 이상인데 계산서를 못 받으면 ‘사업자 지출증빙용 현금영수증’을 산학협력단 사업자번호(124-82-14602)로 발급", "연구비카드 과제는 카드 지급 전 개인카드 집행을 인정할 수 있음", "국가R&D가 아닌 과제에서 지원기관이 카드를 주지 않으면 참여연구자 명의 개인카드 집행 가능", "연구비 신청은 영수증 건별로, 세부 내역서에 건별 증빙 첨부", "전도금은 1개월 안에 정산(여비는 출장 종료일부터 1개월)"], "r": [["std", "제22조제5항"], ["aj1", "제4조제2·12·13·15·16항, 제9조제3호"]], "w": "", "k": "카드 현금 영수증 간이영수증 현금영수증 개인카드 법인카드 계좌이체 전도금 세금계산서"}, {"t": "어느 과제든 계상할 수 없는 비용", "ty": ["nrd", "ajou"], "c": "공통", "s": "환급 가능한 세금, 주류·유흥, 중복계상, 기관 내부거래 등은 처음부터 계상 불가.", "p": ["환급받을 수 있는 관세·부가가치세(실제로 환급받지 않았어도 해당)", "주류 등 유흥성 비용", "같은 비용의 2회 이상 계상, 현금·현물 중복, 직접비·간접비 중복", "한 과제에서 같은 참여연구자에게 인건비와 학생인건비를 같은 기간에 계상(입학·졸업 등 신분 변동은 예외)", "기관 내부 또는 같은 과제 수행기관 간 거래 비용. 예외: 교내 별도 사업자가 운영하는 회의장·숙박시설, 공동활용 장비 사용료, 자체 분석기관 시험분석, 중앙창고 구매 등", "중앙행정기관이 인정하지 않은 연구공간 임차료"], "r": [["std", "제21조제4항"]], "w": "", "k": "부가세 환급 주류 유흥 중복 내부거래 임차료 금지 불가"}, {"t": "회의비와 회의 식대", "ty": ["nrd", "ajou", "ind", "loc"], "c": "회의비", "s": "참여연구자끼리만 한 회의는 식비 불가(연구혁신비로는 가능). 교내는 1인 5만원, 회의록 필수.", "p": ["국가R&D: 참여연구자만 참여한 회의는 회의비 중 식비를 계상할 수 없음(2026.5.6. 개정으로 외부인 참석·사전결재 요건이 바뀜)", "단, 연구혁신비로는 참여연구자만의 회의 식비를 계상할 수 있음", "국가R&D 증빙: 내부결재문서 또는 회의록 중 하나 + 영수증. 10만원(부가세 포함) 이하면 목적·일시·장소·내용·참석자 명단 기재 자료로 대체 가능", "교내: 카드 사용 원칙, 회의록 반드시 첨부, 평일 23시 이전(사유 적으면 주말·공휴일도 23시 이전 가능)", "교내: 1인당 최대 5만원. 외부 참석자가 청탁금지법 대상이면 그 법의 상한", "교내 불인정: 유흥업소 영수증, 주류 포함 영수증, 회의장소 지역을 벗어난 집행(기업체 과제 제외), 회의록 없는 집행, 참여연구자 회의수당"], "r": [["std", "제25조제4·5항, 제25조의2제6항"], ["aj1", "별표1 1-3 회의비"]], "w": "", "k": "회의 식사 식대 밥 회의록 주류 술 23시 주말 5만원 청탁금지법 김영란법"}, {"t": "야근·특근 식대", "ty": ["nrd", "ajou"], "c": "연구인력지원비", "s": "평일 18시 이후 또는 특근, 1인 1회 35,000원 이하, 야근일지 첨부.", "p": ["교내: 연구비카드 원칙, 평일 18시 이후(사유 적으면 주말·공휴일 가능)", "1회 1인당 35,000원 초과 금지, 야근·특근 시에만, 야근·특근일지 첨부", "국가R&D: 평일 점심 식대, 식비가 포함된 출장일의 식대는 계상 불가", "교내 불인정: 비참여연구자 식대, 유흥업소·주류 포함, 과제와 무관한 식대, 연구수행 지역을 벗어난 식대(기업체 과제 제외)", "국가R&D 규정을 적용하지 않는 과제는 교내 기준의 예외 적용 가능", "연구혁신비에서는 야근식대를 제외(교내 기준)"], "r": [["std", "제25조제14항제6호"], ["aj1", "별표1 1-3 연구인력지원비, 제4조제10항"]], "w": "", "k": "야근 특근 저녁 식대 점심 35000 일지"}, {"t": "학회비·교육훈련비", "ty": ["nrd", "ajou"], "c": "연구인력지원비", "s": "과제와 직접 관련된 학회·세미나 참가비와 교육훈련만. 종신회비·학위과정은 불가.", "p": ["계상 불가: 참여연구자가 아닌 사람의 비용, 종신 학회비, 과제와 무관한 학회·세미나·교육훈련, 학위과정 비용, 고용보험 등으로 환급 가능한 교육비", "교내 불인정: 종신 학회비 및 무관한 학회 연회비·참가비(기업체 과제 제외), 무관한 교육훈련비(학위과정 등)", "증빙: 매출전표 또는 (세금)계산서 + 참가 증빙자료"], "r": [["std", "제25조제14항"], ["aj1", "별표1 1-3, 별표3"]], "w": "", "k": "학회 연회비 등록비 세미나 교육 훈련 종신 학위"}, {"t": "출장비(국내·국외)", "ty": ["nrd", "ajou", "ind", "loc"], "c": "출장", "s": "연구계획서에 있는 참여연구자만. 출장 7일 전 신청, 다녀와서 7일 안에 보고.", "p": ["국가R&D: 공무원은 공무원 여비 규정, 그 외는 기관 자체규정과 공무원 여비 규정 중 선택. 출장지에서 식사를 제공받으면 해당 금액 차감", "국외 출장은 출장계획서(사전)와 출장결과보고서(사후) 필수", "교내: 아주대 「여비지급규칙」에 따라 신청, 출장자별 계좌이체 원칙(연구비카드 집행은 예외)", "국외 항공료는 직위·비행시간에 따라 이코노미·비즈니스 인정, 현지교통비는 실비 가능", "식비·숙박이 지원되는 학회 출장은 식비·숙박비 신청 불가", "국외출장 차량임차비는 원칙적으로 불인정(지원기관 제한이 없으면 예외)", "교내 불인정: 근거 없는 여비, 무관한 개인 출장(타 과제 심사, 학회 이사회 등)·내부차량비·주유비(국가R&D), 비참여연구자 출장, 2인 이상 출장비를 특정인 계좌로 이체, 회의비와 출장식비 중복"], "r": [["std", "제25조제6·7·8항"], ["aj1", "제4조제9항, 별표1 1-3 출장비, 별표3"]], "w": "", "k": "출장 여비 항공 숙박 일비 국외 해외 국내 렌트 차량 주유 출장보고서"}, {"t": "전문가 활용비(자문료·강사료·번역료)", "ty": ["nrd", "ajou", "ind", "loc"], "c": "전문가", "s": "외부 비참여 전문가에게만. 참여연구자·같은 연구실 소속에게는 불가. 교내 단가 상한 있음.", "p": ["국가R&D: 외부 전문기술 활용비는 직접비의 40% 범위(중앙행정기관 인정 시 초과 가능). 대학은 참여연구자와 같은 연구실 소속자에게 전문가 활용비 계상 불가", "교내 불인정: 참여연구자에게 지급, 동일 연구실 소속 인력에게 지급(기업체 과제는 제외), 설문 답례품을 참여연구자에게 지급", "자문료(국내, 시간당): 책임급·기관장·저명인사 20만원 이내, 선임급 10만원 이내, 하루 최대 4시간", "자문료(국외): 단기(일) $700/$400 이내, 장기(월) $20,000/$11,000 이내", "강사료(1회): 국내 50만원/30만원 이내, 국외 $1,500/$1,000 이내. 노벨상 수상자 등 저명인사는 2배 이내", "번역료(A4 1매): 한국어→외국어 7만원, 외국어→한국어 5만원. 원고료 5만원 이내. 통역 1일 30만원. 속기 시간당 20~40만원", "공직자 등은 청탁금지법 상한 적용. 원천징수 후 계좌이체 원칙(단기 방문 외국인은 현금 + 현금지급 확인서)", "2,000만원 미만 연구개발서비스·지식재산 외주용역은 직접구매 가능"], "r": [["std", "제25조제2항, 제50조제1항"], ["aj1", "별표1 1-3 외부전문기술활용비"]], "w": "", "k": "자문 자문료 강사 강의료 원고료 번역 통역 속기 전문가 외부 동일연구실 포닥 같은연구실"}, {"t": "소프트웨어·클라우드·DB 이용료", "ty": ["nrd", "ajou"], "c": "SW·클라우드", "s": "종료 2개월 전까지 사용계약. 최소 계약단위임을 소명하면 기간 초과분도 전액 계상 가능.", "p": ["국가R&D: 일반 과제는 종료일 2개월 전까지 사용계약 체결분만 계상(재난 등 인정 시 1개월 전)", "사용계약 기간이 연구기간을 넘어도 최소 계약단위임을 소명하면 계약금액 전부 계상 가능. 정액제 클라우드도 같음", "클라우드는 이용지원시스템(digitalmarket.kr)을 확인한 뒤 선정", "교내: 연구계획서에 반영·승인된 소프트웨어만, 300만원 미만은 직접구매 가능, 직접구매 시 산학협력단 자산 등재(검사검수조서)", "교내 불인정: 구매관재규칙 등 자체 절차를 지키지 않은 경우"], "r": [["std", "제25조제9~12항"], ["aj1", "별표1 1-3 소프트웨어·클라우드"]], "w": "", "k": "소프트웨어 프로그램 라이선스 구독 클라우드 AWS 데이터베이스 생성형 AI 챗GPT"}, {"t": "연구실운영비·기타 비용", "ty": ["nrd", "ajou"], "c": "연구실운영", "s": "사무용 기기·소모품·냉난방 등. TV·커피머신 같은 비품은 불인정.", "p": ["국가R&D: 연구실운영비는 기관 자체규정에 따라 사용", "교내: 사무용 기기·SW, 사무용품, 소모성 비용, 냉난방·청결 유지 기기. 단순 난방용 전열기구는 교내 구매 불가", "300만원 미만 기기·비품은 직접구매 가능", "불인정: TV·비디오·음향시설·운동기구·관상용 화분·카페트·커피머신 등, 시설팀 협의 없이 산 천정형·벽걸이 냉난방기", "그 밖의 비용: 문헌구입(도서명 내역서, 자산 등재), 논문게재료, 인쇄·복사, 공공요금, 우편·택배, 일용직(학생만, 월 60시간 이내)", "불인정: 과제와 무관한 공과금, 이동전화요금, 명함, 신문구독료, 차량보험료(시험용 제외)"], "r": [["std", "제25조제13항"], ["aj1", "별표1 1-3 연구실운영비·그 밖의 비용"]], "w": "", "k": "사무용품 비품 커피 냉장고 에어컨 난방 도서 책 인쇄 복사 택배 일용직 아르바이트 명함"}, {"t": "연구재료비와 직접구매 한도", "ty": ["nrd", "ajou", "ind", "loc"], "c": "재료·구매", "s": "교내 직접구매: 시약·재료 300만원 미만, 전산처리 2,000만원 미만, 시험제품 외주제작 500만원 미만.", "p": ["구매·검수는 기관 자체규정에 따름. 대학 등은 100만원 이하 연구재료(연차별 1,000만원 이내)의 검수를 간소화하는 자체규정을 둘 수 있음", "교내 원칙: 장비·재료·기기·SW·외주용역은 산학구매팀 구매. 허용 한도 안에서만 연구책임자 직접구매(자체 검사·검수)", "직접구매 한도(총액): 시약·재료 300만원 미만, 전산 처리·관리비 2,000만원 미만, 시험제품·시험설비 외주제작 500만원 미만", "시약·재료는 종료 1개월 전까지 납품·검수 완료 권장", "불인정: 잔액 소진용 과다 구매, 공동·위탁기관·참여기업 등 수행기관에서 산 재료, 계획서에 없는 전산처리비, 과제와 무관한 홈페이지·플랫폼 운영비, 기관 전체 전산비 계상"], "r": [["std", "제22조제3항"], ["aj1", "제4조제4·8항, 별표1 1-4"]], "w": "", "k": "재료 시약 소모품 구매 직접구매 검수 한도 300만원 산학구매팀"}, {"t": "연구시설·장비 구입", "ty": ["nrd", "ajou"], "c": "장비", "s": "3천만원 이상은 사전승인·심의·ZEUS. 종료 2개월 전까지 검수 완료.", "p": ["국가R&D: 원래 계획에 없던 3천만원(부가세·부대비용 포함) 이상 장비의 신규 구입·임차, 계획된 장비 변경(20% 이내 불가피한 증감 제외)·미구입은 사전승인", "3천만원 이상이거나 공동활용 가능한 장비는 ZEUS에서 공동활용 여부 확인. 1억원 이상은 표준지침에 따른 비용", "일반 과제는 종료일 2개월 전까지 구입·설치·임차 완료(검수 완료)해야 계상 가능", "세부지침: 1억원(2027년부터 3억원) 이상은 중점 구축심의 대상, 10억원 이상은 사전기획보고서 대상", "교내: 연구계획서에 반영된 건만, 지원기관 승인 원칙. 300만원 미만은 직접구매 가능(자산 등재, 검수조서)", "교내: 국가R&D 3천만원 이상 장비는 연구장비심의위원회 규칙에 따름. 심의 없이 구축하면 불인정", "3천만원 이상(또는 공동활용 가능) 장비는 취득 후 30일 이내 ZEUS 등록"], "r": [["std", "제23조, 제73조제1항제5호"], ["eqg", "1.2 적용대상"], ["aj1", "제4조제5·6·7항, 별표1 1-2"]], "w": "", "k": "장비 기자재 3천만원 1억 ZEUS 제우스 심의 자산 임차 유지보수 구입"}, {"t": "연구시설·장비비 통합관리계정", "ty": ["nrd", "ajou"], "c": "장비", "s": "수정직접비의 10% 이내 적립, 과제 종료 후에도 유지보수 등에 사용.", "p": ["혁신법 적용 국가R&D 재원 중 지원기관 승인을 받은 경우 적용", "적립: 수정직접비의 10% 이내. 수탁과제는 지원기관 승인 시에만", "적립한도: 연구책임자 단위 3억원, 공동활용시설 단위 7억원, 기관 단위 10억원", "연구비를 받거나 금액을 바꾼 날부터 90일 안에 이체 신청, 협약종료일까지 전액 이체", "사용처: ZEUS 등록 장비의 유지·보수, 기존 임차계약 연장, 이전·설치", "증빙은 다음 해 1월 1일부터 5년 보존, 과제 해약·중단 시 잔여기간 비율만큼 반납"], "r": [["aj3", "제3·5·6·7·8·11·12조"], ["std", "제73조제1항제11호"]], "w": "", "k": "통합관리 적립 장비비 유지보수 계정"}, {"t": "참여연구자 인건비", "ty": ["nrd", "ajou"], "c": "인건비", "s": "대학은 월 단위 계상률. 교내 기준단가: 강사·특임교원 700만원, 연구원 660만원(100% 기준).", "p": ["국가R&D 대학: 참여연구자·연구근접지원인력 인건비를 월 단위 계상률로 계상하고 회계연도 종료일까지 시스템에 입력", "교내 월 기준단가(계상률 100%, 상한): 전임교원 연봉÷12(10만원 미만 절사), 강사·특임교원 7,000천원, 연구원 6,600천원. 4대보험 기관부담금·퇴직급여충당금 별도", "대학교수 등 원 소속기관에서 급여를 받는 부분은 현물 또는 미지급 인건비로 계상하고 현금 지급 불가", "연구근접지원인력은 연구원 단가 범위 안에서 실제 필요한 경비", "매월 지정일 지급, 본인 계좌 직접 이체, 변동 시 변경신청서", "불인정: 사전승인 없는 초과집행, 비참여연구자 지급, 박사후연구자 근로계약 없이 지급, 실제 지원하지 않은 지원인력 지급, 지급 후 회수해 공동 관리", "기업체 과제·지원기관 제한이 없는 경우 예외 가능"], "r": [["std", "제48조"], ["aj1", "별표1 1-1 인건비"]], "w": "", "k": "인건비 급여 계상률 포닥 박사후 연구원 단가 교수 현물"}, {"t": "학생인건비 단가와 통합관리", "ty": ["nrd", "ajou"], "c": "학생인건비", "s": "교내 단가(100%): 학사 150만, 석사 250만, 박사 350만원. 본인 계좌로만, 회수 절대 금지.", "p": ["교내 단가(계상률 100%): 학사 월 1,500,000원, 석사(석박통합 1~4학기) 월 2,500,000원, 박사(석박통합 5학기 이상) 월 3,500,000원", "사용기준의 최저 기준(대학 준용): 학사 130만, 석사 220만, 박사 300만원 이상(4대보험 기관부담금 제외)", "학생연구자별 계상률 합은 100% 이하", "통합관리기관은 과제별로 학생인건비 총액만 계상(학생별 계상 안 함). 연구참여확약서를 학기·학년 단위로 체결해 지급", "매월 본인 명의 계좌(1인 1계좌)로 이체", "불인정: 확약서·승인 서류 미비, 계상률 합 100% 초과(국가R&D), 연구책임자 계좌로 일괄 이체, 현금 지급, 지급 후 회수", "잔액: 매년 12월 31일 기준 연구책임자계정 잔액 중 산식 금액 이상을 다음 해 3월 31일까지 기관계정으로 이체", "교내 기관계정(산학협력단 전체 + 의생명과학과·간호학과 세부계정)에서 학위과정별 균등지급"], "r": [["aj2", "제13·16·19·27조"], ["aj1", "별표1 1-1 학생인건비"], ["std", "제40조제4항, 제49조, 제89조, 제91조의2"]], "w": "", "k": "학생인건비 학생 대학원생 석사 박사 학사 단가 통합관리 확약서 회수 잔액 기관계정"}, {"t": "인건비 부당회수 금지", "ty": ["nrd", "ajou"], "c": "인건비", "s": "지급한 인건비·학생인건비를 돌려받아 공동 관리하면 용도 위반이며 제재 대상.", "p": ["누구든 연구개발비로 쓴 돈을 정당한 사유 없이 돌려받으면 안 됨", "인건비·학생인건비 미지급, 지급 후 회수해 관리·사용하는 행위 금지", "이런 행위는 연구개발비 사용용도 위반으로 봄 → 혁신법 제재(참여제한·제재부가금·환수) 대상", "학생연구자는 부당 업무를 거부할 수 있고, 고충상담 창구(산학지원팀 031-219-1751)를 이용할 수 있음"], "r": [["std", "제33조"], ["aj2", "제12·19·24조"], ["law", "제31·32조"]], "w": "", "k": "회수 랩비 공동관리 페이백 돌려받기 부당"}, {"t": "연구수당", "ty": ["nrd", "ajou"], "c": "연구수당", "s": "수정인건비의 20% 이내, 1인 70% 초과 지급 금지, 기여도 평가 후 계좌이체.", "p": ["국가R&D: 수정인건비(인건비+학생인건비+미지급인건비 등)의 20% 범위", "수정인건비가 바뀌면 20% 안에서 조정하되 시작 시점 금액보다 늘릴 수 없음. 증액은 사전승인", "참여연구자가 2명 이상이면 한 사람에게 계상액의 70% 초과 지급 금지", "연구수당 지급비율이 직접비 사용비율보다 20%p 넘게 높으면 초과분 사용 불가. 다음 단계로 이월 불가", "교내: 「연구수당 지급을 위한 평가기준」으로 기여도 평가, 본인 계좌로 직접 이체, 연구 시작 1개월 후 집행 권장", "불인정: 현금 지급, 비참여자·연구근접지원인력 지급, 기여도 평가 없이 지급, 특정인에게만 지급, 임금처럼 정기 지급, 회수해 공동 관리"], "r": [["std", "제26조, 제73조제1항제10호"], ["aj1", "별표1 1-5"]], "w": "", "k": "연구수당 인센티브 수당 20% 70% 기여도"}, {"t": "위탁연구개발비", "ty": ["nrd", "ajou", "ind", "loc"], "c": "위탁", "s": "지원기관이 인정한 경우만. 직접비(위탁·국제공동·부담비 제외)의 40% 이내.", "p": ["국가R&D: 직접비에서 위탁·국제공동·연구개발부담비를 뺀 금액의 40% 초과 불가(중앙행정기관 인정 시 예외)", "원래 계획보다 20% 이상 증액하면 사전승인. 계좌이체증명 등 증빙 필수", "교내: 연구비 입금 후 위탁기관 청구를 받아 14일 안에 지급", "위탁기관은 종료 후 1개월 안에 결과보고서, 2개월 안에 사용실적보고서 제출", "위탁연구 결과 지식재산권은 산학협력단 귀속이 원칙. 계약 변경·해지는 서면합의"], "r": [["std", "제27조, 제73조제1항제7호"], ["aj1", "제5조, 별표1 1-6"]], "w": "", "k": "위탁 외부기관 재위탁 40% 공동연구"}, {"t": "연구혁신비(2026년 신설)", "ty": ["nrd", "ajou"], "c": "연구혁신비", "s": "연구재료비+연구활동비의 10% 이내(연차 평균 5천만원 한도). 건별 재료 300만원·활동 50만원 이하만.", "p": ["국가R&D 과제에서만 계상 가능(교내 기준). 2026.6.11. 시행, 일부 사업부터 적용 후 2027년 전면 시행 예정", "사용용도: 연구재료비·연구활동비 성격 비용(외부 전문기술 활용비 제외. 교내는 해외연구자 유치비·야근식대도 제외)", "한도: 단계 시작 시점 연구재료비+연구활동비 합의 10% 이내, 연차별 평균 5천만원 이하", "사용 불가: 재료 용도 건별 300만원 초과, 활동비 용도 건별 50만원 초과, 인건비 성격, 국외 사용(국외출장 포함)", "교내 추가 제한: 정액 지급 비용(출장 체재비 등), 거래내역이 없는 현금, 연구비카드가 아닌 카드(법인·개인카드) 사용", "증액은 중앙행정기관 사전승인. 동일 거래를 쪼개서 집행하면 불인정", "증빙: 시스템에 사용목적·거래내역을 입력하면 증빙을 갖춘 것으로 볼 수 있음. 참여연구자만의 회의 식비도 가능"], "r": [["std", "제10조의2, 제25조의2, 제73조제1항제13호"], ["aj1", "제4조제10항, 별표1 1-8"]], "w": "", "k": "연구혁신비 자율 혁신 10% 5천만원 신설"}, {"t": "간접비(국가R&D)", "ty": ["nrd", "ajou"], "c": "간접비", "s": "최초 실행예산 변경 불가, 미집행 잔액은 종료 시 기관 공통지원경비로 흡수(교내).", "p": ["고시비율을 산출하지 않은 대학은 5%. 기관별 비율은 사용기준 별표 6", "비영리기관 간접비는 금지 항목 외 사용 가능(네거티브). 인력지원비로 교원 인건비·이미 인건비 받는 연구자 인건비·우수/근로장학금 불가", "연구지원비로 과제 수주 보상, 건축물 신축·증축·개축·리모델링 비용 불가", "간접비 총액 증액은 사전승인. 직접비로 계상하지 않은 1억원 이상 공동연구장비는 국가연구시설장비심의위원회 심의", "교내: 간접비는 최초 실행예산 변경 불가, 연구기간 내 미집행 잔액은 과제 종료 시 기관 공통지원경비로 일괄 흡수", "교내: 연구실 안전관리비는 인건비 총액의 1~2%, 연구개발능률성과급은 해당 연도 간접비 총액의 10% 이내(개별 과제별 지급 아님)", "불인정: 계획서 대비 증액 지출, 과다 계상, 개별 과제에 지원인력 인건비·능률성과급 책정"], "r": [["std", "제15조의2, 제16조의2, 제51조, 제73조제1항제3호, 제114조제3항"], ["aj1", "제4조제11항, 별표1 2.간접비"]], "w": "", "k": "간접비 오버헤드 기관 공통지원 안전관리비 능률성과급"}, {"t": "사전승인이 필요한 변경", "ty": ["nrd"], "c": "변경·승인", "s": "총액·연도별 금액, 간접비 증액, 3천만원 이상 장비, 위탁 20% 증액, 연구수당·연구혁신비 증액 등.", "p": ["연구개발비 총액 변경, 연도별 정부·기관부담 연구개발비 변경", "간접비 총액 증액", "3천만원 이상 장비의 신규 구입·임차, 변경, 미구입", "위탁연구개발비 20% 이상 증액, 국제공동연구개발비 변경(환율 변동만은 제외)", "직접비를 다음 단계로 이월(현물·연구수당 제외)", "연구수당 총액 증액, 장비비 통합관리계정 적립액 변경, 해외연구자 유치비 증액, 연구혁신비 증액", "중앙행정기관은 원칙적으로 15일 이내 결과 통보"], "r": [["std", "제73조, 제74조"]], "w": "", "k": "사전승인 변경 협약변경 이월 증액 승인"}, {"t": "연구계획 변경 절차(교내)", "ty": ["ajou", "nrd", "ind", "loc"], "c": "변경·승인", "s": "실행예산·참여연구자·국외출장·기자재 변경은 산학협력단을 거쳐 지원기관 승인 또는 보고.", "p": ["실행예산, 참여연구자, 국외출장, 기자재 구매 등이 바뀌면 산학협력단 경유로 지원기관 승인 또는 보고(지원기관이 필요 없다고 정하면 생략)", "연구기간·연구책임자·총 연구비 등 계약서 기재사항은 원칙적으로 변경 불가, 부득이하면 지원기관과 서면합의", "3개월 이상 연구 중단(해외체류·질병 등) 시 지원기관과 산학협력단에 즉시 보고"], "r": [["aj1", "제6조, 제8조"]], "w": "", "k": "변경 참여연구자 교체 예산변경 연구중단"}, {"t": "정산과 회수", "ty": ["nrd", "ajou"], "c": "정산", "s": "단계 종료 후 3개월 안에 정산, 회수 통보 후 1개월 안에 반납.", "p": ["중앙행정기관은 각 단계 종료일부터 3개월 이내 정산 실시", "사용용도·계상기준·사전승인·이자 사용기준에 맞으면 적정 사용으로 인정. 나머지 직접비는 잔액으로 회수", "사용실적보고서와 자체 회계감사 의견서 제출. 3개월 안에 내지 않으면 시스템 입력 내역으로 갈음 가능", "회수 통보를 받은 날부터 1개월 이내 반납", "교내: AIMS2 집행내역 기준으로 정산, 연구책임자는 종료 후 1주일 안에 정산내역 확인·확정"], "r": [["law", "제13조제8항"], ["std", "제80조, 제83조"], ["aj1", "제7조"]], "w": "", "k": "정산 회수 반납 잔액 사용실적보고 AIMS2"}, {"t": "부정사용 시 제재", "ty": ["nrd"], "c": "제재", "s": "용도 외 사용은 부정행위 → 참여제한 최대 10년, 제재부가금 최대 5배, 환수.", "p": ["연구개발비를 사용용도·사용기준과 다르게 쓰는 것은 혁신법상 부정행위", "제재: 국가연구개발활동 참여제한(10년 이내) 또는 제재부가금(이미 지급한 정부 연구개발비의 5배 이내). 함께 부과 가능", "제재와 별도로 위반 금액만큼 환수 가능", "대상: 연구개발기관, 연구책임자, 연구자, 연구지원인력, 소속 임직원"], "r": [["law", "제31조, 제32조"], ["dec", "제59조제3항"]], "w": "", "k": "제재 참여제한 제재부가금 환수 부정 감사"}, {"t": "증빙 서류와 보관 기간", "ty": ["nrd", "ajou", "ind", "loc"], "c": "공통", "s": "증빙은 과제 종료 후 5년 이상 보관. 비목별 필요 서류는 교내 별표 3.", "p": ["국가R&D: 증명자료는 5년 보관(전자문서로 갈음 가능)", "교내: 집행 자료를 과제종료일부터 5년 이상 보관, 회계 장부·증빙 5년 보존(회계처리규칙)", "공통 서류: 연구비 지급신청서 + 매출전표 또는 (세금)계산서", "중앙구매 물품: 검사검수조서, 견적서·거래명세서, 계약서·수의계약사유서(해당 시)", "직접구매 물품: 검사검수조서, 직접구매 사유서(해당 시), 거래명세서", "전문가 활용: 기타수당지급의뢰서, 전문가 이력, 영수증, 활용 증빙", "국외출장: E-ticket, 출장계획서·보고서, 결제영수증·보딩패스 원본, 필요 시 출입국사실증명", "연구수당: 지급신청서, 참여연구자 평가내역서, 논문 등 관련 증빙"], "r": [["std", "제72조"], ["aj1", "제10조, 별표3"], ["acc", "제40조"]], "w": "", "k": "증빙 서류 보관 5년 검수조서 거래명세서 보딩패스"}, {"t": "발생이자와 카드 마일리지", "ty": ["ajou", "nrd", "ind", "loc"], "c": "공통", "s": "이자는 지원기관 지침대로. 지침이 없으면 연구관리·진흥에 사용 가능.", "p": ["연구기간 중 발생이자는 지원기관 지침에 따름. 지침이 없으면 연구관리·진흥 등에 사용", "연구비카드 마일리지 등 부가수입금은 산학협력단 연구 활성화·지원에 사용(총장 승인)"], "r": [["aj1", "제11조"]], "w": "", "k": "이자 마일리지 부가수입"}, {"t": "산업체 과제에 무엇이 적용되나", "ty": ["ind", "ajou"], "c": "계약·적용", "s": "계약서와 지원기관 지침이 먼저, 그다음 교내 교외연구비 관리기준. 국가R&D 규정은 계약서가 준용할 때만.", "p": ["교외연구비 관리기준은 모든 교외연구비에 적용하되 지원기관 지침이 있으면 그것을 우선", "실행예산은 지원기관 기준으로 편성, 기준이 없으면 교내 별표1~3을 적용", "국가R&D 규정을 적용하지 않는 과제의 예외: 간접비·위탁연구비 외 직접비는 교내 집행요령을 초과해 계상 가능, 집행기간을 6개월 단위로 연장 가능, 카드 미지급 시 참여연구자 개인카드 가능", "교내 기준에서 기업체 과제에 풀어 준 항목: 동일 연구실 소속 전문가활용비, 회의·식대의 지역 제한, 무관 학회비 제한, 인건비 제한(지원기관 제한이 없을 때)", "연구혁신비는 국가R&D 과제에서만 가능", "계약서에 ‘국가연구개발사업 기준 준용’ 문구가 있으면 국가R&D 기준으로 집행"], "r": [["aj1", "제2조제3항, 제9조, 제12조, 별표1"], ["sh", "제25조, 제27조"]], "w": "", "k": "산업체 기업 민간 기업체 위탁 계약 적용 준용"}, {"t": "산업체 연구비의 회계 처리(선수수익)", "ty": ["ind", "ajou"], "c": "계약·적용", "s": "산업체 연구수익은 용역 진행에 따라 인식. 아직 쓰지 않은 금액은 선수수익으로 남습니다.", "p": ["산업체 등에서 의뢰받은 연구·개발 수익은 연구가 제공되는 기간 동안 진행에 따라 인식", "받은 돈 중 아직 수익으로 인식하지 않은 부분은 선수수익(부채)으로 남음 → 장기 미정산 잔액 관리 대상", "산학협력단 예산은 정한 목적 외 사용 불가, 모든 수입·지출은 산학협력단 회계에 계상", "산업체 과제 종료 후 잔액 처리 기준은 교외연구비 관리기준에 별도 조항이 없음 → 계약서와 산학협력단 내부 방침 확인 필요"], "r": [["acc", "제12조, 제15조, 제25조"], ["aj1", "제12조"]], "w": "", "k": "선수수익 잔액 미정산 회계 수익인식 산업체 잔액처리"}, {"t": "산업체·지자체 용역의 부가가치세", "ty": ["ind", "loc"], "c": "계약·적용", "s": "산학협력단 연구용역은 과세가 원칙. 새로운 학술·기술 연구는 면세 요건을 따져 봐야 합니다.", "p": ["산학협력단이 공급하는 연구용역은 부가가치세 과세 대상이 원칙", "기존 자료를 쓰지 않는 새로운 학술·기술 개발 연구용역은 면세 대상이 될 수 있음", "면세 여부는 계약 체결 전에 산학협력단 세무 담당과 확인", "국가R&D 과제에서는 환급받을 수 있는 부가세를 연구비로 계상할 수 없음"], "r": [["vat", "제26조(면세)"], ["std", "제21조제4항제1호"]], "w": "면세 요건 세부는 부가가치세법 시행령으로 확인이 필요합니다.", "k": "부가세 VAT 면세 과세 세금계산서 용역"}, {"t": "지자체 과제의 성격부터 구분", "ty": ["loc"], "c": "계약·적용", "s": "용역계약인지, 보조금인지, 국가R&D 성격인지에 따라 적용 법령이 달라집니다.", "p": ["용역계약(학술연구용역 등): 지방계약법과 행정안전부 예규(입찰·계약 집행기준)에 따름. 계약서의 과업·정산 조항이 기준", "지방보조금 사업: 지방보조금 관리에 관한 법률과 보조금 교부조건에 따름", "협약서에 혁신법 적용이 명시된 지자체 R&D: 국가R&D 기준으로 집행", "국가·지자체 출연·보조금 집행은 국가계약법 또는 사학기관재무회계규칙을 준용(회계처리규칙)", "교내 교외연구비 관리기준은 지자체 과제에도 적용되며, 발주기관 지침이 있으면 그것이 우선"], "r": [["lc", "법 전반"], ["lsb", "법 전반"], ["acc", "제14조"], ["aj1", "제12조"]], "w": "", "k": "지자체 시청 도청 구청 용역 보조금 지방계약법"}, {"t": "학술연구용역 원가 구성(지자체)", "ty": ["loc"], "c": "계약·적용", "s": "인건비 + 경비 + 일반관리비(6% 이내) + 이윤(10% 이내). 인건비 단가는 매년 기준단가.", "p": ["인건비: 학술연구용역 인건비 기준단가(책임연구원·연구원·연구보조원·보조원)를 적용. 상여금은 기준단가의 연 400% 이내", "경비: 여비, 유인물비, 전산처리비, 연구용 재료비, 회의비, 임차료, 교통통신비, 감가상각비 등 계약 목적에 필요한 비용", "일반관리비: (인건비+경비)의 6% 이내", "이윤: (인건비+경비+일반관리비)의 10% 이내", "계약서에 정산 조건이 없는 총액계약이면 사후정산 없이 검수로 끝나는 경우가 많음 → 계약서 정산 조항 먼저 확인", "교내 집행은 교외연구비 관리기준(회의비·출장·전문가료 등)을 따름"], "r": [["lcr", "원가계산 기준"], ["lc", "시행령 제8조(예정가격)"]], "w": "인건비 기준단가와 세부 비율은 해당 연도 행정안전부 예규로 다시 확인하세요.", "k": "학술용역 원가 일반관리비 이윤 기준단가 인건비 지자체"}]}</script>
+<script>
+{
+/* ===== 설정: 구글 시트 ID만 바꾸면 됩니다 =====
+   시트 주소 https://docs.google.com/spreadsheets/d/【여기가 ID】/edit 의 ID를 붙여 넣으세요.
+   비워 두면 이 파일에 들어 있는 내장 데이터(2026.11.26. 기준)로 표시합니다. */
+const SHEET_ID='';
+const FALLBACK=JSON.parse(document.getElementById('fallback').textContent);
+let S=FALLBACK.S, D=FALLBACK.D;
+const CODE={'국가R&D':'nrd','국가r&d':'nrd','산업체':'ind','지자체 용역':'loc','지자체':'loc','교내 규정':'ajou','교내':'ajou'};
+function parseCSV(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+  if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=c}
+  if(f!==''||row.length){row.push(f);R.push(row)}return R}
+function table(t){const R=parseCSV(t).filter(r=>r.some(v=>v.trim()));const h=R.shift().map(s=>s.trim());return R.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])))}
+async function sheet(name){const u=`https://docs.google.com/spreadsheets/d/${encodeURIComponent(SHEET_ID)}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}&t=${Date.now()}`;
+  const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();if(/^\s*</.test(t))throw new Error('공유 설정 확인 필요');return table(t)}
+const lines=s=>String(s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+async function load(){
+  if(!SHEET_ID){status('시트 연결 전: 내장 데이터(2026.11.26. 기준)로 표시 중');return}
+  try{
+    const [items,regs]=await Promise.all([sheet('항목'),sheet('규정')]);
+    const nS={};for(const r of regs){if(r['코드'])nS[r['코드']]={n:r['규정명'],d:r['설명'],u:/^https:\/\//.test(r['원문링크'])?r['원문링크']:'',st:r['수록상태']||'링크'}}
+    const nD=items.filter(r=>(r['사용']||'Y').toUpperCase()!=='N'&&r['제목']).sort((a,b)=>(+a['번호']||999)-(+b['번호']||999)).map(r=>({
+      t:r['제목'],ty:(r['과제유형']||'').split(/[,，\/]/).map(x=>CODE[x.trim().toLowerCase()]||CODE[x.trim()]).filter(Boolean),c:r['분류'],s:r['요약'],
+      p:lines(r['세부내용']),r:lines(r['근거']).map(x=>{const [k,...a]=x.split('|');return [k.trim(),a.join('|').trim()]}).filter(x=>x[0]),w:r['확인필요'],k:r['검색어']}));
+    if(!nD.length)throw new Error('항목 없음');
+    S=nS;D=nD;prep();render();rules();status('');
+  }catch(e){status('구글 시트를 불러오지 못해 내장 데이터로 표시 중('+e.message+')')}
+}
+function status(m){const el=$('#stat');el.textContent=m;el.hidden=!m}
+const CATS=['회의비','식대','출장','자문료','학생인건비','장비 3천만원','연구혁신비','직접구매','간접비','연구수당','소프트웨어','정산','부가세','선수수익'];
+const TN={nrd:'국가R&D',ind:'산업체',loc:'지자체 용역',ajou:'교내 규정'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={q:'',t:'all',open:new Set()};
+try{const v=localStorage.getItem('rp_t');if(v)st.t=v}catch(e){}
+const terms=q=>q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const hl=(s,ts)=>{let h=esc(s);for(const w of ts){const e=esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp(e,'gi'),m=>'<mark>'+m+'</mark>')}return h};
+function hay(d){return (d.t+' '+d.s+' '+d.p.join(' ')+' '+d.k+' '+d.c+' '+d.r.map(x=>S[x[0]].n+' '+x[1]).join(' ')).toLowerCase()}
+function prep(){D.forEach((d,i)=>{d.i=i;d.ty=[...new Set(d.ty)];d.r=d.r.filter(x=>S[x[0]]);d.h=hay(d)})}
+prep();
+function render(){
+  const ts=terms(st.q);
+  const rows=D.filter(d=>(st.t==='all'||d.ty.includes(st.t))&&ts.every(w=>d.h.includes(w)));
+  $('#cnt').textContent=rows.length?`${rows.length}개 항목`+(st.q?` · “${st.q}”`:''):'';
+  $('#list').innerHTML=rows.length?rows.map(d=>{
+    const o=st.open.has(d.i)||(ts.length&&rows.length<=3);
+    return `<article class="card${o?' open':''}" data-i="${d.i}"><button type="button" aria-expanded="${o}"><div class="ct">${hl(d.t,ts)}</div><div class="cs">${hl(d.s,ts)}</div><div class="badges">${d.ty.map(t=>`<span class="b ${t}">${TN[t]}</span>`).join('')}<span class="b cat">${esc(d.c)}</span></div></button><div class="body"><ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>${d.w?`<div class="warn">확인 필요 · ${esc(d.w)}</div>`:''}<div class="refs">${d.r.map(([k,a])=>`<div class="ref"><span><b>${esc(S[k].n)}</b> ${esc(a)}</span>${S[k].u?`<a href="${esc(S[k].u)}" target="_blank" rel="noopener">원문</a>`:''}</div>`).join('')}</div></div></article>`}).join('')
+  :`<div class="q"><p>찾는 항목이 없습니다.</p><small>단어를 줄이거나 ‘전체’ 탭에서 다시 찾아보세요. ‘질문’ 탭에서 상황을 문장으로 물어볼 수도 있습니다.</small></div>`;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===st.t));
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.q));
+}
+$('#chips').innerHTML=CATS.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.q=st.q===b.dataset.c?'':b.dataset.c;$('#q').value=st.q;render()});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
+$('#clr').addEventListener('click',()=>{st.q='';$('#q').value='';render();$('#q').focus()});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;st.t=b.dataset.t;try{localStorage.setItem('rp_t',st.t)}catch(x){}render()});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.card>button');if(!b)return;const c=b.parentElement,i=+c.dataset.i;c.classList.toggle('open');const o=c.classList.contains('open');b.setAttribute('aria-expanded',o);o?st.open.add(i):st.open.delete(i)});
+
+/* 점검 */
+const QS=[
+ ['연구기간(또는 단계) 안에 사용했나요?','논문게재료·보고서 발간비 등 일부만 종료 후 사용 가능',['사용기간 원칙: 종료일 이전(사용기준 제22조제4항, 교외연구비 관리기준 제4조제14항).','장비·SW는 종료 2개월 전, 재료는 1개월 전 납품·검수(권장)도 확인하세요.'],'사용기간'],
+ ['연구계획서(실행예산)에 반영된 비목·항목인가요?','특히 장비·소프트웨어는 계획서에 있어야 함',['계상한 바에 따라 사용해야 합니다(사용기준 제22조제1항).','계획에 없던 지출이면 변경 승인·보고가 필요한지 확인(교외연구비 관리기준 제6조).'],'변경'],
+ ['사전승인 대상이 아니거나, 이미 승인을 받았나요?','3천만원 이상 장비, 위탁 20% 증액, 연구수당·간접비·연구혁신비 증액 등',['사전승인 대상 13가지(사용기준 제73조제1항)를 확인하세요.'],'사전승인'],
+ ['계상 불가 항목이 아닌가요?','주류·유흥, 환급 부가세, 중복계상, 내부거래, 참여연구자 자문료, 커피머신 등',['공통 계상 불가(사용기준 제21조제4항)와 교내 불인정 사례(별표1)를 확인하세요.'],'계상할 수 없는'],
+ ['연구비카드 또는 계좌이체로 결제했나요?','현금은 불가피한 경우만',['직접비는 연구비카드·계좌이체(사용기준 제22조제5항). 현금이면 3만원 기준 영수증 요건 확인(교외연구비 관리기준 제4조제13항).'],'결제'],
+ ['교내 한도·절차(1인 단가, 시간, 직접구매 한도)를 지켰나요?','회의비 1인 5만원·23시, 야근식대 35,000원·18시, 직접구매 300만원 등',['교내 기준 별표1의 비목별 한도를 확인하세요.'],'직접구매'],
+ ['받는 사람이 맞나요?','참여연구자 본인 계좌, 비참여자·특정인 일괄 이체 금지',['인건비·학생인건비·연구수당은 본인 계좌로 직접 이체, 회수 금지(사용기준 제33조).'],'회수'],
+ ['비목별 증빙서류를 갖췄나요?','회의록, 검수조서, 출장보고서, 전문가 이력 등',['교외연구비 관리기준 별표3의 비목별 증빙서류 목록을 확인하세요.'],'증빙']
+];
+let ans={};
+function rq(){
+  $('#qs').innerHTML=QS.map((q,i)=>`<div class="q"><p>${i+1}. ${esc(q[0])}</p><small>${esc(q[1])}</small><div class="yn">${['예','아니오','모름'].map(v=>`<button class="btn" type="button" data-q="${i}" data-v="${v}" aria-pressed="${ans[i]===v}">${v}</button>`).join('')}</div><div class="fb${ans[i]&&ans[i]!=='예'?' on':''}">${q[2].map(esc).join('<br>')} <a href="#find" data-go="${esc(q[3])}">관련 항목 보기</a></div></div>`).join('');
+  const n=Object.keys(ans).length,bad=Object.values(ans).filter(v=>v!=='예').length;
+  $('#res').innerHTML=n<QS.length?`<b>${n} / ${QS.length}</b> 단계 답함`:bad?`<b>확인할 항목 ${bad}개</b><br>노란 칸의 근거를 확인하고, 애매하면 산학협력단에 문의하세요.`:`<b>8단계 모두 통과</b><br>지원기관 협약서에 별도 제한이 없는지만 마지막으로 확인하세요.`;
+}
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(b){ans[b.dataset.q]=b.dataset.v;rq();return}const a=e.target.closest('a[data-go]');if(a){st.q=a.dataset.go;$('#q').value=st.q;st.t='all';render()}});
+$('#reset').addEventListener('click',()=>{ans={};rq();scrollTo(0,0)});
+
+/* 규정 목록 */
+function rules(){const ord={'요약 수록':0,'일부 수록':1,'링크':2};
+  $('#rlist').innerHTML=Object.values(S).sort((a,b)=>(ord[a.st]??3)-(ord[b.st]??3)).map(v=>`<div class="rl"><div><div class="n">${esc(v.n)}</div><div class="d">${esc(v.d||'')}${v.st&&v.st!=='링크'?` · <span class="ok">${esc(v.st)}</span>`:''}</div></div>${v.u?`<a class="btn" href="${esc(v.u)}" target="_blank" rel="noopener">원문</a>`:''}</div>`).join('')}
+rules();
+
+/* 화면 전환 */
+const V={find:'#v-find',check:'#v-check',rules:'#v-rules'};
+function route(){const h=(location.hash||'#find').slice(1);const k=V[h]?h:'find';
+  for(const [n,s] of Object.entries(V))$(s).classList.toggle('on',n===k);
+  document.querySelectorAll('nav.bar a').forEach(a=>{if(a.getAttribute('href')==='#'+k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  scrollTo(0,0)}
+addEventListener('hashchange',route);
+render();rq();route();load();
+}
+</script>
+</body>
+</html>
