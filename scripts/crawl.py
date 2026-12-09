@@ -155,9 +155,7 @@ def parse_board(src, html, debug):
             title = clean_title(cand.get_text(" ", strip=True)) if cand else ""
         if len(title) < 4 or GENERIC.match(title.replace(" ", "")):
             continue
-        rtext = row.get_text(" ", strip=True) if row else ""
-        if not DATE_RE.search(rtext) and row is not None and row.parent is not None:
-            rtext = row.parent.get_text(" ", strip=True) if len(row.parent.find_all("a", href=True)) <= 3 else rtext
+        rtext = date_text(a, row, src)
         href = a.get("href") or ""
         if href and not href.startswith(("#", "javascript")):
             url = urljoin(src["url"], href)
@@ -181,6 +179,21 @@ def parse_board(src, html, debug):
         seen[key] = it
         items.append(it)
     return items
+
+
+def date_text(a, row, src):
+    """제목 링크에서 위로 몇 단계 올라가며, 이 글 하나만 담은 묶음 안에서 날짜를 찾는다."""
+    node = row if row is not None else a.parent
+    text = node.get_text(" ", strip=True) if node is not None else ""
+    for _ in range(4):
+        if DATE_RE.search(text) or node is None or node.parent is None:
+            break
+        up = node.parent
+        links = {x["href"] for x in up.find_all("a", href=True) if src.get("link") and re.search(src["link"], x["href"])}
+        if len(links) > 1:   # 다른 글까지 포함되면 멈춤
+            break
+        node, text = up, up.get_text(" ", strip=True)
+    return text
 
 
 def pick_title(a):
@@ -295,9 +308,30 @@ def collect_board(src, old_items):
                 time.sleep(0.5)
             except Exception:  # noqa: BLE001
                 pass
+    first_seen = {i["u"]: i.get("seen", "") for i in old_items}
+    today = now_kst().date().isoformat()
+    missing = 0
+    for it in items:
+        it["seen"] = first_seen.get(it["u"]) or today
+        if not it["d"]:
+            missing += 1
+            # 날짜를 끝내 못 찾으면 처음 수집한 날로 표시(하루 3번 수집하므로 대개 게시일과 같음)
+            if it["u"] in first_seen and first_seen[it["u"]]:
+                it["d"] = first_seen[it["u"]]
+                it["est"] = True
     note = ""
     if debug:
         note = "상세 주소를 찾지 못해 목록 페이지로 연결함"
+    if missing and not debug:
+        try:
+            soup = BeautifulSoup(get(src["url"]), "html.parser")
+            a0 = next(a for a in soup.find_all("a", href=True) if src.get("link") and re.search(src["link"], a["href"]))
+            node = a0
+            for _ in range(4):
+                node = node.parent or node
+            debug.append(re.sub(r"\s+", " ", str(node))[:900])
+        except Exception:  # noqa: BLE001
+            pass
     return items[:KEEP], note, (debug[0] if debug else "")
 
 
