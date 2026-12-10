@@ -137,6 +137,31 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
  .toast{bottom:28px;left:calc(50% + var(--side)/2)}
 }
 @media(min-width:1500px){:root{--side:240px}#list,#nlist,#qs,#rlist{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}}
+/* ===== 질문하기: 화면 크기별 ===== */
+#aguide{margin-top:16px}
+#aguide h3{font-size:16px;margin:14px 0 8px}
+#aguide h3:first-child{margin-top:0}
+.asteps{margin:0;padding-left:22px;font-size:14.5px;color:var(--mute)}.asteps li{margin:6px 0}.asteps b{color:var(--ink);margin-right:4px}
+.aex{display:grid;gap:8px}
+.aex button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:15px;line-height:1.45}
+.aex button small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.aex button:hover{border-color:var(--nrd)}.aex button:focus-visible{outline:3px solid var(--nrd);outline-offset:1px}
+@media(min-width:640px){
+ .aex{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #arefs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#arefs .mini{margin:0}
+ .ai{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:900px){
+ #aq{min-height:170px}
+ #aguide{grid-column:2;grid-row:1/span 7;margin-top:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+ #aguide[hidden]{display:none}
+ .aex{grid-template-columns:1fr}
+ #arefs{grid-template-columns:1fr}
+}
+@media(min-width:1300px){
+ #v-ask.on{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+ .aex,#arefs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 /* ===== 계산기 ===== */
 .cbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:10px}
 .cbox h3{margin:0 0 10px;font-size:18px}
@@ -151,7 +176,22 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
 .cn{font-size:13.5px;color:var(--mute);margin:8px 0 0;line-height:1.55}
 .cn.bad{color:#c0392b;font-weight:600}.cn.good{color:var(--ind);font-weight:600}
 .steps{margin:10px 0 0;padding-left:20px;font-size:14.5px}.steps li{margin:6px 0}.steps b{margin-right:4px}
-@media(min-width:900px){#calc-pane{max-width:900px}}
+@media(min-width:900px){
+ #calc-pane:not([hidden]){display:grid;grid-template-columns:clamp(200px,18vw,260px) minmax(0,1fr);column-gap:24px;align-items:start}
+ #calc-pane>h2,#calc-pane>.lead{grid-column:1/-1}
+ #ctabs{flex-direction:column;flex-wrap:nowrap;align-items:stretch;margin:10px 0 0;position:sticky;top:16px}
+ #ctabs .chip{text-align:left;border-radius:10px;padding:11px 14px;font-size:15px}
+ .cbox{padding:20px 22px}
+}
+@media(min-width:1200px){
+ .cbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+ .cbox h3{grid-column:1/-1}
+ .cbox .cform{grid-column:1;grid-row:2;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr))}
+ .cbox .cres{position:sticky;top:16px}
+ .cbox .cres{grid-column:2;grid-row:2/span 3;margin-top:0;border-top:0;border-left:1px dashed var(--line);padding:0 0 0 26px}
+ .cbox .warn{grid-column:1;grid-row:3}.cbox .note{grid-column:1;grid-row:4}
+ .kv.tot b{font-size:24px}
+}
 /* ===== 통계: 전국대학 교외연구비 현황 ===== */
 .ubar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
 .ubar select,.ubar input{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:8px 10px;min-height:42px}
@@ -214,7 +254,7 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
 <body>
 <header>
   <h1 class="brand"><img class="logo" src="logo.png" alt="아주대학교" onerror="this.remove()"><span>연구비 집행 규정 포켓북</span></h1>
-  <p>아주대학교 산학협력단은 연구자의 꿈이 실현되는 연구환경을 지원하기 위해 노력하고 있습니다.<br><span class="sub">(국가연구개발혁신법, 국가연구개발사업 연구개발비 사용기준, 교내규정 등 2026.12.9.기준 수록)</span></p>
+  <p>아주대학교 산학협력단은 연구자의 꿈이 실현되는 연구환경을 지원하기 위해 노력하고 있습니다.<br><span class="sub">(국가연구개발혁신법, 국가연구개발비 사용기준, 교내규정 등 2026.12.9.기준 수록)</span></p>
 </header>
 <main>
 <div id="stat" class="note" role="status" hidden style="margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--hi);color:var(--ink)"></div>
@@ -280,6 +320,16 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
     <button class="tab" data-t="loc" aria-pressed="false">지자체 용역</button>
   </div>
   <button class="btn pri" id="ago" type="button" style="width:100%;margin-top:8px">관련 규정 찾기</button>
+  <div id="aguide">
+    <h3>이렇게 쓰세요</h3>
+    <ol class="asteps">
+      <li><b>상황을 적기</b> 무엇을, 어느 과제에서, 얼마나 쓰려는지 적으면 더 정확합니다.</li>
+      <li><b>관련 규정 찾기</b> 포켓북이 근거 규정을 골라 질문에 붙입니다.</li>
+      <li><b>AI에 묻기</b> 아주LLM(권장)이나 Claude·ChatGPT·Gemini로 보내 답을 받습니다.</li>
+    </ol>
+    <h3>예시 질문</h3>
+    <div class="aex" id="aex"></div>
+  </div>
   <div id="ares" hidden>
     <h3 style="margin:16px 0 4px;font-size:16px">함께 보낼 규정</h3>
     <div id="arefs"></div>
@@ -520,12 +570,16 @@ function setLinks(q,refs){
   $('#go-gpt').href=fits?'https://chatgpt.com/?q='+enc:'https://chatgpt.com/';
   $('#go-claude').dataset.fit=$('#go-gpt').dataset.fit=fits?'1':'';
 }
+const AEX=[['국가R&D 과제에서 참여연구자끼리 회의하고 식사해도 되나요?','nrd'],['산업체 과제에서 같은 연구실 박사후연구원에게 자문료를 줄 수 있나요?','ind'],['계획에 없던 4천만원짜리 장비를 사려면 어떤 절차가 필요한가요?','nrd'],['학생인건비를 연구실 공동경비로 모아서 써도 되나요?','all'],['학회 출장에서 식사가 제공되면 식비를 받을 수 있나요?','all'],['지자체 용역 과제에서 일반관리비와 이윤은 어떻게 잡나요?','loc']];
+const TYN={all:'유형 모름',nrd:'국가R&D',ind:'산업체',loc:'지자체 용역'};
+function bindAex(){$('#aq').addEventListener('input',e=>{if(!e.target.value.trim()){$('#ares').hidden=true;$('#aguide').hidden=false}});$('#aex').innerHTML=AEX.map((q,i)=>`<button type="button" data-i="${i}">${esc(q[0])}<small>${TYN[q[1]]}</small></button>`).join('');
+ $('#aex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=AEX[b.dataset.i];$('#aq').value=q[0];const t=document.querySelector(`#aty .tab[data-t="${q[1]}"]`);aty=q[1];document.querySelectorAll('#aty .tab').forEach(x=>x.setAttribute('aria-pressed',x===t));$('#ago').click()})}
 function bindAsk(){
   $('#aty').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;aty=b.dataset.t;document.querySelectorAll('#aty .tab').forEach(x=>x.setAttribute('aria-pressed',x===b));if(!$('#ares').hidden)$('#ago').click()});
   $('#ago').addEventListener('click',()=>{const q=$('#aq').value.trim();if(q.length<4){toast('질문을 조금 더 자세히 적어 주세요');$('#aq').focus();return}
     const refs=rank(q);
     $('#arefs').innerHTML=refs.length?refs.map(d=>`<div class="mini"><b>${esc(d.t)}</b><span>${esc(d.s)}</span></div>`).join(''):'<div class="mini"><b>관련 항목을 찾지 못했습니다.</b><span>질문만 보내도 되지만, 단어를 바꾸면 더 정확한 근거를 붙일 수 있습니다.</span></div>';
-    setLinks(q,refs);$('#ares').hidden=false;$('#ares').scrollIntoView({behavior:'smooth',block:'start'})});
+    setLinks(q,refs);$('#ares').hidden=false;$('#aguide').hidden=true;$('#ares').scrollIntoView({behavior:'smooth',block:'start'})});
   $('#acopy').addEventListener('click',async()=>{toast(await copyText(APROMPT)?'질문을 복사했습니다':'복사하지 못했습니다. 미리 보기에서 직접 복사하세요')});
   for(const id of ['go-ajou','go-claude','go-gpt','go-gem'])$('#'+id).addEventListener('click',async e=>{const fit=e.currentTarget.dataset.fit;const ok=await copyText(APROMPT);
     toast(id==='go-gem'||id==='go-ajou'||!fit?(ok?'질문을 복사했습니다. 열린 창에 붙여 넣으세요':'미리 보기에서 질문을 복사해 붙여 넣으세요'):'질문이 입력된 창을 엽니다(전체 질문도 복사됨)')});
@@ -728,7 +782,7 @@ function route(){const h=(location.hash||'#find').slice(1);const k=V[h]?h:'find'
   if(k==='stat')initStat();
   scrollTo(0,0)}
 addEventListener('hashchange',route);
-bindNews();bindAsk();bindCalc();render();rq();news();route();load();loadAuto();
+bindNews();bindAsk();bindAex();bindCalc();render();rq();news();route();load();loadAuto();
 }
 </script>
 <div class="toast" id="toast" role="status"></div>
