@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-11T00:12+09:00",
+ "updated": "2026-12-11T00:13+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-11T00:12+09:00",
+   "at": "2026-12-11T00:13+09:00",
    "ok": true,
    "count": 6,
    "note": ""
@@ -14,7 +14,7 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-11T00:12+09:00",
+   "at": "2026-12-11T00:13+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -23,7 +23,7 @@
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-11T00:12+09:00",
+   "at": "2026-12-11T00:13+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -32,7 +32,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-11T00:12+09:00",
+   "at": "2026-12-11T00:13+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -41,10 +41,10 @@
    "name": "R&D 뉴스",
    "group": "rnd",
    "home": "https://news.google.com/search?q=%EC%82%B0%ED%95%99%ED%98%91%EB%A0%A5%EB%8B%A8&hl=ko&gl=KR&ceid=KR:ko",
-   "at": "2026-12-11T00:12+09:00",
+   "at": "2026-12-11T00:13+09:00",
    "ok": true,
    "count": 40,
-   "note": "R&D 관련 388/642건 통과 / 썸네일 39/40건"
+   "note": "R&D 관련 383/641건 통과 / 썸네일 39/40건"
   }
  },
  "items": [
@@ -397,8 +397,8 @@
    "via": "강원일보",
    "img": "https://kbhvfnyo14945.edge.naverncp.com/data2/content/image/2026/12/10/.cache/512/20261210501532.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9oazVTejNqMjJYblplTFIzcXdCVGJtaHlDZ2FZYzJnX0dzaG1FS25JdDZjWDJPdTZHUDNqUmZkWmY3UGpKMlR0SDVoU3dMbjlIV1Y3Q2JrMFljYWs?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -638,16 +638,6 @@
    "g": "rnd"
   },
   {
-   "t": "“동위원소·비타민·AI 결합해 100% 정확도”… 건국대 연구팀, 구기자 원산지 판별법 개발",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwWEk3SERmTEdFMGJCTjZDZk14ay1McExNM2p4OGptbDhXclNFaFA0S0ZOTHhrSjVUb2RBVDdYQV93RjNUMVpPaFZydFhfZHluRnBLQUxWdUFiMkhwOUZNOEdnWHRJajZYTDNiYXQ2Yjk?oc=5",
-   "d": "2026-12-10",
-   "via": "스마트경제",
-   "img": "https://www.bing.com/th?id=ONUT.fxepmKFPW9rlgb-Za73K7g&pid=News&w=240&h=160&c=14",
-   "pin": false,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "강원연구개발특구 본부, 춘천·원주·강릉 연구와 기업 잇는다",
    "u": "http://www.sisazoom.co.kr/124263",
    "d": "2026-12-10",
@@ -656,6 +646,16 @@
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFA3NzdNOHBiaHpsM3c2cENxVzl6cGRtNk5vMW5CWWVFbVlDaGw2R2tqMG1jVWhpeFVyUkt1c3EtUXF0MTFrSm1r?oc=5",
    "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "“동위원소·비타민·AI 결합해 100% 정확도”… 건국대 연구팀, 구기자 원산지 판별법 개발",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwWEk3SERmTEdFMGJCTjZDZk14ay1McExNM2p4OGptbDhXclNFaFA0S0ZOTHhrSjVUb2RBVDdYQV93RjNUMVpPaFZydFhfZHluRnBLQUxWdUFiMkhwOUZNOEdnWHRJajZYTDNiYXQ2Yjk?oc=5",
+   "d": "2026-12-10",
+   "via": "스마트경제",
+   "img": "https://www.bing.com/th?id=ONUT.fxepmKFPW9rlgb-Za73K7g&pid=News&w=240&h=160&c=14",
+   "pin": false,
    "src": "rnd",
    "g": "rnd"
   },
@@ -737,6 +737,16 @@
    "d": "2026-12-10",
    "via": "뉴데일리 호남제주",
    "img": "https://www.bing.com/th?id=ONUT.N40URhIXxt9Zn9livmmdgw&pid=News&w=240&h=160&c=14",
+   "pin": false,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "연구부터 평가까지… AI로 대전환 맞는 국가 R&D",
+   "u": "https://www.sisaweek.com/news/articleView.html?idxno=239448",
+   "d": "2026-12-10",
+   "via": "시사위크",
+   "img": "https://www.bing.com/th?id=ONUT.PQZGpJxFwnMsmfKYQCeEUA&pid=News&w=240&h=160&c=14",
    "pin": false,
    "src": "rnd",
    "g": "rnd"
@@ -827,8 +837,8 @@
    "via": "일등방송",
    "img": "https://www.ibnews.or.kr/imgdata/gj_kbj_or_kr/202612/2026120934239975.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiREFVX3lxTFB5SV9iRTkxUTB3QVlrcVVDem5QUW5qNzY1UjQzTnh2S3MyZFFEdkxxd1VId3h5VTlWTFkzOEMzZE1MTHZk?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -839,20 +849,8 @@
    "via": "베리타스알파",
    "img": "https://cdn.veritas-a.com/news/thumbnail/202612/642048_556281_2540_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA2ckd3Q2tDZWc5OVhSTmNTWE1UQm5DZkk3R09KeFVHbmcwa0pMYllBWFk5dGVnOC0zQmNUUi1YbFJvSl9ZME5Eb3dma1d6S0I5LV9LOEVNSlNEeTJhMlZheFM2ZXVFWmI3ZHNTdA?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "화순군, '조선대 산학협력단과 입주협약'... 펩타이드 첨단신약 거점 도약",
-   "u": "https://www.newsworker.co.kr/news/articleViewAmp.html?idxno=518861",
-   "d": "2026-12-09",
-   "via": "뉴스워커",
-   "img": "https://cdn.newsworker.co.kr/news/photo/202612/518861_525790_2611.jpg",
-   "pin": false,
    "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1MUHBEX2RPNGx5dkllR2M3UDctWGlfcWpXYk1qVlpOQ1B1ZnZMOW1TQ0ROTWhIUWx1a2llWGlDemM1T3llQ3dwN3NtVHpZTHpHZjYwTW1VTVhzTE4tNGJYMXZGSUxlZDVUQXEyNWlJd09iQlRK0gF0QVVfeXFMTUxQcERfZE80bHl2SWVHYzdQNy1YaV9xaldiTWpWWk5DUHVmdkw5bVNDRE5NaEhRbHVraWVYaUN6YzVPeWVDd3A3c21UellMekdmNjBNbVVNWHNMTi00YlgxdkZJTGVkNVRBcTI1aUl3T2JCVEo?oc=5",
    "src": "rnd",
    "g": "rnd"
   }
