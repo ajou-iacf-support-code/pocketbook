@@ -365,7 +365,7 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
   <div class="ugrid">
     <div class="umapcol">
       <div id="umap" role="region" aria-label="대학 연구비 지도"></div>
-      <div class="ulegend"><span><i style="border:2.5px solid #1f6fd1"></i>사립</span><span><i style="border:2.5px solid #0b8a74"></i>국공립</span><span><i style="border:3px solid #6a3fb0"></i>아주대학교</span><span id="ugeo"></span></div>
+      <div class="ulegend"><span><i style="border:1.5px solid #5a7fb5;background:rgba(90,127,181,.3)"></i>사립</span><span><i style="border:1.5px solid #4f8f85;background:rgba(79,143,133,.3)"></i>국공립</span><span><i style="border:2px solid #7a5fae;background:rgba(122,95,174,.4)"></i>아주대학교</span><span id="ugeo"></span></div>
     </div>
     <div>
       <div class="utiles" id="utiles"></div>
@@ -666,7 +666,7 @@ function fmt(v){if(v==null)return '–';if(U.m==='per')return perTxt(v);return e
 function perTxt(v){const man=Math.round(v*100);return man>=10000?(man/10000).toFixed(2)+'억':man.toLocaleString('ko-KR')+'만'}
 function short(n){return n.replace(/대학교/,'대').replace(/ 제(\d)캠퍼스/,' 제$1캠').replace(' (분교)','').replace('한국과학기술원','KAIST').replace('포항공과대','포스텍').replace('울산과학기술원','UNIST').replace('광주과학기술원','GIST').replace('대구경북과학기술원','DGIST')}
 function estCls(s){return PUB.has(s.est)?'pub':'pri'}
-function color(s){return s.k===AJ?'#6a3fb0':PUB.has(s.est)?'#0b8a74':'#1f6fd1'}
+function color(s){return s.k===AJ?'#7a5fae':PUB.has(s.est)?'#4f8f85':'#5a7fb5'} // 채도 낮춘 색
 function pass(s){if(U.e!=='all'&&estCls(s)!==U.e)return false;if(U.reg&&s.reg!==U.reg)return false;if(U.q&&!s.n.replace(/\s/g,'').includes(U.q.replace(/\s/g,'')))return false;return true}
 function ranked(){return U.d.schools.map(s=>({s,v:val(s)})).filter(o=>o.v!=null).sort((a,b)=>b.v-a.v).map((o,i)=>({...o,rk:i+1}))}
 function loadCss(h){return new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=l.onerror=r;document.head.appendChild(l)})}
@@ -716,7 +716,7 @@ function buildMap(){
   map.fitBounds([[33.2,125.6],[38.4,129.5]]);
   const rend=L.canvas({padding:.3,tolerance:8});
   for(const s of U.d.schools){
-    const m=L.circleMarker(pos(s),{renderer:rend,radius:4,color:color(s),weight:2.5,opacity:.9,fill:true,fillColor:color(s),fillOpacity:0});
+    const m=L.circleMarker(pos(s),{renderer:rend,radius:4,color:color(s),weight:1.5,opacity:.8,fill:true,fillColor:color(s),fillOpacity:.22});
     m.bindTooltip('',{permanent:true,direction:'right',offset:[6,0],className:'ulab'+(s.k===AJ?' aj':''),interactive:false});
     m.on('click',()=>pickU(s.k,false));
     m.addTo(map);U.mk[s.k]=m;
@@ -732,7 +732,7 @@ function drawStat(){
     for(const s of U.d.schools){const m=U.mk[s.k];const v=val(s);
       if(!on.has(s.k)||v==null){m.setStyle({opacity:0,fillOpacity:0});m._hid=true;continue}
       m._hid=false;const r=3+(per?20:26)*Math.sqrt(Math.max(v,0)/max);
-      const sel=s.k===U.sel,aj=s.k===AJ;m.setRadius(r);m.setStyle({opacity:sel||aj?1:.85,color:color(s),weight:sel?4.5:aj?3.5:2.5,fillColor:color(s),fillOpacity:sel?.15:0}); // 채우지 않고 굵은 선으로만(선택한 대학만 옅게 채움)
+      const sel=s.k===U.sel,aj=s.k===AJ;m.setRadius(r);m.setStyle({opacity:sel||aj?1:.8,color:sel?'#14203a':color(s),weight:sel?3:aj?2.5:1.5,fillColor:color(s),fillOpacity:sel?.4:aj?.32:.22}); // 채도를 낮춘 색을 옅게 채워 배경 지명이 비쳐 보이게
       if(s.k===AJ||s.k===U.sel)m.bringToFront();
       m.setTooltipContent(`${esc(short(s.n))} <b>${fmt(v)}</b>`);}
     labels();
