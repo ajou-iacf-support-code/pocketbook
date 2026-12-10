@@ -4,14 +4,13 @@ GitHub Actions가 하루 3번 실행합니다. 각 사이트에서 '제목·날�
 모아 저장소 맨 위의 news.json 파일로 저장합니다(본문은 가져오지 않습니다).
 
 소식 메뉴 구성(그룹)
-  ajou : 산단 공지사항   - 아주대 산학협력단 홈페이지 공지사항
-  gov  : 정부 보도자료   - 한국연구재단, 과기정통부, 교육부
-  rnd  : R&D 뉴스        - 전국 대학 산학협력단 관련 신문기사
+  iris : IRIS 사업공고   - 범부처통합연구지원시스템 사업공고(접수중)
+  gov  : 정부 보도자료   - 과기정통부, 교육부, 산업통상부
+  rnd  : R&D 뉴스        - 전국 대학·연구 관련 R&D 신문기사
 
 실행 방법
   python scripts/crawl.py              모든 출처
-  python scripts/crawl.py --skip ajou,nrf  아주대·연구재단 빼고(GitHub 서버용)
-  python scripts/crawl.py --only ajou,nrf  아주대·연구재단만(학교 안 PC 러너용: 두 사이트 모두 해외 서버 접속을 막음)
+  python scripts/crawl.py --only iris  한 출처만(시험용)
 """
 import json, re, sys, time, datetime as dt
 from pathlib import Path
@@ -38,19 +37,11 @@ def bing_rss(q):
 
 
 SOURCES = [
-    {"key": "ajou", "group": "ajou", "name": "아주대 산학협력단",
-     "kind": "board", "url": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=list&articleLimit=20&article.offset=0",
-     "link": r"mode=view.*articleNo=\d+", "list_date": False, "pin_word": "공지",
-     "home": "https://www.ajou.ac.kr/iacf/info/notice.do"},
-    {"key": "nrf", "group": "gov", "name": "한국연구재단",
-     # 홍보관 > NRF 뉴스 > 보도자료. 해외·클라우드 서버는 방화벽이 막으므로 학교 PC 러너에서 수집
-     "kind": "board", "url": "https://www.nrf.re.kr/page/95?menuNo=95",
-     "link": None, "list_date": True,
-     "view": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo={seq}",   # 목록의 data-post_no 값으로 상세 주소를 만든다
-     "strip": r"^\s*(?:\[[^\]]{1,8}\]|\([^)]{1,8}\)|<[^>]{1,8}>)\s*",   # [보도] (연구성과) 같은 머리말 제거
-     "home": "https://www.nrf.re.kr/page/95?menuNo=95",
-     # 보도자료 페이지에 못 들어가면 뉴스 검색으로 대신 채움
-     "google": '"한국연구재단" when:30d', "bing": '"한국연구재단"'},
+    {"key": "iris", "group": "iris", "name": "IRIS 사업공고",
+     # 범부처통합연구지원시스템 > 사업공고(접수중). 목록이 화면 HTML에 들어 있어 바로 읽을 수 있음
+     "kind": "board", "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
+     "link": None, "list_date": True, "need_date": True,
+     "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do"},
     {"key": "msit", "group": "gov", "name": "과기정통부",
      "kind": "board", "url": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
      "link": r"nttSeqNo=\d+", "list_date": True,
@@ -60,6 +51,11 @@ SOURCES = [
      "link": None, "list_date": True,
      "view": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq={seq}&lev=0&m=020402&s=moe",
      "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe"},
+    {"key": "motir", "group": "gov", "name": "산업통상부",
+     # 알림/소식 > 보도자료 > 보도·참고자료 (2025년 산업통상자원부 → 산업통상부, 주소 motir.go.kr)
+     "kind": "board", "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
+     "link": r"/kor/article/ATCL3f49a5a8c/\d+/view", "list_date": True, "clean_query": True,
+     "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c"},
     {"key": "rnd", "group": "rnd", "name": "R&D 뉴스",
      # 여러 주제로 넓게 모은 뒤, 제목·요약에 R&D 관련 낱말이 있는 기사만 남긴다(RND_KW, RND_NO)
      "kind": "news", "filter": True, "keep": 40,
@@ -213,7 +209,12 @@ def parse_board(src, html, debug):
                 title = re.sub(src["strip"], "", title).strip()
         if len(title) < 4 or GENERIC.match(title.replace(" ", "")):
             continue
-        rtext = date_text(a, row, src)
+        if src.get("need_date"):
+            rtext = row.get_text(" ", strip=True) if row is not None else ""
+            if not DATE_RE.search(rtext):
+                continue   # 같은 줄에 날짜가 없으면(메뉴·안내 링크) 글이 아니므로 건너뜀
+        else:
+            rtext = date_text(a, row, src)
         href = a.get("href") or ""
         if href and not href.startswith(("#", "javascript")):
             url = urljoin(src["url"], href)
@@ -221,6 +222,8 @@ def parse_board(src, html, debug):
             m_art = re.search(r"articleNo=(\d+)", url)
             if m_art and "mode=view" in url:
                 url = src["home"] + "?mode=view&articleNo=" + m_art.group(1)
+            if src.get("clean_query"):
+                url = url.split("?")[0]
             m_nts = re.search(r"nts_no=(\d+)", url)
             if m_nts and src.get("view") and "{seq}" in src["view"] and "nts_no" in src["view"]:
                 url = src["view"].format(seq=m_nts.group(1))
