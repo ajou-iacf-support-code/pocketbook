@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-10T17:47+09:00",
+ "updated": "2026-12-10T17:54+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-10T17:47+09:00",
+   "at": "2026-12-10T17:54+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -14,7 +14,7 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-10T17:47+09:00",
+   "at": "2026-12-10T17:54+09:00",
    "ok": true,
    "count": 10,
    "note": "",
@@ -24,7 +24,7 @@
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-10T17:47+09:00",
+   "at": "2026-12-10T17:54+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -33,7 +33,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-10T17:47+09:00",
+   "at": "2026-12-10T17:54+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -42,16 +42,16 @@
    "name": "R&D 뉴스",
    "group": "rnd",
    "home": "https://news.google.com/search?q=%EC%82%B0%ED%95%99%ED%98%91%EB%A0%A5%EB%8B%A8&hl=ko&gl=KR&ceid=KR:ko",
-   "at": "2026-12-10T17:47+09:00",
+   "at": "2026-12-10T17:54+09:00",
    "ok": true,
    "count": 40,
-   "note": "R&D 관련 329/467건 통과 / 썸네일 38/40건"
+   "note": "R&D 관련 332/468건 통과 / 썸네일 38/40건"
   }
  },
  "items": [
   {
    "t": "범부처 신속대응R&D KEIT 전담 지정 과제",
-   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025217&ancmPrg=ancmIng",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025217&ancmPrg=",
    "d": "2026-12-08",
    "pin": false,
    "seen": "2026-12-10",
@@ -60,7 +60,7 @@
   },
   {
    "t": "2027년도 농촌진흥청 농업과학기술 연구개발사업 신규과제 1차공모",
-   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025097&ancmPrg=ancmIng",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025097&ancmPrg=",
    "d": "2026-12-07",
    "pin": false,
    "seen": "2026-12-10",
@@ -69,7 +69,7 @@
   },
   {
    "t": "2027년도 국산양자컴퓨터 그랜드제조챌린지사업",
-   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024837&ancmPrg=ancmIng",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024837&ancmPrg=",
    "d": "2026-12-04",
    "pin": false,
    "seen": "2026-12-10",
@@ -78,7 +78,7 @@
   },
   {
    "t": "2027년 한-스페인 에너지국제공동연구사업신규지원대상 연구개발과제 공고",
-   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024937&ancmPrg=ancmIng",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024937&ancmPrg=",
    "d": "2026-11-26",
    "pin": false,
    "seen": "2026-12-10",
@@ -87,7 +87,7 @@
   },
   {
    "t": "2027년도 리더연구 후속과제 공모",
-   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024777&ancmPrg=ancmIng",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024777&ancmPrg=",
    "d": "2026-11-09",
    "pin": false,
    "seen": "2026-12-10",
@@ -96,7 +96,7 @@
   },
   {
    "t": "2027년도 1차 개인기초연구(세종과학펠로우십(복귀·유치트랙)) 신규과제 공모",
-   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024762&ancmPrg=ancmIng",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024762&ancmPrg=",
    "d": "2026-11-05",
    "pin": false,
    "seen": "2026-12-10",
@@ -105,7 +105,7 @@
   },
   {
    "t": "2027년도 1차 개인기초연구(세종과학펠로우십(국내트랙)) 신규과제 공모",
-   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024761&ancmPrg=ancmIng",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024761&ancmPrg=",
    "d": "2026-11-05",
    "pin": false,
    "seen": "2026-12-10",
@@ -114,7 +114,7 @@
   },
   {
    "t": "2027년도 1차 개인기초연구(핵심연구(한우물파기 기초연구)) 신규과제 공모",
-   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024757&ancmPrg=ancmIng",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024757&ancmPrg=",
    "d": "2026-11-05",
    "pin": false,
    "seen": "2026-12-10",
@@ -123,7 +123,7 @@
   },
   {
    "t": "2027년도 1차 개인기초연구(신진연구(유형B)) 신규과제 공모",
-   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024742&ancmPrg=ancmIng",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024742&ancmPrg=",
    "d": "2026-11-05",
    "pin": false,
    "seen": "2026-12-10",
@@ -132,7 +132,7 @@
   },
   {
    "t": "2027년도 1차 개인기초연구(신진연구(지역장기연구)) 신규과제 공모",
-   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024741&ancmPrg=ancmIng",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024741&ancmPrg=",
    "d": "2026-11-05",
    "pin": false,
    "seen": "2026-12-10",
@@ -541,18 +541,6 @@
    "g": "rnd"
   },
   {
-   "t": "경북대 지산학연협력기술연구소, 오는 16일 '제2회 대구 지산학연 R&D 협력 포럼' 개최",
-   "u": "https://www.etnews.com/20261210000222",
-   "d": "2026-12-10",
-   "via": "전자신문",
-   "img": "https://img.etnews.com/news/article/2026/12/10/news-p.v1.20261210.2204854a600441a1b1f6756bfc038370_P1.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE15NEJyTEdXcE9qQVVMTzkwRUtNMDNtRXFsZ25pdlE1TnpSZVpsY0F0T0toaER6VkNKai00QjEyb1dzUV9pSHA3dGF2TUtUQQ?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "동아대 이석환 교수, 과기정통부 장관 표창",
    "u": "https://mobile.busan.com/view/busan/view.php?code=2026121012564605075",
    "d": "2026-12-10",
@@ -560,6 +548,18 @@
    "img": "https://www.busan.com/nas/wcms/wcms_data/photos/2026/12/10/2026121012533976462_m.jpg",
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBJcWZHUjVTdmFQTF9MRGVfZ2Q0X3VUSWZZdDdnODdySjlHNTVHcXdobmNDZ3llT2ktNHN2VVI4MDFsRExkUnNjY3Z1Yk1mTDZRalhYUEwzV2lxQlBieGtLQ1JsYjBQcHZyM0c2dHlDdU8ya2E2dGdYag?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "경북대 지산학연협력기술연구소, 오는 16일 '제2회 대구 지산학연 R&D 협력 포럼' 개최",
+   "u": "https://www.etnews.com/20261210000222",
+   "d": "2026-12-10",
+   "via": "전자신문",
+   "img": "https://img.etnews.com/news/article/2026/12/10/news-p.v1.20261210.2204854a600441a1b1f6756bfc038370_P1.jpg",
+   "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE15NEJyTEdXcE9qQVVMTzkwRUtNMDNtRXFsZ25pdlE1TnpSZVpsY0F0T0toaER6VkNKai00QjEyb1dzUV9pSHA3dGF2TUtUQQ?oc=5",
    "imgtry": true,
    "src": "rnd",
    "g": "rnd"
@@ -595,18 +595,8 @@
    "via": "한국대학신문",
    "img": "https://cdn.news.unn.net/news/thumbnail/202612/602285_430812_3254_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9ISXR1N1lmOUppWjBuSVhRaURhQU4yU3dtSXNJQllSd3dOUWdrT2NyNDVrdkFvaU9RU0NUOGZTTWUzWldpbjhtWG5YeHRleHR3b0w4aE53VmtXRFpYaXlkZFhWb0IyZw?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "“동위원소·비타민·AI 결합해 100% 정확도”… 건국대 연구팀, 구기자 원산지 판별법 개발",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwWEk3SERmTEdFMGJCTjZDZk14ay1McExNM2p4OGptbDhXclNFaFA0S0ZOTHhrSjVUb2RBVDdYQV93RjNUMVpPaFZydFhfZHluRnBLQUxWdUFiMkhwOUZNOEdnWHRJajZYTDNiYXQ2Yjk?oc=5",
-   "d": "2026-12-10",
-   "via": "스마트경제",
-   "img": "https://www.bing.com/th?id=ONUT.fxepmKFPW9rlgb-Za73K7g&pid=News&w=240&h=160&c=14",
-   "pin": false,
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -619,6 +609,16 @@
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFA3NzdNOHBiaHpsM3c2cENxVzl6cGRtNk5vMW5CWWVFbVlDaGw2R2tqMG1jVWhpeFVyUkt1c3EtUXF0MTFrSm1r?oc=5",
    "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "“동위원소·비타민·AI 결합해 100% 정확도”… 건국대 연구팀, 구기자 원산지 판별법 개발",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwWEk3SERmTEdFMGJCTjZDZk14ay1McExNM2p4OGptbDhXclNFaFA0S0ZOTHhrSjVUb2RBVDdYQV93RjNUMVpPaFZydFhfZHluRnBLQUxWdUFiMkhwOUZNOEdnWHRJajZYTDNiYXQ2Yjk?oc=5",
+   "d": "2026-12-10",
+   "via": "스마트경제",
+   "img": "https://www.bing.com/th?id=ONUT.fxepmKFPW9rlgb-Za73K7g&pid=News&w=240&h=160&c=14",
+   "pin": false,
    "src": "rnd",
    "g": "rnd"
   },
@@ -683,18 +683,6 @@
    "g": "rnd"
   },
   {
-   "t": "성남산업진흥원, 2027년 정부 R&D 투자방향 포럼 개최…기업 성장전략 공유",
-   "u": "https://www.gukjenews.com/news/articleView.html?idxno=3778464",
-   "d": "2026-12-10",
-   "via": "국제뉴스",
-   "img": "https://cdn.gukjenews.com/news/photo/202612/3778464_3965028_035.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMibkFVX3lxTE55RWwxeUtody1faVp2bG0ydDhOZDhhZmxJYzZhQ0dBWUpUamwwWlZVRlhfTG9xODNLd1pJTU9aMkJjTDk3RlZibUZwZl9NOGM0dk9jQTJEVklROFk1MVVKSEY4emFZUVRIa29sTm1R?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "성남산업진흥원, 제3회 성남기업성장포럼 개최…정부 R&D 투자 전략 공유",
    "u": "https://www.bundangnews.co.kr/59487",
    "d": "2026-12-10",
@@ -702,6 +690,18 @@
    "img": "https://www.bing.com/th?id=ONUT.OUw3OUrhfta_53oQA19DxQ&pid=News&w=240&h=160&c=14",
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5BSmpCOExfSVZ3bEJVUGx2S3dZSXhfWW5nV1VpNlJNM2tlNzVlRURlY2dYX2toekNMbmVTWEk4djFHajVmWGlJU2JYNA?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "성남산업진흥원, 2027년 정부 R&D 투자방향 포럼 개최…기업 성장전략 공유",
+   "u": "https://www.gukjenews.com/news/articleView.html?idxno=3778464",
+   "d": "2026-12-10",
+   "via": "국제뉴스",
+   "img": "https://cdn.gukjenews.com/news/photo/202612/3778464_3965028_035.jpg",
+   "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMibkFVX3lxTE55RWwxeUtody1faVp2bG0ydDhOZDhhZmxJYzZhQ0dBWUpUamwwWlZVRlhfTG9xODNLd1pJTU9aMkJjTDk3RlZibUZwZl9NOGM0dk9jQTJEVklROFk1MVVKSEY4emFZUVRIa29sTm1R?oc=5",
    "imgtry": true,
    "src": "rnd",
    "g": "rnd"
