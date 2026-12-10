@@ -83,8 +83,8 @@ textarea:focus{outline:none;border-color:var(--nrd)}
 .rl .n{font-weight:600}.rl .d{font-size:13px;color:var(--mute)}
 .ok{font-size:12px;font-weight:600;color:var(--ind);white-space:nowrap}
 .note{font-size:13px;color:var(--mute);margin:18px 2px;line-height:1.55}
-nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
-nav.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--mute);text-decoration:none;font-size:12.5px;font-weight:600}
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--paper);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav.bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:600}
 nav.bar a svg{width:22px;height:22px}
 nav.bar a[aria-current=page]{color:var(--nrd)}
 nav.bar a{position:relative}.dot{position:absolute;top:9px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:#e5383b;display:none}.dot.on{display:block}
@@ -137,13 +137,67 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
  .toast{bottom:28px;left:calc(50% + var(--side)/2)}
 }
 @media(min-width:1500px){:root{--side:240px}#list,#nlist,#qs,#rlist{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}}
+/* ===== 통계: 전국대학 교외연구비 현황 ===== */
+.ubar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
+.ubar select,.ubar input{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:8px 10px;min-height:42px}
+.ubar input{flex:1 1 180px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--paper)}
+.seg button{font:inherit;font-size:14px;font-weight:600;border:0;background:transparent;color:var(--mute);padding:8px 12px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible,.ubar select:focus-visible,.ubar input:focus-visible{outline:3px solid var(--nrd);outline-offset:1px}
+#umap{position:relative;z-index:0;isolation:isolate;height:min(62vh,520px);min-height:340px;border-radius:14px;border:1px solid var(--line);background:var(--paper);overflow:hidden}
+#umap .leaflet-container{font:inherit}
+.ulab{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;font:600 11px/1.15 "IBM Plex Sans KR",system-ui,sans-serif;color:#14203a;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;white-space:nowrap}
+.ulab:before{display:none!important}
+.ulab.aj{color:#5a2fa0;font-size:12.5px}
+.ulab b{font-weight:700}
+.ulegend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--mute);margin:8px 2px 0}
+.ulegend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.utiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.utile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.utile small{display:block;font-size:12px;color:var(--mute)}
+.utile b{font-size:19px;line-height:1.25;font-variant-numeric:tabular-nums}
+.udet{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.udet h3{margin:0;font-size:19px;line-height:1.3}
+.udet .sub2{font-size:13px;color:var(--mute);margin-top:2px}
+.udet .big{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 4px}
+.udet .big div small{display:block;font-size:12px;color:var(--mute)}
+.udet .big div b{font-size:22px;font-variant-numeric:tabular-nums}
+.stk{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--bg);margin:10px 0 6px}
+.stk span{display:block;height:100%}
+.srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;font-size:13.5px}
+.srcs div{display:flex;justify-content:space-between;gap:8px}.srcs i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.srcs span{font-variant-numeric:tabular-nums}
+.trend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end;height:92px;margin:12px 0 2px}
+.trend div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--mute)}
+.trend div em{font-style:normal;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.trend div i{display:block;width:min(48px,70%);background:var(--nrd);border-radius:4px 4px 0 0;margin:3px 0}
+.trend div.cur i{background:var(--ink)}
+.cmp{font-size:14px;margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg)}
+.ulist{display:flex;flex-direction:column;gap:4px}
+.urow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}
+.urow:focus-visible{outline:3px solid var(--nrd);outline-offset:1px}
+.urow .rk{font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+.urow .nm{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urow .nm small{font-weight:400;color:var(--mute);font-size:12px;margin-left:6px}
+.urow .am{font-weight:600;font-variant-numeric:tabular-nums;font-size:14.5px}
+.urow .br{grid-column:2/4;height:5px;border-radius:3px;background:var(--bg);overflow:hidden}
+.urow .br i{display:block;height:100%;background:var(--nrd)}
+.urow.aj{border-color:var(--ajou);box-shadow:inset 4px 0 0 var(--ajou)}.urow.aj .br i{background:var(--ajou)}
+.urow.sel{background:var(--hi)}
+@media(min-width:900px){
+ #v-stat .ugrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);gap:22px;align-items:start}
+ #v-stat .umapcol{position:sticky;top:16px}
+ #umap{height:calc(100vh - 190px);max-height:none;min-height:480px}
+ #v-stat .udet{margin-top:0}
+}
 @media(prefers-reduced-motion:no-preference){.card.open .body{animation:fd .18s ease-out}@keyframes fd{from{opacity:0;transform:translateY(-4px)}}}
 </style>
 </head>
 <body>
 <header>
   <h1 class="brand"><img class="logo" src="logo.png" alt="아주대학교" onerror="this.remove()"><span>연구비 집행 규정 포켓북</span></h1>
-  <p>아주대학교 산학협력단은 연구자의 꿈이 실현되는 연구환경을 지원하기 위해 노력하고 있습니다.<br><span class="sub">(국가연구개발혁신법, 국가연구개발사업 연구개발비 사용기준, 교내규정 등 2026.12.9.기준 수록)</span></p>
+  <p>아주대학교 산학협력단은 연구자의 꿈이 실현되는 연구환경을 지원하기 위해 노력하고 있습니다.<br><span class="sub">(국가연구개발혁신법, 국가연구개발비 사용기준, 교내규정 등 2026.12.9.기준 수록)</span></p>
 </header>
 <main>
 <div id="stat" class="note" role="status" hidden style="margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--hi);color:var(--ink)"></div>
@@ -212,6 +266,39 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
   <p class="note">질문에 개인 이름·주민번호·과제 내부 금액 같은 정보는 넣지 마세요. 입력 내용은 선택한 AI 서비스로 전송됩니다. 업무 관련 질문은 학교 계약 서비스인 아주LLM 사용을 권장합니다. AI 답변은 참고용이며, 최종 판단은 원문과 지원기관 해석으로 확인하세요.</p>
 </section>
 
+<section class="view" id="v-stat">
+  <h2>전국대학 교외연구비 현황</h2>
+  <p class="lead" id="ulead">대학알리미 공시 자료를 지도에 표시합니다. 원 크기는 연구비 규모입니다. 원이나 목록의 대학을 누르면 자세히 볼 수 있습니다.</p>
+  <div class="ubar">
+    <div class="seg" id="uyear" role="group" aria-label="실적 연도"></div>
+    <div class="seg" id="umet" role="group" aria-label="기준">
+      <button type="button" data-m="tot" aria-pressed="true">총액</button>
+      <button type="button" data-m="per" aria-pressed="false">1인당</button>
+    </div>
+    <div class="seg" id="uest" role="group" aria-label="설립 구분">
+      <button type="button" data-e="all" aria-pressed="true">전체</button>
+      <button type="button" data-e="pub" aria-pressed="false">국공립</button>
+      <button type="button" data-e="pri" aria-pressed="false">사립</button>
+    </div>
+    <select id="ureg" aria-label="지역"><option value="">전국</option></select>
+    <input id="uq" type="search" placeholder="대학명 검색" aria-label="대학명 검색" autocomplete="off">
+  </div>
+  <div class="ugrid">
+    <div class="umapcol">
+      <div id="umap" role="region" aria-label="대학 연구비 지도"></div>
+      <div class="ulegend"><span><i style="background:#1f6fd1"></i>사립</span><span><i style="background:#0b8a74"></i>국공립</span><span><i style="background:#6a3fb0"></i>아주대학교</span><span id="ugeo"></span></div>
+    </div>
+    <div>
+      <div class="utiles" id="utiles"></div>
+      <div class="udet" id="udet" hidden></div>
+      <h3 style="margin:14px 0 8px;font-size:16px" id="uhead">순위</h3>
+      <div class="ulist" id="ulist"></div>
+      <button class="btn wide" id="umore" type="button" hidden>더 보기</button>
+    </div>
+  </div>
+  <p class="note" id="unote"></p>
+</section>
+
 <section class="view" id="v-rules">
   <h2>수록 규정과 원문</h2>
   <p class="lead">조문 요약을 넣은 규정에는 ‘요약 수록’ 표시가 있습니다. 나머지는 원문 링크만 연결했습니다.</p>
@@ -226,6 +313,7 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
   <a href="#ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.4"/><path d="M12 15h.01"/></svg>질문</a>
   <a href="#rules"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6"/></svg>규정</a>
   <a href="#check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg>점검</a>
+  <a href="#stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg>통계</a>
   <a href="#news"><span class="dot" id="ndot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>소식</a>
 </nav>
 
@@ -411,11 +499,124 @@ function bindAsk(){
   for(const id of ['go-ajou','go-claude','go-gpt','go-gem'])$('#'+id).addEventListener('click',async e=>{const fit=e.currentTarget.dataset.fit;const ok=await copyText(APROMPT);
     toast(id==='go-gem'||id==='go-ajou'||!fit?(ok?'질문을 복사했습니다. 열린 창에 붙여 넣으세요':'미리 보기에서 질문을 복사해 붙여 넣으세요'):'질문이 입력된 창을 엽니다(전체 질문도 복사됨)')});
 }
-const V={find:'#v-find',ask:'#v-ask',check:'#v-check',news:'#v-news',rules:'#v-rules'};
+/* ===== 통계: 전국대학 교외연구비 현황 ===== */
+const U={d:null,geo:{},yi:2,m:'tot',e:'all',reg:'',q:'',sel:null,map:null,mk:{},lim:30,ready:false};
+const SIDO={서울:[37.5665,126.978],부산:[35.1796,129.0756],대구:[35.8714,128.6014],인천:[37.4563,126.7052],광주:[35.1595,126.8526],대전:[36.3504,127.3845],울산:[35.5384,129.3114],세종:[36.48,127.289],경기:[37.4138,127.5183],강원:[37.8228,128.1555],충북:[36.6357,127.4917],충남:[36.6588,126.6728],전북:[35.8203,127.1088],전남:[34.8161,126.4629],전남광주:[35.0,126.7],경북:[36.5759,128.5056],경남:[35.2383,128.6924],제주:[33.4996,126.5312]};
+const PUB=new Set(['국립','공립','국립대법인','특별법국립','특별법법인']);
+const AJ='아주대학교';
+const ext=r=>r?r[1]+r[2]+r[3]+r[4]:0;
+function val(s,yi){const r=s.y[yi??U.yi];if(!r)return null;const e=ext(r);return U.m==='per'?(r[0]>0?e/r[0]:null):e}
+function eok(v){if(v==null)return '–';const x=v/100;return x>=10?Math.round(x).toLocaleString('ko-KR')+'억':x>=1?x.toFixed(1)+'억':x>0?Math.round(v).toLocaleString('ko-KR')+'백만':'0'}
+function fmt(v){if(v==null)return '–';if(U.m==='per')return perTxt(v);return eok(v)}
+function perTxt(v){const man=Math.round(v*100);return man>=10000?(man/10000).toFixed(2)+'억':man.toLocaleString('ko-KR')+'만'}
+function short(n){return n.replace(/대학교/,'대').replace(/ 제(\d)캠퍼스/,' 제$1캠').replace(' (분교)','').replace('한국과학기술원','KAIST').replace('포항공과대','포스텍').replace('울산과학기술원','UNIST').replace('광주과학기술원','GIST').replace('대구경북과학기술원','DGIST')}
+function estCls(s){return PUB.has(s.est)?'pub':'pri'}
+function color(s){return s.k===AJ?'#6a3fb0':PUB.has(s.est)?'#0b8a74':'#1f6fd1'}
+function pass(s){if(U.e!=='all'&&estCls(s)!==U.e)return false;if(U.reg&&s.reg!==U.reg)return false;if(U.q&&!s.n.replace(/\s/g,'').includes(U.q.replace(/\s/g,'')))return false;return true}
+function ranked(){return U.d.schools.map(s=>({s,v:val(s)})).filter(o=>o.v!=null).sort((a,b)=>b.v-a.v).map((o,i)=>({...o,rk:i+1}))}
+function loadCss(h){return new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=l.onerror=r;document.head.appendChild(l)})}
+function loadJs(h){return new Promise((r,j)=>{const x=document.createElement('script');x.src=h;x.onload=r;x.onerror=j;document.head.appendChild(x)})}
+async function initStat(){
+  if(U.ready){U.map&&setTimeout(()=>U.map.invalidateSize(),50);return}
+  U.ready=true;$('#ulist').innerHTML='<div class="mini"><b>자료를 불러오는 중…</b></div>';
+  try{
+    const [d,g]=await Promise.all([fetch('data/univ_research.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}),
+      fetch('data/univ_geo.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)]);
+    U.d=d;U.geo=(g&&g.geo)||{};
+  }catch(e){$('#ulist').innerHTML='<div class="mini"><b>연구비 자료를 불러오지 못했습니다.</b><span>data/univ_research.json 파일이 저장소에 있는지 확인하세요.</span></div>';U.ready=false;return}
+  const M=U.d.meta;
+  $('#uyear').innerHTML=M.years.map((y,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===U.yi}">${y}</button>`).join('');
+  const regs=[...new Set(U.d.schools.map(s=>s.reg))].sort((a,b)=>Object.keys(SIDO).indexOf(a)-Object.keys(SIDO).indexOf(b));
+  $('#ureg').insertAdjacentHTML('beforeend',regs.map(r=>`<option>${esc(r)}</option>`).join(''));
+  const miss=U.d.schools.filter(s=>!U.geo[s.k]).length;
+  $('#ugeo').textContent=miss?(Object.keys(U.geo).length?`위치 근사 ${miss}곳`:'좌표 파일이 없어 시·도 중심에 임시 표시'):'';
+  $('#unote').innerHTML=`출처: ${esc(M.source)}. ${esc(M.note)} 단위는 억원(공시 원자료는 천원)이며, 연도는 실적 기준연도입니다(공시연도 = 실적연도+1). 캠퍼스·분교는 공시 단위 그대로 표시합니다. 지도: © OpenStreetMap contributors © CARTO.`;
+  bindStat();
+  try{
+    await Promise.all([loadCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'),loadJs('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js')]);
+    buildMap();
+  }catch(e){$('#umap').innerHTML='<div class="mini" style="margin:12px"><b>지도를 불러오지 못했습니다.</b><span>인터넷 연결을 확인하세요. 아래 순위 목록은 그대로 볼 수 있습니다.</span></div>'}
+  drawStat();
+}
+function pos(s){const g=U.geo[s.k];if(g)return [g[0],g[1]];const c=SIDO[s.reg]||[36.4,127.8];let h=0;for(const ch of s.k)h=(h*31+ch.charCodeAt(0))%9973;return [c[0]+((h%100)/100-.5)*.18,c[1]+(((h/100|0)%100)/100-.5)*.22]}
+function buildMap(){
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light';
+  const map=U.map=L.map('umap',{zoomSnap:.5,minZoom:6,maxZoom:16,preferCanvas:true,attributionControl:true});
+  L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'light_all'}/{z}/{x}/{y}{r}.png`,{subdomains:'abcd',maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  map.fitBounds([[33.2,125.6],[38.4,129.5]]);
+  const rend=L.canvas({padding:.3,tolerance:8});
+  for(const s of U.d.schools){
+    const m=L.circleMarker(pos(s),{renderer:rend,radius:4,color:'#fff',weight:1,fillColor:color(s),fillOpacity:.72});
+    m.bindTooltip('',{permanent:true,direction:'right',offset:[6,0],className:'ulab'+(s.k===AJ?' aj':''),interactive:false});
+    m.on('click',()=>pickU(s.k,false));
+    m.addTo(map);U.mk[s.k]=m;
+  }
+  map.on('zoomend',labels);
+}
+let RK=[];
+function drawStat(){
+  RK=ranked();const vis=RK.filter(o=>pass(o.s));const max=RK.length?RK[0].v:1;
+  const per=U.m==='per',yr=U.d.meta.years[U.yi];
+  if(U.map){
+    const on=new Set(vis.map(o=>o.s.k));
+    for(const s of U.d.schools){const m=U.mk[s.k];const v=val(s);
+      if(!on.has(s.k)||v==null){m.setStyle({opacity:0,fillOpacity:0});m._hid=true;continue}
+      m._hid=false;const r=3+(per?20:26)*Math.sqrt(Math.max(v,0)/max);
+      m.setRadius(r);m.setStyle({opacity:1,fillOpacity:s.k===U.sel?.92:.7,color:s.k===U.sel?'#14203a':'#fff',weight:s.k===U.sel?2.5:1,fillColor:color(s)});
+      if(s.k===AJ||s.k===U.sel)m.bringToFront();
+      m.setTooltipContent(`${esc(short(s.n))} <b>${fmt(v)}</b>`);}
+    labels();
+  }
+  // 요약 타일
+  const sum=vis.reduce((a,o)=>a+ext(o.s.y[U.yi]),0),fac=vis.reduce((a,o)=>a+(o.s.y[U.yi]?.[0]||0),0);
+  const aj=RK.find(o=>o.s.k===AJ);
+  $('#utiles').innerHTML=`<div class="utile"><small>아주대 ${per?'1인당':'교외연구비'}</small><b>${aj?fmt(aj.v):'–'}</b></div><div class="utile"><small>아주대 전국 순위</small><b>${aj?aj.rk+'위':'–'}<span style="font-size:13px;color:var(--mute);font-weight:400"> / ${RK.length}</span></b></div><div class="utile"><small>${U.reg||'전국'} ${vis.length}곳 ${per?'평균 1인당':'합계'}</small><b>${per?fmt(fac?sum/fac:null):eok(sum)}</b></div>`;
+  $('#uhead').textContent=`${yr}년 실적 ${per?'전임교원 1인당 교외연구비':'교외연구비'} 순위${U.reg||U.e!=='all'||U.q?' (전국 순위 표시)':''}`;
+  const rows=vis.slice(0,U.lim);
+  $('#ulist').innerHTML=rows.length?rows.map(o=>`<button class="urow${o.s.k===AJ?' aj':''}${o.s.k===U.sel?' sel':''}" type="button" data-k="${esc(o.s.k)}"><span class="rk">${o.rk}</span><span class="nm">${esc(o.s.n)}<small>${esc(o.s.reg)} · ${esc(o.s.est)}</small></span><span class="am">${fmt(o.v)}</span><span class="br"><i style="width:${Math.max(.5,o.v/max*100).toFixed(1)}%"></i></span></button>`).join(''):'<div class="mini"><b>조건에 맞는 대학이 없습니다.</b></div>';
+  $('#umore').hidden=vis.length<=U.lim;$('#umore').textContent=`더 보기 (${vis.length-U.lim}곳 남음)`;
+  if(U.sel)detail(U.sel);
+}
+function labels(){if(!U.map)return;const z=U.map.getZoom();const n=z<7?6:z<8?12:z<9?25:z<10?40:z<11?80:999;
+  const vis=RK.filter(o=>pass(o.s));const top=new Set(vis.slice(0,n).map(o=>o.s.k));
+  for(const s of U.d.schools){const m=U.mk[s.k];const show=!m._hid&&(top.has(s.k)||s.k===AJ||s.k===U.sel);show?m.openTooltip():m.closeTooltip()}}
+function detail(k){
+  const s=U.d.schools.find(x=>x.k===k);if(!s)return;const M=U.d.meta,r=s.y[U.yi],per=U.m==='per';
+  const o=RK.find(x=>x.s.k===k);const aj=U.d.schools.find(x=>x.k===AJ);
+  const SC=[['중앙정부','#1f5fd1'],['지자체','#b0442c'],['민간','#0b7d6e'],['외국','#c08a00']];
+  let h=`<h3>${esc(s.n)}</h3><div class="sub2">${esc(s.reg)} · ${esc(s.est)} · ${esc(s.typ)}${s.was?` · 옛 ${esc(s.was.replace('_',' '))} 자료 연결`:''}</div>`;
+  if(!r){h+=`<p class="cs">${M.years[U.yi]}년 실적 자료가 없습니다.</p>`}
+  else{const e=ext(r);
+    h+=`<div class="big"><div><small>${M.years[U.yi]}년 교외연구비</small><b>${eok(e)}</b></div><div><small>전임교원 1인당</small><b>${r[0]?perTxt(e/r[0]):'–'}</b></div><div><small>${per?'1인당':'총액'} 전국 순위</small><b>${o?o.rk+'위':'–'}</b></div></div>`;
+    h+=`<div class="sub2">전임교원 ${r[0].toLocaleString('ko-KR')}명 · 교외과제 ${r[5].toLocaleString('ko-KR')}건 · 교내연구비 ${eok(r[6])}</div>`;
+    h+=`<div class="stk" role="img" aria-label="재원별 비중">${SC.map((c,i)=>e?`<span style="width:${(r[i+1]/e*100).toFixed(2)}%;background:${c[1]}"></span>`:'').join('')}</div>`;
+    h+=`<div class="srcs">${SC.map((c,i)=>`<div><span><i style="background:${c[1]}"></i>${c[0]}</span><span>${eok(r[i+1])}${e?` (${Math.round(r[i+1]/e*100)}%)`:''}</span></div>`).join('')}</div>`;}
+  const tv=M.years.map((y,i)=>val(s,i));const tm=Math.max(...tv.map(v=>v||0))||1;
+  h+=`<div class="trend" aria-label="${per?'1인당':'총액'} 3년 추이">${M.years.map((y,i)=>`<div class="${i===U.yi?'cur':''}"><em>${fmt(tv[i])}</em><i style="height:${tv[i]?Math.max(3,tv[i]/tm*56):0}px"></i>${y}</div>`).join('')}</div>`;
+  const a=tv[0],b=tv[2];if(a&&b)h+=`<div class="sub2" style="text-align:center">${M.years[0]}→${M.years[2]} ${b>=a?'증가':'감소'} ${Math.abs((b/a-1)*100).toFixed(1)}%</div>`;
+  if(s.k!==AJ&&aj){const va=val(aj),vs=val(s);if(va&&vs!=null)h+=`<div class="cmp">아주대학교(${fmt(va)})와 비교: <b>${(vs/va).toFixed(2)}배</b>${vs>va?` · ${fmt(vs-va)} 많음`:vs<va?` · ${fmt(va-vs)} 적음`:''}</div>`}
+  $('#udet').innerHTML=h;$('#udet').hidden=false;
+}
+function pickU(k,fly){U.sel=k;drawStat();const m=U.mk[k];
+  if(U.map&&m&&fly)U.map.flyTo(m.getLatLng(),Math.max(U.map.getZoom(),10),{duration:.6});
+  if(matchMedia('(max-width:899px)').matches&&!fly)$('#udet').scrollIntoView({behavior:'smooth',block:'start'});
+  else if(fly&&matchMedia('(max-width:899px)').matches)$('#umap').scrollIntoView({behavior:'smooth',block:'start'})}
+function bindStat(){
+  const seg=(id,key,attr,cast)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;U[key]=cast(b.dataset[attr]);$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));U.lim=30;drawStat()});
+  seg('#uyear','yi','i',Number);seg('#umet','m','m',String);seg('#uest','e','e',String);
+  $('#ureg').addEventListener('change',e=>{U.reg=e.target.value;U.lim=30;drawStat();
+    if(U.map){const pts=U.d.schools.filter(pass).map(s=>U.mk[s.k].getLatLng());if(U.reg&&pts.length)U.map.fitBounds(L.latLngBounds(pts).pad(.25),{maxZoom:12});else if(!U.reg)U.map.fitBounds([[33.2,125.6],[38.4,129.5]])}});
+  let t;$('#uq').addEventListener('input',e=>{clearTimeout(t);t=setTimeout(()=>{U.q=e.target.value.trim();U.lim=30;drawStat();
+    const v=RK.filter(o=>pass(o.s));if(U.q&&v.length===1)pickU(v[0].s.k,true)},200)});
+  $('#ulist').addEventListener('click',e=>{const b=e.target.closest('.urow');if(b)pickU(b.dataset.k,true)});
+  $('#umore').addEventListener('click',()=>{U.lim+=50;drawStat()});
+}
+const V={find:'#v-find',ask:'#v-ask',check:'#v-check',stat:'#v-stat',news:'#v-news',rules:'#v-rules'};
 function route(){const h=(location.hash||'#find').slice(1);const k=V[h]?h:'find';
   for(const [n,s] of Object.entries(V))$(s).classList.toggle('on',n===k);
   document.querySelectorAll('nav.bar a').forEach(a=>{if(a.getAttribute('href')==='#'+k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(k==='news')markSeen();
+  if(k==='stat')initStat();
   scrollTo(0,0)}
 addEventListener('hashchange',route);
 bindNews();bindAsk();render();rq();news();route();load();loadAuto();
