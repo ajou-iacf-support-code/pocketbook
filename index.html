@@ -465,16 +465,24 @@ const GRP={iris:'IRIS 사업공고',gov:'정부 보도자료',rnd:'R&D 뉴스'};
 const IRIS_HOME='https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do';
 function allNews(){
   const SRC=(AUTO&&AUTO.sources)||{};
-  return ((AUTO&&AUTO.items)||[]).filter(x=>x&&x.t&&GRP[x.g]).map(x=>({g:x.g,src:x.src,sn:(SRC[x.src]||{}).name||x.src,t:x.t,u:x.u,dt:pd(x.d),pin:!!x.pin,est:!!x.est,via:x.via,img:/^https:\/\//.test(x.img||'')?x.img:'',st:pd(x.start),en:pd(x.end)}));
+  return ((AUTO&&AUTO.items)||[]).filter(x=>x&&x.t&&GRP[x.g]).map(x=>({g:x.g,src:x.src,sn:(SRC[x.src]||{}).name||x.src,t:x.t,u:x.u,dt:pd(x.d),pin:!!x.pin,est:!!x.est,via:x.via,img:/^https:\/\//.test(x.img||'')?x.img:'',st:pd(x.start),en:pd(x.end),rc:x.g==='rnd'?rcat(x.t):''}));
 }
 /* 사업공고 접수기간·D-day */
 function dday(st,en,now){const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());const d=Math.round((en-t0)/864e5);
   const lab=d<0?'마감':d===0?'오늘 마감':'D-'+d;const cls=d<0?'over':d<=3?'hot':d<=7?'warm':'';
   const f=x=>x?`${x.getMonth()+1}.${x.getDate()}.`:'';
   return `<div class="dl"><span class="dd ${cls}">${lab}</span>접수 ${f(st)?f(st)+' ~ ':''}${f(en)}${st&&st>t0?' (접수 전)':''}</div>`}
+/* R&D 뉴스 주제 분류(제목 기준). 여러 주제에 걸리면 RCAT 순서가 앞선 것(아주대 → 사업수주 → 기술사업화 → 지산학연 → 정책 → 연구성과) */
+const RCAT=[['ajou','아주대',/아주대/],['win','사업수주',/선정|수주|사업\s*유치|국비|공모|사업단|지원사업|따내|지정|확보/],['biz','기술사업화',/기술이전|사업화|특허|창업|기술지주|스타트업|이전계약|라이선스/],
+  ['ind','지산학연',/산학협력|산학연|지산학|RISE|라이즈|글로컬|LINC|링크|지역혁신|지자체|공유대학|협력단|클러스터|협약|MOU|맞손|업무협력/i],['pol','정책(예산)',/예산|정책|제도|개편|혁신법|과기정통부|과기부|교육부|국회|예타|예비타당성|법안|개정|정부/],
+  ['res','연구성과',/연구팀|연구진|개발|규명|논문|세계\s*최초|게재|성공|발견|구현|수상|학술상/]];
+const RORD=['ajou','res','biz','ind','win','pol'];   // 버튼 표시 순서
+function rcat(t){for(const [k,,re] of RCAT)if(re.test(t))return k;return ''}
+const RNAME=Object.fromEntries(RCAT.map(([k,n])=>[k,n]));
+let rc='';
 let isort='due';
 function card(x,now){const isNew=x.dt&&now-x.dt<7*864e5&&now>=x.dt;
-  const meta=`<div class="meta">${x.pin?'<span class="tag pin">공지</span>':''}${ng==='gov'?`<span class="tag src">${esc(x.sn)}</span>`:''}${x.via?`<span>${esc(x.via)}</span>`:''}<span>${esc(fd(x.dt))}${x.est&&x.dt?' 수집':''}</span>${isNew?'<span class="new">NEW</span>':''}</div>`;
+  const meta=`<div class="meta">${x.pin?'<span class="tag pin">공지</span>':''}${ng==='gov'?`<span class="tag src">${esc(x.sn)}</span>`:''}${ng==='rnd'&&x.rc?`<span class="tag src">${esc(RNAME[x.rc])}</span>`:''}${x.via?`<span>${esc(x.via)}</span>`:''}<span>${esc(fd(x.dt))}${x.est&&x.dt?' 수집':''}</span>${isNew?'<span class="new">NEW</span>':''}</div>`;
   const dl=x.en?dday(x.st,x.en,now):'';
   const body=`${meta}<h3>${esc(x.t)}</h3>${dl}${okU(x.u)||/^http:\/\//.test(x.u||'')?`<a class="more" href="${esc(x.u)}" target="_blank" rel="noopener">원문 보기 →</a>`:''}`;
   return x.img?`<article class="news has-img"><img class="thumb" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><div>${body}</div></article>`:`<article class="news">${body}</article>`}
@@ -486,9 +494,11 @@ function news(){
   const cs=[...new Map(G.map(x=>[x.src,x.sn])).entries()].sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0]));
   if(nc&&!cs.some(([k])=>k===nc))nc='';
   $('#nchips').innerHTML=ng==='gov'&&cs.length>1?[['','전체'],...cs].map(([k,n])=>`<button class="chip" type="button" data-c="${esc(k)}" aria-pressed="${k===nc}">${esc(n)}</button>`).join('')
+    :ng==='rnd'&&G.some(x=>x.rc)?[['','전체'],...RORD.filter(k=>G.some(x=>x.rc===k)).map(k=>[k,RNAME[k]])].map(([k,n])=>`<button class="chip" type="button" data-r="${k}" aria-pressed="${k===rc}">${esc(n)}${k?` <small>${G.filter(x=>x.rc===k).length}</small>`:''}</button>`).join('')
     :ng==='iris'&&G.some(x=>x.en)?[['due','마감 임박순'],['new','최신 공고순']].map(([k,n])=>`<button class="chip" type="button" data-s="${k}" aria-pressed="${k===isort}">${n}</button>`).join(''):'';
   const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   let V=G.filter(x=>!nc||x.src===nc).sort((a,b)=>(b.pin-a.pin)||((b.dt||0)-(a.dt||0)));
+  if(ng==='rnd'&&rc)V=V.filter(x=>x.rc===rc);
   if(ng==='iris'){V=V.filter(x=>!x.en||x.en>=t0);if(isort==='due')V.sort((a,b)=>(a.en?+a.en:9e15)-(b.en?+b.en:9e15)||((b.dt||0)-(a.dt||0)))}
   V=V.slice(0,40);
   const st=Object.values((AUTO&&AUTO.sources)||{}).filter(v=>v.group===ng);
@@ -502,14 +512,14 @@ function news(){
   if(AUTO&&AUTO.updated){const u=new Date(AUTO.updated);info='자동 수집: '+(isNaN(u)?esc(AUTO.updated):`${fd(u)} ${String(u.getHours()).padStart(2,'0')}:${String(u.getMinutes()).padStart(2,'0')}`);
     const bad=st.filter(v=>!v.ok&&v.count).map(v=>v.name);if(bad.length)info+=` · 이번 수집 실패: ${bad.map(esc).join(', ')}(이전 내용 표시)`;}
   else if(AUTO===false)info='자동 수집 결과(news.json)를 불러오지 못했습니다.';
-  $('#ninfo').innerHTML=info+(info?'<br>':'')+(ng==='rnd'?'뉴스 검색에서 대학·연구개발(R&D) 관련 기사의 제목·사진·링크만 모아 보여 줍니다. 본문은 언론사 사이트에서 확인하세요.':'제목과 날짜만 모아 보여 줍니다. 본문은 원문 사이트에서 확인하세요.');
+  $('#ninfo').innerHTML=info+(info?'<br>':'')+(ng==='rnd'?'뉴스 검색에서 대학·연구개발(R&D) 관련 기사의 제목·사진·링크만 모아 보여 줍니다. 주제는 제목의 낱말로 자동 분류합니다. 본문은 언론사 사이트에서 확인하세요.':'제목과 날짜만 모아 보여 줍니다. 본문은 원문 사이트에서 확인하세요.');
   let seen=0;try{seen=+localStorage.getItem('rp_seen')||0}catch(e){}
   const latest=Math.max(0,...A.filter(x=>x.g==='iris'&&x.dt&&x.dt<=now).map(x=>+x.dt));
   $('#ndot').classList.toggle('on',latest>seen&&now-latest<7*864e5);
 }
 function bindNews(){
-  $('#nchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.s){isort=b.dataset.s;news();return}nc=b.dataset.c;news()});
-  $('#ngrp').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;ng=b.dataset.g;nc='';try{localStorage.setItem('rp_ng',ng)}catch(x){}news()});
+  $('#nchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.s){isort=b.dataset.s;news();return}if(b.dataset.r!==undefined){rc=b.dataset.r;news();return}nc=b.dataset.c;news()});
+  $('#ngrp').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;ng=b.dataset.g;nc='';rc='';try{localStorage.setItem('rp_ng',ng)}catch(x){}news()});
   try{const v=localStorage.getItem('rp_ng');if(GRP[v])ng=v}catch(e){}
 }
 async function loadAuto(){try{const r=await fetch('news.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;AUTO=await r.json()}catch(e){AUTO=false}news()}
