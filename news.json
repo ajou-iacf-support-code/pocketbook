@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-10T09:03+09:00",
+ "updated": "2026-12-10T13:48+09:00",
  "sources": {
   "ajou": {
    "name": "아주대 산학협력단",
    "group": "ajou",
    "home": "https://www.ajou.ac.kr/iacf/info/notice.do",
-   "at": "2026-12-10T09:03+09:00",
+   "at": "2026-12-10T13:48+09:00",
    "ok": false,
    "count": 0,
    "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
@@ -14,7 +14,7 @@
    "name": "한국연구재단",
    "group": "gov",
    "home": "https://www.nrf.re.kr",
-   "at": "2026-12-10T09:03+09:00",
+   "at": "2026-12-10T13:48+09:00",
    "ok": true,
    "count": 30,
    "note": "썸네일 30/30건"
@@ -23,7 +23,7 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-10T09:03+09:00",
+   "at": "2026-12-10T13:48+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -32,7 +32,7 @@
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-10T09:03+09:00",
+   "at": "2026-12-10T13:48+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -41,7 +41,7 @@
    "name": "R&D 뉴스",
    "group": "rnd",
    "home": "https://news.google.com/search?q=%EC%82%B0%ED%95%99%ED%98%91%EB%A0%A5%EB%8B%A8&hl=ko&gl=KR&ceid=KR:ko",
-   "at": "2026-12-10T09:03+09:00",
+   "at": "2026-12-10T13:48+09:00",
    "ok": true,
    "count": 30,
    "note": "썸네일 29/30건"
@@ -143,6 +143,30 @@
    "g": "gov"
   },
   {
+   "t": "부천성모병원 김윤섭 교수, 대한피부과학회 제19회 ‘오헌학술상’ 수상",
+   "u": "https://www.ggjapp.com/news/articleView.html?idxno=247005",
+   "d": "2026-12-08",
+   "via": "경기중앙신문",
+   "img": "https://cdn.ggjapp.com/news/photo/202612/247005_201568_4321.png",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5OR0VGTW1tR2p4QmRWMkN4YXFSdEtkVXZ3VkQ5Qk9SQVpGcVQwLVJEaFgzTjJTcDBFLXc5Vl9PTDhTY2lBNjFWUnFtVndMMzFycXdEU2dzV2gxcVdad1RYUjhFajBDTGJV?oc=5",
+   "src": "nrf",
+   "g": "gov"
+  },
+  {
+   "t": "부속병원 연구비 한곳서 관리…순천향대 산학협력단, 한국연구재단 이사장상",
+   "u": "https://news.unn.net/news/articleView.html?idxno=602099",
+   "d": "2026-12-07",
+   "via": "한국대학신문",
+   "img": "https://cdn.news.unn.net/news/thumbnail/202612/602099_430502_311_v150.jpg",
+   "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5zZzZFZG9HS201R0dPOG0wcjN3NmhQcVdtU19GQXhwZFlPV3BUc3k2dzBLRmt6ZlY5Zndkb3BMU3BuRElfaGtnLWhNMmlBX3NZaFdQWjFNTTd2bnNCWERWcXFGaWVqZw?oc=5",
+   "imgtry": true,
+   "src": "nrf",
+   "g": "gov"
+  },
+  {
    "t": "순천향대 산학협력단, ‘한국연구재단 이사장상’ 수상…연구비 관리 일원화 성과",
    "u": "https://www.ccnnews.co.kr/news/articleView.html?idxno=419044",
    "d": "2026-12-07",
@@ -167,13 +191,13 @@
    "g": "gov"
   },
   {
-   "t": "부속병원 연구비 한곳서 관리…순천향대 산학협력단, 한국연구재단 이사장상",
-   "u": "https://news.unn.net/news/articleView.html?idxno=602099",
+   "t": "순천향대 산학협력단,한국연구재단 이사장상 수상",
+   "u": "https://www.ccdailynews.com/news/articleView.html?idxno=2455264",
    "d": "2026-12-07",
-   "via": "한국대학신문",
-   "img": "https://cdn.news.unn.net/news/thumbnail/202612/602099_430502_311_v150.jpg",
+   "via": "충청일보",
+   "img": "https://cdn.ccdailynews.com/news/thumbnail/202612/2455264_892858_517_v150.jpg",
    "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5zZzZFZG9HS201R0dPOG0wcjN3NmhQcVdtU19GQXhwZFlPV3BUc3k2dzBLRmt6ZlY5Zndkb3BMU3BuRElfaGtnLWhNMmlBX3NZaFdQWjFNTTd2bnNCWERWcXFGaWVqZw?oc=5",
+   "orig": "https://news.google.com/rss/articles/CBMicEFVX3lxTE84VDl6THhPNXcyMjQ2UENtV3Z3UFBIMExHZno4Ykt4eEtTY2oyRFF1SEFQQlJTZWFKTS14SnVkUVlWUXdiM2h5QzRKMnd5YnFqWkZxbHNxczRnTGVjWTZEUnVRMTJnWXBnaXFYQVotTGs?oc=5",
    "imgtry": true,
    "src": "nrf",
    "g": "gov"
@@ -209,18 +233,6 @@
    "via": "아시아투데이",
    "img": "https://www.bing.com/th?id=ONUT.LLXm_n3zUqf-g559jcAfLA&pid=News&w=240&h=160&c=14",
    "pin": false,
-   "src": "nrf",
-   "g": "gov"
-  },
-  {
-   "t": "순천향대 산학협력단,한국연구재단 이사장상 수상",
-   "u": "https://www.ccdailynews.com/news/articleView.html?idxno=2455264",
-   "d": "2026-12-07",
-   "via": "충청일보",
-   "img": "https://cdn.ccdailynews.com/news/thumbnail/202612/2455264_892858_517_v150.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMicEFVX3lxTE84VDl6THhPNXcyMjQ2UENtV3Z3UFBIMExHZno4Ykt4eEtTY2oyRFF1SEFQQlJTZWFKTS14SnVkUVlWUXdiM2h5QzRKMnd5YnFqWkZxbHNxczRnTGVjWTZEUnVRMTJnWXBnaXFYQVotTGs?oc=5",
-   "imgtry": true,
    "src": "nrf",
    "g": "gov"
   },
@@ -321,8 +333,8 @@
    "via": "뉴스1",
    "img": "https://www.bing.com/th?id=ONUT._vtyIEEy9fEJvdSjneySdQ&pid=News&w=240&h=160&c=14",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9tVFNTZ0RNTHpnNUY0c2FKXzhYdk5wemJuSU44ZkFXUzBxLVdvVFprOEdLYjh6WXFSWm5lUG9IYURxMk1zUS1meDZrUFBUTlNFVDIzbEVoWE5Ba1B2SUVfWTV6eDVtRm9C?oc=5",
+   "imgtry": true,
    "src": "nrf",
    "g": "gov"
   },
@@ -367,8 +379,8 @@
    "via": "전자신문",
    "img": "https://img.etnews.com/2024/etnews/images/remove.svg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMizwlBVV95cUxQb0JabW1VdkZBR3ZZY0F2ZUhMT21IV2V0Q0NiRnkxSGduSnc5NmtLVGtSdDRFNFc1ckNCX0ZJclFDTFpzM3BvUTZaWWstNUVLX0wtVUtqMU9vUExGT1hoREprcEk3Ym9ZaExBaUVCaHFRN2pFVGF0T2g3cEVRTUc2NDFFekRpaUQ5a3NET3h5RlFwRENMcnBPaTNzMzRVX0p3bEI2Q1NDTkM1OTNYZG1JZzlUSHVTRThtZDhYNnBsdGZCbjhYVnJxVWZOdi1MZGF3UlZaTUkwVzkzSUlsSVMxNTFoWmVZZWNodEh5ZTN2cjg5MmZlWUFsTDZGcE83Wlc4b2NMMkdQdUVGckx1NXp6c2U1UVVGclN3bHFOaHFSUnNLQXQ0NkEtQ3Mxb0dCVHgxeUx5cTlYT3Nfc2ZNU2dqdGZRQ0J3cDFRVmVhTF9hdTdscW5ROXdXSGJaSS1CajNqMWJrYnJMRWRUaEhTR1FNeWN2Z3B6eEJLeFhNQWdpSTB5TjJOckRxU0FZOVQtUFFhZVdGUW52Yi1CSXF6aEd4UlVGSnI0enBrYXRoOWVobDdmUWRvejdmNEV0a2FTVzBFNi05TlVUa3FjV1BlV2t1WDA4NDZ5eDhraDBWR0RYS2VNVVZHeDRaZGhPSHRrV2Vpb0ZhRE5wMi1CS3FkRkptaDljbjIxRXdiT05mZDFFd0h3X3hvVS11OXlmZi01YUdmd1BIYUJkNmx4S3hYTFZYNVUtMDlXU2FtelR5X2FJck1iRkxyRTBtQmdtZmJzWWlzRDlaS1dlS0MtcnF1c3dXNkpEMzFrclBERzE4eHJqZUJPZW52aS05QXkzNF9Fd0MwQ2h1U2FfSmFxcEtLbHVyMHI0T1BuOHdIVVRYWllPZHFvdDZReFBDeVY3eG1FS0VnSTJ6U3hJNmVWZ3hsWHlGeW9oTFRadmc2TVdGVl84d2RjNElIUHBJMHU3VnNyeTlBbDgydkU4RGY3MHBVdTBiOUJuaEtWa0pFQ1VfcVVuWThpa1Rhc2ZJOF9PNm5ERkhHMTRONnl0aVFxamVKYnhpaU8wSjRfUzZsOE5ETUNUNG9VN2NYU1lzb0RTbVdXSlhRWkdXVnRraThpQ2ZMZU51OVpWN2VzZlV6R0xpVy0tMG9aTkNlbmtIaDlsNlRxR2F0R245SnZwV0QzTmhpOU5kNzdxcmt1YkRqTTBpZEVjU0tSbkJKNjR1bVo3TmdIM2pJMFBzcnh6eGVxeG1JU3FGWEM0dTl3VVBGSkp2bHVGb3JOdVk1RXctdFpNeFdoZUJ2SXFvUHlxcnVudjkxaTlCOVRsZHpHVTVxNFk2UjUwb2dscmhjbmVyZnI1Z1RUOFkyaC1fX0VvWS1UNnBlVzZyd2dLU0l4Z1B3RE9iUXcwVVg0VWs3MU9NNldrQ2NKd2N5SzJxbGIzaXI4amJpY0RaM2Y1dEh0eHdMbUFEanVnaFV0RG81dVoyRHhfRlRTTEMwOUpPV2NMaXhLbWtzdlpFSFAxTmRIU1VNN2oxeGplMmFhQlpqMUw1QUZnMmdFRFREblMzSGFCZUdGWkVTMWw0SzJoWDdteXE4cWdTTWU4ZEVzQmV0N291emt3NUlYUVg3RDRvbm5hcUFjYVdMVEQw?oc=5",
+   "imgtry": true,
    "src": "nrf",
    "g": "gov"
   },
@@ -383,15 +395,21 @@
    "g": "gov"
   },
   {
-   "t": "연구재단, 칩 속 ‘나노 지문’으로 위조 막는다",
-   "u": "https://www.ggilbo.com/news/articleView.html?idxno=1196735",
-   "d": "2026-12-01",
-   "via": "금강일보",
-   "img": "https://cdn.ggilbo.com/news/photo/202612/1196735_1050177_3827.jpg",
+   "t": "지역에서 시작한 인공지능·디지털 혁신, 전국으로 확산한다",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188075",
+   "d": "2026-12-11",
    "pin": false,
-   "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5rYU5IYTRicXZGNU9iT3l6SzB5X0pQLTBYZXJzbzVUVkVLM0tab0JTQnQ1SkxyMEoxV2hRN2R2U0Eydlp4aHVIZy1BMldLZVc5bWJvVS1lV05aNmtmVDg3WEQtY2RPOE5zZUE?oc=5",
-   "src": "nrf",
+   "seen": "2026-12-10",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
+   "t": "인공지능과 함께 일하는 시대, 노동의 권리와 책임을 묻다 제3회 ｢인공지능 쟁점 공론화 시민토론회｣ 개최",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188071",
+   "d": "2026-12-10",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "msit",
    "g": "gov"
   },
   {
@@ -467,21 +485,30 @@
    "g": "gov"
   },
   {
-   "t": "[관계부처 합동] 한국이 제시하는 글로벌 과학기술의 미래, ｢2026 K-S&T 글로벌 포럼｣ 개최",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188064",
+   "t": "인공지능·융합교육의 결실을 나눈다",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108058&lev=0&m=020402&s=moe",
    "d": "2026-12-10",
    "pin": false,
-   "seen": "2026-12-09",
-   "src": "msit",
+   "seen": "2026-12-10",
+   "src": "moe",
    "g": "gov"
   },
   {
-   "t": "과기정통부, 엔비디아와 함께 차세대 지능형 기지국 혁신 선도",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188060",
-   "d": "2026-12-09",
+   "t": "2026년 방과후 돌봄·교육 시상식 개최",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108057&lev=0&m=020402&s=moe",
+   "d": "2026-12-10",
    "pin": false,
-   "seen": "2026-12-09",
-   "src": "msit",
+   "seen": "2026-12-10",
+   "src": "moe",
+   "g": "gov"
+  },
+  {
+   "t": "교육부, 「영유아 사교육 관련 매체 제작.송출 지침」 마련",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108056&lev=0&m=020402&s=moe",
+   "d": "2026-12-10",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "moe",
    "g": "gov"
   },
   {
@@ -548,31 +575,14 @@
    "g": "gov"
   },
   {
-   "t": "기업의 문제를 직업계고 학생들이 해결하다",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108014&lev=0&m=020402&s=moe",
-   "d": "2026-12-08",
+   "t": "거제대학교 산학협력단, 거제외국인노동자지원센터 수탁기관 재선정",
+   "u": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBvUFZZVmNTVVc4YzFYaG1SbWp2WU1UcmJxSzBzX3QwbGJHNkNrZ0NCYkQ3RGQwSEhyQXdYYjRCY3plQXpYUjlFYTRaX3NHRXF4VzQ2VV93RVpsY0NMeUFoWm9FcTM2TVZL?oc=5",
+   "d": "2026-12-10",
+   "via": "거제매일뉴스",
+   "img": "https://www.bing.com/th?id=ONUT.DBBesvykUGDCy1Z0OQ-pCw&pid=News&w=240&h=160&c=14",
    "pin": false,
-   "seen": "2026-12-09",
-   "src": "moe",
-   "g": "gov"
-  },
-  {
-   "t": "학교 안전 강화 방안 발표",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108015&lev=0&m=020402&s=moe",
-   "d": "2026-12-07",
-   "pin": false,
-   "seen": "2026-12-09",
-   "src": "moe",
-   "g": "gov"
-  },
-  {
-   "t": "2026 초.중등 진로교육 현황조사 결과 발표",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108006&lev=0&m=020402&s=moe",
-   "d": "2026-12-07",
-   "pin": false,
-   "seen": "2026-12-09",
-   "src": "moe",
-   "g": "gov"
+   "src": "rnd",
+   "g": "rnd"
   },
   {
    "t": "화순군·조선대 산학협력단, 펩타이드 연구시설 입주협약",
@@ -582,6 +592,30 @@
    "img": "",
    "pin": false,
    "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "[공식] RBW, 명지전문대학과 K-POP·AI 융합 산학협력",
+   "u": "https://www.starnewskorea.com/music/2026/12/10/2026121011151852907",
+   "d": "2026-12-10",
+   "via": "스타뉴스",
+   "img": "https://image.starnewskorea.com/i/og169/21/2026/12/2026121011151852907_1.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9UcWFxSjJNSV9Ra0xaYTdRQS1jNXFIeUV2UGpIWkdCd1lTdjJGNmZ2WEszZW5XUjQyWGdCWHFCOTdocGZXczhXc2hTOVF3Um0ySXdCLTladG5PWTJmbm0yZGNCcFdQMVZ3eFJ5QXA5MnhMME9K?oc=5",
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "화순군·조선대 산학협력단, 생물의약 제2산단 내 ‘펩타이드 첨단신약 연구시설’ 입주협약 체결",
+   "u": "https://www.patrontimes.co.kr/news/582169",
+   "d": "2026-12-10",
+   "via": "패트론타임스",
+   "img": "https://img.ehom.kr/news/2026/12/10/0a4307790bb19120dd25baadbcf48edf100317.png",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5LbDh3Q08tWjRzUmc3dTFVN0RyZ0ZxVnJOTlp3LXVsN0ZqVDRMT0NDeXBDQUwwZC10cHF5QUtmdlpXZ2h4VlFfRGdDdjdpNXNjaFBZ?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -598,18 +632,6 @@
    "g": "rnd"
   },
   {
-   "t": "화순군, 조선대학교 산학협력단과 산업단지 입주협약 체결",
-   "u": "http://www.xn--vg1bjkn41b4ga219dh6e.kr/53227",
-   "d": "2026-12-09",
-   "via": "대한뉴스통신",
-   "img": "https://www.xn--vg1bjkn41b4ga219dh6e.kr/data/daehannewstongsin_kr/mainimages/202612/250_152_2026120950372953.jpg",
-   "pin": false,
-   "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1VREZfaUgxclJnODJzUnFVMUM1U212NGJqR21NUVlPQUhuZVNCa2ozXzZfc0pDY3dzUGRHWElHQ3g4eEFrbzEwUlVxNzIzZFQ0ZkJRZGpRWQ?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "우송대, 산학협력 현장 인재양성 교류 확대",
    "u": "https://www.dtnews24.com/news/articleView.html?idxno=818218",
    "d": "2026-12-09",
@@ -618,6 +640,18 @@
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA2RDJPc2hLdUxhZzkyQnU4bG16TnFDZElyWm56TThYek1tSF84bW5EOXlnMGt0R2hLM0tmM2NiRFlmc2NNWDdLQ1VuOVlIRlpkSTFNS2VZMl9ZRGtMNXpYU3hHM3JoNWZNc1A4?oc=5",
    "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "화순군, 조선대학교 산학협력단과 산업단지 입주협약 체결",
+   "u": "http://gjkoreaja.com/301361",
+   "d": "2026-12-09",
+   "via": "KJA뉴스통신",
+   "img": "https://www.gjkoreaja.com/data/gjkoreaja_com/mainimages/202612/20261209160952-59791.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiQEFVX3lxTFBvZ0JVVUg4LWZmNXY2amtNZEd1ekhGRkZWaEZFSmd2eElJN0Z6NzBIT1MxZkM5cGM5dDNORVI1Wmk?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -633,26 +667,14 @@
    "g": "rnd"
   },
   {
-   "t": "거제대 산학협력단, 거제외국인노동자지원센터 수탁기관 재선정",
-   "u": "https://news.unn.net/news/articleView.html?idxno=602259",
-   "d": "2026-12-09",
-   "via": "한국대학신문",
-   "img": "https://cdn.news.unn.net/news/thumbnail/202612/602259_430760_2716_v150.jpg",
-   "pin": false,
-   "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1rUGRlSFc4U1c5ekFZc2djbE9XYTg1RTc5NUJYMU5QcGRDajdSY3RqaUNQVU1TdHcyNFhsaWdGcFhVUlk5UG4yR0VpaTFGMFdEVThqclRuVnlBdnVSY0t2VThTby1aUQ?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "당진 신성대, 산학협력 우수대학 선정…한 해 교육 성과 잇달아",
    "u": "http://www.djtimes.co.kr/news/articleView.html?idxno=114576",
    "d": "2026-12-09",
    "via": "당진시대",
    "img": "https://cdn.djtimes.co.kr/news/thumbnail/202612/114576_104200_260_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8zdUk1TXpZeVJMNVl5TlRHYlRneUVIY0hub3lsZzFkaG13MHdUYXlsXzlzZWVzX0Z1S044QnA1ZDYyWklFLUVsc0hwT3YzZURaUlZQS082TjJSNTFoZklVbnh0cVdWMzQ4UE930gFvQVVfeXFMTUF5M21iQmtqd2xrTW0tUjJ1cXI1M25sTnlhLTN4S01VZW5RZzZQaVIxMWZWclhDejM2a3hGWVdRSnN2cmgzR3Z6V1pBOUxKN2pTUHdvLUY1UGRFVERnU1pfVzJLamg2WTB3Y0FjU1lj?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -665,6 +687,18 @@
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9QNmdmTWE5MzNvMGJoN05pN0hZSkZvVFRmUE9VT0VqdGlfcnJfYzRwa3pUdnlyN1c5dU1nYkx0Rkx0ekJ5eUd2UHVnWlVmSVE1c2VsM21BY2gzaE9udXczaA?oc=5",
    "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "연성대 치기공과, 닥터스글로벌과 산학협력 협약 체결",
+   "u": "https://news.unn.net/news/articleView.html?idxno=602241",
+   "d": "2026-12-09",
+   "via": "한국대학신문",
+   "img": "https://cdn.news.unn.net/news/thumbnail/202612/602241_430725_4036_v150.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1BeTdBcEh3NkxCVVhyS1h4OVJFNDBjRTNuRkw0ZlY4bE9INUhBRTF2OXNQRmdYSEtFTGN1ZkFOWk9qLUdfd0Nvbk9jVXRjLXpJenozUWR1eUJJdmYzU1dMU185d3J0Zw?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -687,8 +721,20 @@
    "via": "뉴스워커",
    "img": "https://cdn.newsworker.co.kr/news/photo/202612/518861_525790_2611.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5OZ0pDN3J0VVVNc1VRQzJkZ2VPNWNUOEpRalIwRkN5V3pqbnhueHVrV3hwU05SQmZtQXlzTDJpZW5QOWZOQUhCZ2lkenR2aDNFVFRRaUo3MXR6MFY3TG9vU2NlY081QmROU0Z5d1MteG_SAXRBVV95cUxNTFBwRF9kTzRseXZJZUdjN1A3LVhpX3FqV2JNalZaTkNQdWZ2TDltU0NETk1oSFFsdWtpZVhpQ3pjNU95ZUN3cDdzbVR6WUx6R2Y2ME1tVU1Yc0xOLTRiWDF2RklMZWQ1VEFxMjVpSXdPYkJUSg?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "화순군, 조선대와 손잡고 439억 들여 펩타이드 첨단신약 연구시설 조성",
+   "u": "https://www.getnews.co.kr/news/articleView.html?idxno=890179",
+   "d": "2026-12-09",
+   "via": "글로벌경제신문",
+   "img": "https://cdn.getnews.co.kr/news/photo/202612/890179_549710_5128.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04XzV4Z05TLV9MUC16bWpiNVV6NnBIa2JCV3JGUWRfTG9TUUFMckZpYkhHeEVGT051bi03R0RwY0h5NUdJbnJoSFdtaFd4d3hzWkk0bk9ybm9Vc3RaY1V6R1d5bDE5WWZ2Ul9RZtIBcEFVX3lxTFBoLXp0azFKdmV4b2llc1RGelhKempwNUcwalNmb0R0WXd0SUVuZEdTbkFZZkFaWWZNQ0syUUlub0UtTUt0ZjFmX1BLR2wtNVg3TmFHb1dwcWtja3cwWFoyUTBFNXZ6NDFNS1Z1RFlCeDc?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -747,18 +793,6 @@
    "g": "rnd"
   },
   {
-   "t": "거제대 산학협력단, 거제외국인노동자지원센터 2027~2029년 재선정",
-   "u": "https://www.saegeoje.com/news/articleView.html?idxno=311696",
-   "d": "2026-12-09",
-   "via": "새거제신문",
-   "img": "https://cdn.saegeoje.com/news/photo/202612/311696_74632_4612.png",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5BVVV5M0ZTdlBFbzAzWDNVN0NoUGRfcGZxcGlVSU9zVmwybEZCR3hJUkZCaU1HbTdOOV9wUk5MTzZzNXVmUS1HZFZhQTVtc2owZzlqQUczS3RjYW1LNkwyTS1mWU9uUm5ILXRJ?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "전주비전대 산학협력단 앵커사업단 백윤선 직원 '전북특별자치도의회의장상' 수상..창업 활성화 기여",
    "u": "https://www.veritas-a.com/news/articleView.html?idxno=642048",
    "d": "2026-12-09",
@@ -782,18 +816,6 @@
    "g": "rnd"
   },
   {
-   "t": "용인시산업진흥원·단국대, 지역인재 양성 및 산학협력 강화",
-   "u": "https://www.cfnews.kr/mobile/article.html?no=114062",
-   "d": "2026-12-08",
-   "via": "유교신문",
-   "img": "https://www.cfnews.kr/data/photos/20261250/art_17967117442441_18c4cf.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5nNnkzbmpubXR0eEhkTnJLQ1lwZWdmenVORDRkSGRTNXZJdWlObHoxZ1JXWGQweGx3aFRBUDBHSk9YbGh2Y0RJWm5zUU9WUzVsdU10SzVxSVY2Z09NTU9ZVQ?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "동남보건대 산학협력단, 화성특례시 노인보건센터 2026년 성과보고회 개최",
    "u": "https://news.unn.net/news/articleView.html?idxno=602178",
    "d": "2026-12-08",
@@ -801,6 +823,18 @@
    "img": "https://cdn.news.unn.net/news/thumbnail/202612/602178_430610_5651_v150.jpg",
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE52dEJ2RzRaMVZPcEJITFREMlJSQV9RM0NkUHVKRmJBSGJiQjN6c3pGd29tR1l3ZWk1VnZqZEVYdG1CaGs5UEdXeXFuUGtuTVVSNUczSW9Gd2NMazlTTmxOMkIyN1FYUQ?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "용인시산업진흥원·단국대, 지역인재 양성 및 산학협력 강화",
+   "u": "https://www.cfnews.kr/mobile/article.html?no=114062",
+   "d": "2026-12-08",
+   "via": "유교신문",
+   "img": "https://www.cfnews.kr/data/photos/20261250/art_17967117442441_18c4cf.jpg",
+   "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5nNnkzbmpubXR0eEhkTnJLQ1lwZWdmenVORDRkSGRTNXZJdWlObHoxZ1JXWGQweGx3aFRBUDBHSk9YbGh2Y0RJWm5zUU9WUzVsdU10SzVxSVY2Z09NTU9ZVQ?oc=5",
    "imgtry": true,
    "src": "rnd",
    "g": "rnd"
@@ -824,8 +858,8 @@
    "via": "서산시대",
    "img": "https://cdn.sstimes.kr/news/thumbnail/202612/58361_67047_1326_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1KN3JQVXk2dWJ1M2FEY1FFakVvVVlHOFd2YlF1VUxFS3cxZFhLWDgxWEJUMTdpOVpiaE5pRTlOTGprSXpBSkUwODA3NzNkYW03LXRSM09PLVpMb2swQXowcFlGbUwxUdIBakFVX3lxTE5fYjRpdHpZQS1mUWlMSFVxNUlmbnZmMktvOGxzdmJjcWNtbXRLTUZmYkZUQUYzTWpXUTFteG1rMV9qcndFcVU5ZXNaeXZPRGkzOG5NN3JQLUU2OUpnemdRdjNLODFRekdVR2c?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -885,42 +919,6 @@
    "img": "https://wimg.sedaily.com/news/cms/2026/12/08/news-p.v1.20261208.cc8c333ed9b644fc97f806dd126f90b1_Z1.jpg",
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE04QkJRakhJMHhzY04ydFRabXhTckt5Z0RoejA0S1diNVh3dkpyeXlOMjUydDVwYkxaamFRclRNV296Z05SM0YxRFFFbTJ2TTE0d0HSAVNBVV95cUxOVzJLYjVTT0lic25uUFdJNVVfN2FDMm9FMVVqeEF4TDlzUjJkZGU0Q1JiMEt5UHZaYTZzV3o0SWxTb0FTX0ZVcG5US2Q1S3hHelpBQQ?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "최태원 회장 “대구 인재 유출 막아야” … 지역 대학 AI 전환·산학협력 강조",
-   "u": "http://www.worktoday.co.kr/news/articleView.html?idxno=93447",
-   "d": "2026-12-08",
-   "via": "워크투데이",
-   "img": "https://www.worktoday.co.kr/news/thumbnail/202612/93447_134553_2438_v150.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBHZ2xXcFRYSXoyVUtYbGhFSTRvbjZFUk5VVVBXYkVnem5BQUJJQlRfVHhGNjdZOURVdjJsUjY4ZG9rZktqbUMyM1BBMndueFlld0t6WjI4MWl1TUxOaUFSaWs2dWFrd0hQZHlsdw?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "용인시산업진흥원-단국대학교 산학협력단 '맞손'",
-   "u": "https://www.mediamo.co.kr/news/articleView.html?idxno=61816",
-   "d": "2026-12-08",
-   "via": "미디어모현",
-   "img": "https://cdn.mediamo.co.kr/news/thumbnail/202612/61816_30906_2641_v150.jpg",
-   "pin": false,
-   "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9TXzZhNDNtVmhPN0pBSllvbDkxLW1wV3g4MlhNLXhCbjY4VzFWNkxlVFlYdW5JTGxHVlFRVjROYm5iNlpKWTQzM25pdUFxOTVYekVHa1ZjTkpHRUo3YVJQWDV1WDJqVV9LU1VR?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "최태원, 대구 대학 총장들과 머리 맞대…AI·산학협력으로 지역경제 활로",
-   "u": "https://www.joongangenews.com/news/articleView.html?idxno=569675",
-   "d": "2026-12-08",
-   "via": "중앙이코노미뉴스",
-   "img": "https://cdn.joongangenews.com/news/photo/202612/569675_377795_5844.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMickFVX3lxTE9yeGtRaW5HR2xxM2YycTl3cjJCOC1RcTMxY1NQZWZOeHpXOHZyOEVJUW1lYTE0bmdzbk02NEpSLUU4ZXZPMUFXNl92a3ZVeTQ1UUswZWU0dEw4SEdGaGFRUjNzRFRiaWF3MEVIdHBpdVZBUQ?oc=5",
    "imgtry": true,
    "src": "rnd",
    "g": "rnd"
