@@ -40,7 +40,7 @@ SOURCES = [
     {"key": "iris", "group": "iris", "name": "IRIS 사업공고",
      # 범부처통합연구지원시스템 > 사업공고(접수중). 목록이 화면 HTML에 들어 있어 바로 읽을 수 있음
      "kind": "board", "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-     "link": None, "list_date": True, "need_date": True,
+     "link": None, "list_date": True, "need_date": True, "deadline": True, "pages": 3, "via_sel": ".inst_title",
      # 목록 링크는 f_bsnsAncmBtinSituListForm_view('025217','ancmIng') 형태 → 공고번호로 상세 주소를 만든다
      "view": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId={seq}&ancmPrg=",
      "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do"},
@@ -247,6 +247,10 @@ def parse_board(src, html, debug):
         first = row.find(["td", "th"]) if row else None
         pin = bool(src.get("pin_word") and first and src["pin_word"] in first.get_text(strip=True))
         it = {"t": title, "u": url, "d": norm_date(rtext) if src.get("list_date") else "", "pin": pin}
+        if src.get("via_sel") and row is not None:   # 예: IRIS의 '소관부처 > 전문기관'
+            v = row.select_one(src["via_sel"])
+            if v:
+                it["via"] = re.sub(r"\s+", " ", v.get_text(" ", strip=True))[:60]
         seen[key] = it
         items.append(it)
     return items
@@ -522,6 +526,30 @@ def collect_news(src, old_items=()):
     return merged, " / ".join(notes[-4:] + [f"썸네일 {n}/{len(merged)}건"])
 
 
+PERIOD_RE = re.compile(r"접수\s*기간[^0-9]{0,20}(20\d\d[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2})[^~～]{0,20}[~～][^0-9]{0,5}(20\d\d[.\-/]\s?\d{1,2}[.\-/]\s?\d{1,2})")
+
+
+def add_deadlines(items, old_items, limit=25):
+    """사업공고 상세 페이지에서 접수기간(시작~마감)을 읽어 start/end로 붙인다. 한 번 읽은 공고는 다시 열지 않음."""
+    cache = {i["u"]: (i.get("start", ""), i.get("end", "")) for i in old_items if i.get("end")}
+    opened = 0
+    for it in items:
+        if it["u"] in cache:
+            it["start"], it["end"] = cache[it["u"]]
+            continue
+        if opened >= limit or "View.do" not in it["u"]:
+            continue
+        opened += 1
+        try:
+            text = BeautifulSoup(get(it["u"]), "html.parser").get_text(" ", strip=True)
+            m = PERIOD_RE.search(text)
+            if m:
+                it["start"], it["end"] = norm_date(m.group(1)), norm_date(m.group(2))
+            time.sleep(0.5)
+        except Exception:  # noqa: BLE001
+            pass
+
+
 def collect_board(src, old_items):
     today_s = now_kst().date().isoformat()
     cache = {i["u"]: i.get("d", "") for i in old_items if i.get("d") and not i.get("est") and i["d"] <= today_s}
@@ -529,6 +557,19 @@ def collect_board(src, old_items):
     items = parse_board(src, get(src["url"]), debug)
     if not items:
         raise RuntimeError("목록에서 글을 찾지 못함(화면 구조 변경 가능)")
+    for pg in range(2, src.get("pages", 1) + 1):   # 다음 쪽도 읽기(같은 글이 다시 나오면 멈춤)
+        try:
+            more = parse_board(src, get(src["url"] + ("&" if "?" in src["url"] else "?") + f"pageIndex={pg}"), [])
+        except Exception:  # noqa: BLE001
+            break
+        known = {i["u"] for i in items}
+        new_items = [i for i in more if i["u"] not in known]
+        if not new_items:
+            break
+        items += new_items
+        time.sleep(0.5)
+    if src.get("deadline"):
+        add_deadlines(items, old_items)
     opened = 0
     for it in items:
         if not it["d"] and it["u"] in cache:
