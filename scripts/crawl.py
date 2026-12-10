@@ -42,7 +42,7 @@ SOURCES = [
      "kind": "board", "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
      "link": None, "list_date": True, "need_date": True,
      # 목록 링크는 f_bsnsAncmBtinSituListForm_view('025217','ancmIng') 형태 → 공고번호로 상세 주소를 만든다
-     "view": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId={seq}&ancmPrg=ancmIng",
+     "view": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId={seq}&ancmPrg=",
      "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do"},
     {"key": "msit", "group": "gov", "name": "과기정통부",
      "kind": "board", "url": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
