@@ -699,14 +699,20 @@ function buildMap(){
   const map=U.map=L.map('umap',{zoomSnap:.5,minZoom:6,maxZoom:16,preferCanvas:true,attributionControl:true});
   const osm=()=>L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
   let base;
-  if(VWORLD_KEY){ // 브이월드 배경지도(국토교통부). 타일이 계속 실패하면 OpenStreetMap으로 자동 전환
+  if(VWORLD_KEY){ // 브이월드 배경지도(국토교통부). 회색 지도가 안 되면 다른 이름·일반 지도를 차례로 시도하고, 모두 안 되면 OpenStreetMap
     const vw=n=>L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${VWORLD_KEY}/${n}/{z}/{y}/{x}.${n==='Satellite'?'jpeg':'png'}`,{minZoom:6,maxZoom:19,attribution:'© <a href="https://www.vworld.kr">브이월드(국토교통부)</a>'});
-    const layers={'회색 지도':vw(dark?'midnight':'white'),'일반 지도':vw('Base'),'위성 사진':vw('Satellite')};
-    base=layers['회색 지도'];L.control.layers(layers,null,{position:'topright'}).addTo(map);
-    let bad=0,good=0;const watch=l=>{l.on('tileerror',()=>{if(++bad>=6&&!good&&map.hasLayer(l)){map.removeLayer(l);osm().addTo(map);$('#umap').classList.add('osm');if(dark)$('#umap').classList.add('dk');console.warn('VWorld 타일 실패: 인증키·서비스URL 확인')}});l.on('tileload',()=>good++)};
-    Object.values(layers).forEach(watch);
+    const tries=(dark?['midnight','Base']:['white','gray','Base']).map(vw);
+    let k=0;const note=t=>{$('#ugeo').textContent=t};
+    const step=()=>{const l=tries[k];let bad=0,good=0,done=false;
+      l.on('tileload',()=>{good++});
+      l.on('tileerror',()=>{if(done||good||++bad<4)return;done=true;map.removeLayer(l);k++;
+        if(k<tries.length){step()}else{const o=osm();o.addTo(map);$('#umap').classList.add('osm');if(dark)$('#umap').classList.add('dk');
+          note('브이월드 지도를 불러오지 못해 OpenStreetMap으로 표시 중 (인증키·서비스 URL 확인)');console.warn('VWorld 타일 실패: 인증키, 서비스 URL, 활용 API(WMTS/TMS) 승인 여부를 확인하세요')}});
+      l.addTo(map)};
+    L.control.layers({'회색 지도':tries[0],'일반 지도':vw('Base'),'위성 사진':vw('Satellite')},null,{position:'topright'}).addTo(map);
+    step();base=null;
   }else{base=osm();$('#umap').classList.add('osm');if(dark)$('#umap').classList.add('dk')}
-  base.addTo(map);
+  if(base)base.addTo(map);
   map.fitBounds([[33.2,125.6],[38.4,129.5]]);
   const rend=L.canvas({padding:.3,tolerance:8});
   for(const s of U.d.schools){
