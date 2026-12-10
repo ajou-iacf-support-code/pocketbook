@@ -1,0 +1,47 @@
+# (선택) 아주대 산단 공지사항 수집 - 학교 안 PC(셀프 호스티드 러너)에서 실행
+# 아주대 홈페이지는 해외 서버(GitHub)의 접속을 막기 때문에, 학교 네트워크의 PC에서 돌려야 합니다.
+# 러너를 설치하기 전에는 이 파일을 올리지 마세요(실행 대기 상태로 쌓입니다). 설치 방법은 README 참고.
+name: 산단 공지 수집(학교 PC)
+
+on:
+  schedule:
+    - cron: "17 23 * * *"  # 한국시간 08:17
+    - cron: "17 3 * * *"   # 한국시간 12:17
+    - cron: "17 8 * * *"   # 한국시간 17:17
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  ajou:
+    runs-on: [self-hosted, windows]
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: false   # 가상환경(.venv)을 지우지 않고 재사용
+      - name: 라이브러리 설치(작업 폴더 안 가상환경)
+        run: |
+          if (-not (Test-Path .venv)) { python -m venv .venv }
+          .\.venv\Scripts\python.exe -m pip install --quiet --disable-pip-version-check requests beautifulsoup4
+      - name: 산단 공지 수집
+        run: .\.venv\Scripts\python.exe scripts\crawl.py --only ajou
+      - name: 바뀐 내용 저장
+        run: |
+          git config user.name "pocketbook-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "산단 공지 자동 갱신"
+            git pull --rebase
+            git push
+          } else { Write-Output "새 공지 없음" }
