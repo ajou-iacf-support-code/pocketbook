@@ -41,6 +41,8 @@ SOURCES = [
      # 범부처통합연구지원시스템 > 사업공고(접수중). 목록이 화면 HTML에 들어 있어 바로 읽을 수 있음
      "kind": "board", "url": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
      "link": None, "list_date": True, "need_date": True,
+     # 목록 링크는 f_bsnsAncmBtinSituListForm_view('025217','ancmIng') 형태 → 공고번호로 상세 주소를 만든다
+     "view": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId={seq}&ancmPrg=ancmIng",
      "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do"},
     {"key": "msit", "group": "gov", "name": "과기정통부",
      "kind": "board", "url": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
@@ -90,7 +92,7 @@ DATE_RE = re.compile(r"(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})
 LABEL_DATE_RE = re.compile(r"(작성일|등록일|게시일|등록일자|작성일자|게시일자)\s*[:：]?\s*(20\d{2}\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2})")
 NOISE = re.compile(r"\s*(새\s*글|새글|NEW|첨부파일|첨부|파일\s*있음|자세히\s*보기|N)\s*$", re.I)
 GENERIC = re.compile(r"^(첨부\s*파일\s*다운로드|파일\s*다운로드|상세\s*보기|자세히\s*보기|바로\s*가기|더\s*보기|보기|새\s*창(\s*열림)?|링크|게시물\s*보기|첨부파일|다운로드)$")
-SEQ_RES = [re.compile(r"data-post_?no\s*=\s*['\"]?(\d{4,})"), re.compile(r"boardSeq\D{0,8}(\d{4,})"), re.compile(r"nts_no\D{0,8}(\d{4,})"),
+SEQ_RES = [re.compile(r"BsnsAncm\w*_view\(\s*['\"](\d{4,})"), re.compile(r"data-post_?no\s*=\s*['\"]?(\d{4,})"), re.compile(r"boardSeq\D{0,8}(\d{4,})"), re.compile(r"nts_no\D{0,8}(\d{4,})"),
            re.compile(r"(?:goView|fn_?[Vv]iew|view\w*|detail\w*)\s*\(([^)]*)\)"),
            re.compile(r"data-(?:seq|no|id|board-?seq)\s*=\s*['\"]?(\d{4,})")]
 
