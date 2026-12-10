@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-10T23:44+09:00",
+ "updated": "2026-12-10T23:55+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-10T23:44+09:00",
+   "at": "2026-12-10T23:55+09:00",
    "ok": true,
    "count": 6,
    "note": ""
@@ -14,7 +14,7 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-10T23:44+09:00",
+   "at": "2026-12-10T23:55+09:00",
    "ok": true,
    "count": 10,
    "note": "",
@@ -24,7 +24,7 @@
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-10T23:44+09:00",
+   "at": "2026-12-10T23:55+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -33,7 +33,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-10T23:44+09:00",
+   "at": "2026-12-10T23:55+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -42,10 +42,10 @@
    "name": "R&D 뉴스",
    "group": "rnd",
    "home": "https://news.google.com/search?q=%EC%82%B0%ED%95%99%ED%98%91%EB%A0%A5%EB%8B%A8&hl=ko&gl=KR&ceid=KR:ko",
-   "at": "2026-12-10T23:44+09:00",
+   "at": "2026-12-10T23:55+09:00",
    "ok": true,
    "count": 40,
-   "note": "R&D 관련 309/449건 통과 / 썸네일 39/40건"
+   "note": "R&D 관련 342/540건 통과 / 썸네일 39/40건"
   }
  },
  "items": [
@@ -412,7 +412,7 @@
    "u": "https://www.straightnews.co.kr/news/articleView.html?idxno=317427",
    "d": "2026-12-10",
    "via": "스트레이트뉴스",
-   "img": "https://cdn.straightnews.co.kr/news/thumbnail/202612/317427_231171_4010_v150.jpg",
+   "img": "https://www.bing.com/th?id=ONUT.457ffp3u2rnnWoYSC0pJ8Q&pid=News&w=240&h=160&c=14",
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA3TEhNQkhwNHlselNvT0tGdjdsOFVSYThhQWNoWXFWZUNIYjhSaktmNHlMQXUwdDdsRVk2a053MEluSkNlUzd0YmRKVGcwTmdmaTdzNEdEUktfOHI4NDZ0cGhEMkZWTGNmdHJUdlhoanNpZlHSAXdBVV95cUxQY3FabmV6OEEzVXB3eGVQb0VkSWZFVzRHUjkyLVY4RHp1SU1IM2xaMjR5bTh6M1djSkJ1QnllMTQ0dUJhMHVsWU5UdUFUZXU4M0ZVQ2xmSFBVUlN0OW92UGwtN1hJZnpGN3NHWDB1ellubklqMVlKOA?oc=5",
    "imgtry": true,
@@ -470,8 +470,8 @@
    "via": "전북일보 인터넷신문",
    "img": "https://cdn.jjan.kr/data2/content/image/2026/12/10/.cache/512/20261210500309.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5xRklGOEtSdHZnY3lBNFFkalFmVjJIVW5xYzBLdFlSSGxMYnpYMEJWeFBhaHQ3cEc0UVRrdW9EN1hDRV9ZalVNOHNZcW40UUV3Sk1SU9IBWEFVX3lxTE9lQk11QWpGa3JuZ2MxYVlzTWEzX3J5eGVnc0J1MFZrTUhCVDNxbDh3RUhDNHlqTUd2QUplbnlCdEhiWDVTazBkdGVMbThIdE0tREdURk5zOEs?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -494,8 +494,8 @@
    "via": "경남포스트",
    "img": "https://storage.googleapis.com/pressdata-media/gyeongnampost/1796897273513-rcqkse-x.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBFR3VtZklCcUtYYl9JYzNRUElPR0N6dXNPeFB3Q25yRVNWb1R5OEFKd2lUdGNHV0lLUHdKd0J2TzhaUzg5MERwdzN1U1pXZklI?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -508,6 +508,18 @@
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1GQ3J0ZlRoWmJCazJ3UzV5UktyRXY1OUVLWkhCQXpfQ0IxUTFvQ0w4SU1RY0tJeTJORkJGU3BCY2RIV25WdnVwNW5VbFVYMjdiLUszSHpSY0tTQ3FlZzNfblp6cXJfaG93MUE?oc=5",
    "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "산학협력단, 이공계 연구생활장려금 지원 사업 선정 기념 현판 수여",
+   "u": "https://gyeongnampost.com/post/2dmdahId",
+   "d": "2026-12-10",
+   "via": "경남포스트",
+   "img": "https://storage.googleapis.com/pressdata-media/gyeongnampost/1796908489835-qmxnjw-x.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1zbjNaT2Y0bGhBcWp3X0dEVzZXaDEwSG9aS3dzRGg2bXFkeHFNaUJXSnpONzV5ejJMLXUtc2wzd1UtN0h5ZHBTamlhakt2bkc1?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -530,8 +542,8 @@
    "via": "스타뉴스",
    "img": "https://image.starnewskorea.com/i/og169/21/2026/12/2026121011151852907_1.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9UcWFxSjJNSV9Ra0xaYTdRQS1jNXFIeUV2UGpIWkdCd1lTdjJGNmZ2WEszZW5XUjQyWGdCWHFCOTdocGZXczhXc2hTOVF3Um0ySXdCLTladG5PWTJmbm0yZGNCcFdQMVZ3eFJ5QXA5MnhMME9K?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -548,18 +560,6 @@
    "g": "rnd"
   },
   {
-   "t": "경북대 지산학연협력기술연구소, 오는 16일 '제2회 대구 지산학연 R&D 협력 포럼' 개최",
-   "u": "https://www.etnews.com/20261210000222",
-   "d": "2026-12-10",
-   "via": "전자신문",
-   "img": "https://img.etnews.com/news/article/2026/12/10/news-p.v1.20261210.2204854a600441a1b1f6756bfc038370_P1.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE15NEJyTEdXcE9qQVVMTzkwRUtNMDNtRXFsZ25pdlE1TnpSZVpsY0F0T0toaER6VkNKai00QjEyb1dzUV9pSHA3dGF2TUtUQQ?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "동아대 이석환 교수, 과기정통부 장관 표창",
    "u": "https://mobile.busan.com/view/busan/view.php?code=2026121012564605075",
    "d": "2026-12-10",
@@ -567,6 +567,18 @@
    "img": "https://www.busan.com/nas/wcms/wcms_data/photos/2026/12/10/2026121012533976462_m.jpg",
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBJcWZHUjVTdmFQTF9MRGVfZ2Q0X3VUSWZZdDdnODdySjlHNTVHcXdobmNDZ3llT2ktNHN2VVI4MDFsRExkUnNjY3Z1Yk1mTDZRalhYUEwzV2lxQlBieGtLQ1JsYjBQcHZyM0c2dHlDdU8ya2E2dGdYag?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "경북대 지산학연협력기술연구소, 오는 16일 '제2회 대구 지산학연 R&D 협력 포럼' 개최",
+   "u": "https://www.etnews.com/20261210000222",
+   "d": "2026-12-10",
+   "via": "전자신문",
+   "img": "https://img.etnews.com/news/article/2026/12/10/news-p.v1.20261210.2204854a600441a1b1f6756bfc038370_P1.jpg",
+   "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE15NEJyTEdXcE9qQVVMTzkwRUtNMDNtRXFsZ25pdlE1TnpSZVpsY0F0T0toaER6VkNKai00QjEyb1dzUV9pSHA3dGF2TUtUQQ?oc=5",
    "imgtry": true,
    "src": "rnd",
    "g": "rnd"
@@ -608,16 +620,6 @@
    "g": "rnd"
   },
   {
-   "t": "“동위원소·비타민·AI 결합해 100% 정확도”… 건국대 연구팀, 구기자 원산지 판별법 개발",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwWEk3SERmTEdFMGJCTjZDZk14ay1McExNM2p4OGptbDhXclNFaFA0S0ZOTHhrSjVUb2RBVDdYQV93RjNUMVpPaFZydFhfZHluRnBLQUxWdUFiMkhwOUZNOEdnWHRJajZYTDNiYXQ2Yjk?oc=5",
-   "d": "2026-12-10",
-   "via": "스마트경제",
-   "img": "https://www.bing.com/th?id=ONUT.fxepmKFPW9rlgb-Za73K7g&pid=News&w=240&h=160&c=14",
-   "pin": false,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "강원연구개발특구 본부, 춘천·원주·강릉 연구와 기업 잇는다",
    "u": "http://www.sisazoom.co.kr/124263",
    "d": "2026-12-10",
@@ -626,6 +628,16 @@
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFA3NzdNOHBiaHpsM3c2cENxVzl6cGRtNk5vMW5CWWVFbVlDaGw2R2tqMG1jVWhpeFVyUkt1c3EtUXF0MTFrSm1r?oc=5",
    "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "“동위원소·비타민·AI 결합해 100% 정확도”… 건국대 연구팀, 구기자 원산지 판별법 개발",
+   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAwWEk3SERmTEdFMGJCTjZDZk14ay1McExNM2p4OGptbDhXclNFaFA0S0ZOTHhrSjVUb2RBVDdYQV93RjNUMVpPaFZydFhfZHluRnBLQUxWdUFiMkhwOUZNOEdnWHRJajZYTDNiYXQ2Yjk?oc=5",
+   "d": "2026-12-10",
+   "via": "스마트경제",
+   "img": "https://www.bing.com/th?id=ONUT.fxepmKFPW9rlgb-Za73K7g&pid=News&w=240&h=160&c=14",
+   "pin": false,
    "src": "rnd",
    "g": "rnd"
   },
@@ -678,18 +690,6 @@
    "g": "rnd"
   },
   {
-   "t": "과기정통부, 내년 1분기 첨단연구장비 기술 로드맵 공개",
-   "u": "https://www.etnews.com/20261210000272",
-   "d": "2026-12-10",
-   "via": "전자신문",
-   "img": "https://img.etnews.com/news/article/2026/12/10/news-p.v1.20261210.62e6ba2140124e86953dfbbf1630a693_P1.png",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE05dGExdkRJTlVDUDFfN1JRdXFYQUZ3Ni12cVVkeGlwOXlOMnFrU2dpc1hqZ3FTdVNZVUptdEltRzFZZzBQaUlVV181RGIyQQ?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "성남산업진흥원, 제3회 성남기업성장포럼 개최…정부 R&D 투자 전략 공유",
    "u": "https://www.bundangnews.co.kr/59487",
    "d": "2026-12-10",
@@ -702,11 +702,45 @@
    "g": "rnd"
   },
   {
-   "t": "성균관대·캘리포니아공대(Caltech) 공동연구팀, 붙이기만 하면 식품 품질 분석하는 '스마트 패치' 개발",
-   "u": "https://www.etnews.com/20261210000276",
+   "t": "[아주대] AI컴퓨터공학부 등 첨단학과 개편…제출 서류, 온라인 업로드로 변경",
+   "u": "https://www.kyosu.net/news/articleView.html?idxno=213586",
+   "d": "2026-12-10",
+   "via": "교수신문",
+   "img": "https://cdn.kyosu.net/news/photo/202612/213586_217112_1414.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBYVmdlMjJGZ2NtT1dpaFg4OEtESVFRMGdvOUhDc2VHNXVTbDdaNHAyX2tTUkU3dVFSSVdpa2x1cnlyVU5jMlIwMFJrVkgtdkpqTkMyeS1LMlc0c3RhdkhJMU9hUjZZLWs?oc=5",
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "아주대 최홍서 대학원 분자과학기술학과 박사(앞쪽)와 김욱 첨단바이오융합대학·대학원 분자과학기술학과 교수. 아주대 제공.",
+   "u": "https://www.etnews.com/tools/image_popup.html?v=bjQ5VkNYY2dLZTZMZFBUbmNzandvWmpGcjBTK1pHYm1CUVRXR0pTMldlYVZkdE5JeGJVUFVVNURJN04rbmhKTVpaWi83c0FOL3NKSTVITFl0VU41R0ZsRnZ1cWJJKzQvTzdlMzEyNnNBZHJvMUVIODk1ZmpqT1pZYlBveDF2djFzYlBNSWs0UW1lYjlYTXh1eit6MGpqT015bWduOERDcmVMeDE2cml4VktBRXJhdHc2WGVrYzJkaFZvYUtJMEZBV24wY2VqbHA5RFlrY0pvZnVkRFR6OU5sVU11aHRtRm42dnpjVWhRUlpYVm9wZnpCWmZ1SkZKSmxveTFBMzNLbGlTQXh2SUJnYjdDQlNsdE1PcDFNYnRwc2xWSW56Q250aGhQZEVUMGxvU3RyNitYMzA1QWpDSDlBRHNWVVpnYURlT1pxMDNXMnZJVTRtNzlCbFhpOHVuN01icDJYdS9JSnprTWhuZnUyQjdPNDNVaDZFWmYrWHo1K1BFVnBoYiswY0QwOHFPaU1XYWg4T1dmSXdFYXdwMmxyQWx1S3duZ0pZTTZaRFlFWUZlRjl3T2tKeWFWS0FJZFNGMXRLUTNPZFJ4QzF2NGxWSkhlMXo2TWpFbmlFeTByTW9FTXJjaDdEU1p1NFNnUFc1SU1yMms2aVNUS0pQYVRLNFQ2ZkJEMnd4UkdsSGtQK1VrTnd2b3VsLzgvSTlLMURublhDMnNuSkVodXRibkFRNWZiNWJoY2pJTWk1MkxRaWxzVXBBNk45TkxTTy9nQzZZb1B4c1hqWXdhMlJBc3JwbnBGbUErTmRRMU1ZSTJYK2Q2QkVtN285aExEZzBNcDhLU3BqWG1VbQ",
    "d": "2026-12-10",
    "via": "전자신문",
-   "img": "https://www.bing.com/th?id=ONUT.UBMJ_N1Hvzb7PiU27Ep77w&pid=News&w=240&h=160&c=14",
+   "img": "https://img.etnews.com/2024/etnews/images/remove.svg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMizwlBVV95cUxOeDZZN05aRHhYY0dXT1dld0xUZ2xSYmRaMkNfNjk2a0hhel91bzlvVmwyZlk0UTZLRkhkcF92M1l6eHl4Q0ZsN0dvX2M0RFhxVllGaWpiZE1iVzJtcm4tVHRlcjNocGd0Y2E2YWxVckxxUjhfWFdHMEpGaFZnTjk2M2dvLW1GSTRxTmxIQm9oem5HU1V1NW4zZ1RCN0JRaGZRWUI5dmYzTmxpVndvMG9tMXRCc2Vma1FSQVFUX09JTkpBT1ZyOWpVRFZEbnlOaEVhMzFqWjRkbUtjOTRoS21WaGJrd2NxbUZJd2RSY3FxZzN2c1RYUmR5VHBGQnZid3lTc1FyVVMzRy1Nc1VEUkRNQjRfN2F4QmNxcFpFVV95SW9WRlNULVd2WHRsZ19iWEt0YVNpZ05yelozckI2UG83V19nMnpJc3RWcVdOREd0VWxXOEJFR2FObDl0TW9CWUVNaVBOREdlV1lkLW12Q1p5Q19VRWFMYmJNV2NsZGlEQkNMRlc2UEh0cWlNWXhDRnFXY1g3ZTlVMEpwQy1mX0hwLTRibVBaZGROdzVjSmFINXJUOUJfQnpzY2xoSTFxb25OcEg2LVVKUk5ER1RQRWRiT0NpMkRScjZITndXaG1FNW4xb0k2bF9ScU14c21jdUh0N2R4Q19NVU5WYzlKSTBOMXd4bXZlck9xSDR4RzlDdld4UmdrVjFxOC1WdUVUbjJ5MjFCaC1MWVhBN3ZEUDBnZjhMQ3B3TUx2TFlqVGRZR0NfSGhLYUxJdk5tVFVKSExsY0x4UkFXWlhDTzBPaWJBWUgzSjJ1SHppSGlBb05zRTZqZlN5WkUyRHY4MFloSklrenp1WUlTTHFPQUdOeUhNZlkxdGNWVzdnVC1teXBEeVVERWJTT2FVU0VNVEcwYUJxT1VoU3RqVzR6bDRRb2RON2k4QnVEV1FSbzVxdFV3LTJET1NreV95b0w2eHZSVC1vYm16RGo1YW1oQXl3ZGxJY1plWTZEd29FNHFPcXl3VjZxS0h2dF9BckljOUlIQkFkUzJKVVRNcHJJN1NFVlNrNUFDRzU0bEstMmM2RHBsNDlPNVZZaTdiQ1pmR0l0R21aaTZnQUVwSmkxOFJFNV8tZUdSZGx2RzRZdDgtOVZKUlNUS2lvYXYwWUlJY1FrQ3gyWnFwNW5DUlpqWUFKbHZvUjAzVDFfOERnSXQ3a3J4dHFLRm5rYmNtUEp4NmNwZTJFV1p3SVBwaThHcEJuNHFoeW9lcE9SRERrTElDekc3Y3YxTVVPM3A4SGNzUU5lbzhOYzQyallBYnJCQUhTSG9rZ2pHa2xZU3JlT1NHd1BZN3BuVEpkbWVEQzN2X0VtNy1vdU1jOWltS2hkSlBzUXhNenhVMWFYWkxWWU1uVDFMaUNKZXdMTHNyLUZmaVl3cmcyWkFlLWdGOFBVb2JIODFXTGN6ME5ZbmJSc25iMTNBRmtFb1RrVWFjcUhHeWtZN1d4SG1TN2pYaWJwdFo3UTZ3cFRLYXRpUHNPSGJkRXBET0NzUEpyWGRwZjRoeDI0bmtiUVlKSHRFcF84UldqeDFXVnJ3UnQwbW9Ga24waGJIUktPLURMZTNrc21qUFpJcUhxNnlOZzFKc0J1b2xZbnEw?oc=5",
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "화순군·조선대 산학협력단, 펩타이드 신약 연구시설 입주협약",
+   "u": "https://gj.newdaily.co.kr/site/data/html/2026/12/09/2026120950444.html",
+   "d": "2026-12-10",
+   "via": "뉴데일리 호남제주",
+   "img": "https://www.bing.com/th?id=ONUT.N40URhIXxt9Zn9livmmdgw&pid=News&w=240&h=160&c=14",
+   "pin": false,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "성균관대·캘리포니아공대(Caltech) 공동연구팀, 붙이기만 하면 식품 품질 분석하는 스마트 패치 개발",
+   "u": "https://www.msn.com/ko-kr/news/other/%EC%84%B1%EA%B7%A0%EA%B4%80%EB%8C%80-%EC%BA%98%EB%A6%AC%ED%8F%AC%EB%8B%88%EC%95%84%EA%B3%B5%EB%8C%80caltech-%EA%B3%B5%EB%8F%99%EC%97%B0%EA%B5%AC%ED%8C%80-%EB%B6%99%EC%9D%B4%EA%B8%B0%EB%A7%8C-%ED%95%98%EB%A9%B4-%EC%8B%9D%ED%92%88-%ED%92%88%EC%A7%88-%EB%B6%84%EC%84%9D%ED%95%98%EB%8A%94-%EC%8A%A4%EB%A7%88%ED%8A%B8-%ED%8C%A8%EC%B9%98-%EA%B0%9C%EB%B0%9C/ar-AA2jewNs",
+   "d": "2026-12-10",
+   "via": "전자신문 on MSN",
+   "img": "https://www.bing.com/th?id=ONUT.gDxCVg7uvA_1o2ugkgvZDg&pid=News&w=240&h=160&c=14",
    "pin": false,
    "src": "rnd",
    "g": "rnd"
@@ -823,42 +857,6 @@
    "via": "한경매거진",
    "img": "https://www.bing.com/th?id=ONUT.H2DF0G5n1TrBR0tilXEN5Q&pid=News&w=240&h=160&c=14",
    "pin": false,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "용인시산업진흥원·단국대 산학협력단, 지역기업 기술사업화 지원 협",
-   "u": "http://www.nbnnews.co.kr/news/articleView.html?idxno=1076491",
-   "d": "2026-12-09",
-   "via": "내외뉴스통신",
-   "img": "https://cdn.nbnnews.co.kr/news/thumbnail/202612/1076491_1135848_4350_v150.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1BS3dhQjVlRC1hcHRXRXlpSlVDVmxfVDJmTElHSkdVZUJGVnU3OWxuNnd6SzZldGFhMUMzLVF5N2hpcF92Tk5Lb0N3dmRMcjB4R05BNlZaYTVpdkI2djh6b3R3OWhxeW9WTTl2MtIBcEFVX3lxTE5BaWpNQ2VPcXlTM3V2NG50R211eEI4ZjNyNUVvSHpTTk1taDZqY3BSbjdnUlZOajgzWnl3Y0NKbnZQMWlIQXdWX1VIdTNhdmhqeWdiamFHdC16dEYya1dDaDg4UFFGaFBPWG5xMThHdHY?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "코이카-LG전자, 산학협력으로 방글라 청년 취업길 넓힌다",
-   "u": "https://www.yna.co.kr/view/RPR20261209003900353",
-   "d": "2026-12-09",
-   "via": "연합뉴스",
-   "img": "https://img2.yna.co.kr/etc/inner/PR/2026/12/09/RPR20261209003900353_01_i_P4.jpg",
-   "pin": false,
-   "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1POVBIVXNUc2JRVWpxVWp2Z3VJRVhMUE5EV0tjM0gxbTVlZTBEcjU4TG1ybVBHX0ZwbFpZS0pndnpqTkpuUUEtR1dvUTB1RzNOekJwSU9FUHd5VEk?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "우송대, 산학협력 현장 인재양성 교류 확대",
-   "u": "https://www.dtnews24.com/news/articleView.html?idxno=818218",
-   "d": "2026-12-09",
-   "via": "디트NEWS24",
-   "img": "https://cdn.dtnews24.com/news/thumbnail/202612/818218_444612_2320_v150.jpg",
-   "pin": false,
-   "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA2RDJPc2hLdUxhZzkyQnU4bG16TnFDZElyWm56TThYek1tSF84bW5EOXlnMGt0R2hLM0tmM2NiRFlmc2NNWDdLQ1VuOVlIRlpkSTFNS2VZMl9ZRGtMNXpYU3hHM3JoNWZNc1A4?oc=5",
    "src": "rnd",
    "g": "rnd"
   }
