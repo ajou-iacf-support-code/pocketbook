@@ -147,6 +147,8 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
 .seg button:focus-visible,.ubar select:focus-visible,.ubar input:focus-visible{outline:3px solid var(--nrd);outline-offset:1px}
 #umap{position:relative;z-index:0;isolation:isolate;height:min(62vh,520px);min-height:340px;border-radius:14px;border:1px solid var(--line);background:var(--paper);overflow:hidden}
 #umap .leaflet-container{font:inherit}
+#umap.dk .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
+#umap .leaflet-tile-pane{filter:saturate(.55)}
 .ulab{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;font:600 11px/1.15 "IBM Plex Sans KR",system-ui,sans-serif;color:#14203a;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;white-space:nowrap}
 .ulab:before{display:none!important}
 .ulab.aj{color:#5a2fa0;font-size:12.5px}
@@ -197,7 +199,7 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
 <body>
 <header>
   <h1 class="brand"><img class="logo" src="logo.png" alt="아주대학교" onerror="this.remove()"><span>연구비 집행 규정 포켓북</span></h1>
-  <p>아주대학교 산학협력단은 연구자의 꿈이 실현되는 연구환경을 지원하기 위해 노력하고 있습니다.<br><span class="sub">(국가연구개발혁신법, 국가연구개발사업 연구개발비 사용기준, 교내규정 등 2026.12.9.기준 수록)</span></p>
+  <p>아주대학교 산학협력단은 연구자의 꿈이 실현되는 연구환경을 지원하기 위해 노력하고 있습니다.<br><span class="sub">(국가연구개발혁신법, 국가연구개발비 사용기준, 교내규정 등 2026.12.9.기준 수록)</span></p>
 </header>
 <main>
 <div id="stat" class="note" role="status" hidden style="margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--hi);color:var(--ink)"></div>
@@ -530,7 +532,7 @@ async function initStat(){
   $('#ureg').insertAdjacentHTML('beforeend',regs.map(r=>`<option>${esc(r)}</option>`).join(''));
   const miss=U.d.schools.filter(s=>!U.geo[s.k]).length;
   $('#ugeo').textContent=miss?(Object.keys(U.geo).length?`위치 근사 ${miss}곳`:'좌표 파일이 없어 시·도 중심에 임시 표시'):'';
-  $('#unote').innerHTML=`출처: ${esc(M.source)}. ${esc(M.note)} 단위는 억원(공시 원자료는 천원)이며, 연도는 실적 기준연도입니다(공시연도 = 실적연도+1). 캠퍼스·분교는 공시 단위 그대로 표시합니다. 지도: © OpenStreetMap contributors © CARTO.`;
+  $('#unote').innerHTML=`출처: ${esc(M.source)}. ${esc(M.note)} 단위는 억원(공시 원자료는 천원)이며, 연도는 실적 기준연도입니다(공시연도 = 실적연도+1). 캠퍼스·분교는 공시 단위 그대로 표시합니다. 지도: © OpenStreetMap contributors.`;
   bindStat();
   try{
     await Promise.all([loadCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'),loadJs('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js')]);
@@ -542,7 +544,8 @@ function pos(s){const g=U.geo[s.k];if(g)return [g[0],g[1]];const c=SIDO[s.reg]||
 function buildMap(){
   const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light';
   const map=U.map=L.map('umap',{zoomSnap:.5,minZoom:6,maxZoom:16,preferCanvas:true,attributionControl:true});
-  L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'light_all'}/{z}/{x}/{y}{r}.png`,{subdomains:'abcd',maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+  if(dark)$('#umap').classList.add('dk');
   map.fitBounds([[33.2,125.6],[38.4,129.5]]);
   const rend=L.canvas({padding:.3,tolerance:8});
   for(const s of U.d.schools){
