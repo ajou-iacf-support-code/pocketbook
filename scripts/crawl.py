@@ -45,7 +45,7 @@ SOURCES = [
     {"key": "nrf", "group": "gov", "name": "한국연구재단",
      # 홍보관 > NRF 뉴스 > 보도자료. 해외·클라우드 서버는 방화벽이 막으므로 학교 PC 러너에서 수집
      "kind": "board", "url": "https://www.nrf.re.kr/page/95?menuNo=95",
-     "link": None, "list_date": True, "strip": r"^\s*\[[^\]]{1,6}\]\s*",
+     "link": None, "list_date": True, "strip": r"^\s*(?:\[[^\]]{1,8}\]|\([^)]{1,8}\)|<[^>]{1,8}>)\s*",   # [보도] (연구성과) 같은 머리말 제거
      "home": "https://www.nrf.re.kr/page/95?menuNo=95",
      # 보도자료 페이지에 못 들어가면 뉴스 검색으로 대신 채움
      "google": '"한국연구재단" when:30d', "bing": '"한국연구재단"'},
@@ -158,6 +158,25 @@ def find_seq(blob):
     return None
 
 
+FILE_EXT = re.compile(r"\.(hwpx?|pdf|docx?|xlsx?|pptx?|zip|jpe?g|png)\s*$", re.I)
+
+
+def is_file_link(a):
+    """첨부파일 링크인지: 글자나 title이 파일 이름으로 끝나거나, 주소가 내려받기용이면 True."""
+    text = (a.get("title") or "") + " " + a.get_text(" ", strip=True)
+    href = (a.get("href") or "") + " " + (a.get("onclick") or "")
+    return bool(FILE_EXT.search(text.strip()) or re.search(r"(file|down|attach|atch)", href, re.I))
+
+
+def tidy_file_title(t):
+    """제목 대신 파일 이름만 얻었을 때: '붙임1. 261209(수) 조간(보도자료) 제목.hwpx' → '제목'."""
+    t = FILE_EXT.sub("", t)
+    t = re.sub(r"^\s*붙임\s*\d*\s*[.)]?\s*", "", t)
+    t = re.sub(r"^\s*\d{6}\s*(\([월화수목금토일]\))?\s*", "", t)
+    t = re.sub(r"^\s*(조간|석간|즉시\s*보도|즉시보도)?\s*(\(보도\s*자료\)|\[보도\s*자료\])?\s*", "", t)
+    return t.strip()
+
+
 def parse_board(src, html, debug):
     soup = BeautifulSoup(html, "html.parser")
     # 페이지 어디든 상세 주소가 통째로 있으면 그것부터 쓴다
@@ -172,7 +191,9 @@ def parse_board(src, html, debug):
     if not anchors:
         anchors = []
         for tr in soup.select("tbody tr") or soup.select("ul li"):
-            a = max(tr.find_all("a"), key=lambda x: len(x.get("title") or x.get_text(strip=True)), default=None)
+            # 첨부파일 내려받기 링크(파일 이름)는 제목 후보에서 뺀다
+            cands = [x for x in tr.find_all("a") if not is_file_link(x)]
+            a = max(cands, key=lambda x: len(x.get("title") or x.get_text(strip=True)), default=None)
             if a is not None and len(a.get("title") or a.get_text(strip=True)) > 6:
                 anchors.append(a)
     items, seen = [], {}
@@ -183,8 +204,11 @@ def parse_board(src, html, debug):
             # 링크 문구가 '상세보기'뿐이면 같은 줄에서 제목처럼 보이는 글자를 찾는다
             cand = row.select_one(".title, .tit, .subject, strong, dt, h3, h4, p")
             title = clean_title(cand.get_text(" ", strip=True)) if cand else ""
+        if FILE_EXT.search(title):
+            title = tidy_file_title(title)
         if src.get("strip"):
-            title = re.sub(src["strip"], "", title).strip()
+            for _ in range(3):   # [보도] (연구성과) 처럼 여러 개 붙은 머리말을 차례로 뗀다
+                title = re.sub(src["strip"], "", title).strip()
         if len(title) < 4 or GENERIC.match(title.replace(" ", "")):
             continue
         rtext = date_text(a, row, src)
