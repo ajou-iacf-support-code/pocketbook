@@ -1,0 +1,34 @@
+name: 대학 좌표 만들기
+on:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: '전부 다시 만들기 (yes 입력 시)'
+        required: false
+        default: 'no'
+permissions:
+  contents: write
+concurrency:
+  group: geocode
+jobs:
+  geo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: 좌표 조회
+        run: |
+          if [ "${{ github.event.inputs.all }}" = "yes" ]; then python scripts/geocode.py --all; else python scripts/geocode.py; fi
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/univ_geo.json
+          git diff --cached --quiet && { echo "변경 없음"; exit 0; }
+          git commit -m "대학 좌표 갱신"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1
