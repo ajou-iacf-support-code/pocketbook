@@ -1,14 +1,15 @@
 {
- "updated": "2026-12-10T13:48+09:00",
+ "updated": "2026-12-10T14:16+09:00",
  "sources": {
   "ajou": {
    "name": "아주대 산학협력단",
    "group": "ajou",
    "home": "https://www.ajou.ac.kr/iacf/info/notice.do",
-   "at": "2026-12-10T13:48+09:00",
-   "ok": false,
-   "count": 0,
-   "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
+   "at": "2026-12-10T14:16+09:00",
+   "ok": true,
+   "count": 30,
+   "note": "",
+   "debug": "<tbody> <tr class=\"b-top-box\"> <td class=\"b-num-box num-notice\"> <span>공지</span> </td> <td> 기타 </td> <td class=\"b-td-left\"> <div class=\"b-title-box\"> <a href=\"?mode=view&amp;articleNo=379902&amp;article.offset=0&amp;articleLimit=20\" title=\"「국가연구개발혁신법」 개정 안내 – 연구부정행위 제재 강화 (2027년 3월 시행 예정) 자세히 보기\"> <span class=\"b-notice\">[공지]</span> 「국가연구개발혁신법」 개정 안내 – 연구부정행위 제재 강화 (2027년 3월 시행 예정) </a> <div class=\"b-etc-box\"> </div> <div class=\"b-m-con\"> <span class=\"b-notice\"> 공지 </span> <span class=\"b-cate\"> 기타 </span> <span class=\"b-writer\">산학지원팀</span> <span class=\"b-date\"> 2027-12-31 </span> <span class=\"hit\">조회수 2906</span> <span class=\"b-file\">첨부파일</span> </div> </div> </td> <td class=\"b-no-right\"> <div class=\"b-common-file-box type01\"> <a class=\"btn-popup-file\" href=\"#a\" title=\"첨부파일 목록 열기\"><span>첨부파일</span></a> <div class=\"b-popup-file-wrap js-popup-file\"> <div class=\"b-popup-file-box ko\"> <h5 cl"
   },
   "nrf": {
    "name": "한국연구재단",
@@ -48,6 +49,276 @@
   }
  },
  "items": [
+  {
+   "t": "「국가연구개발혁신법」 개정 안내 – 연구부정행위 제재 강화 (2027년 3월 시행 예정)",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=379902",
+   "d": "2026-11-24",
+   "pin": true,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=379902&attachNo=337560",
+   "d": "",
+   "pin": true,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=379902&attachNo=337561",
+   "d": "",
+   "pin": true,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "[산학지원팀] 아주대학교 이공계 연구생활장려금 사업운영 가이드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=375295",
+   "d": "2027-12-31",
+   "pin": true,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "[산학재무팀] 부가가치세 대리납부 제도 안내 및 협조 요청",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=370769",
+   "d": "2026-06-23",
+   "pin": true,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=370769&attachNo=328685",
+   "d": "",
+   "pin": true,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=370769&attachNo=328686",
+   "d": "2026-06-18",
+   "pin": true,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "국가연구개발사업 간접비고시비율 안내(고시: 2026.01.22.)",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=361846",
+   "d": "2026-01-23",
+   "pin": true,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=361846&attachNo=319672",
+   "d": "",
+   "pin": true,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "[한국연구재단] 2027년도 기초연구사업 현장 설명회 개최 안내 (발표자료 포함)",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=379450",
+   "d": "2026-11-16",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=379450&attachNo=337046",
+   "d": "2026-11-15",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=379450&attachNo=337047",
+   "d": "2026-11-16",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "[한국연구재단] 2027년도 국가전략연구사업 신규과제 공모계획 설명회 개최 안",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=379405",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "2026년 학생연구자 연구환경 실태조사 실시 안내(11/16~11/27)",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=379401",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "[한국연구재단] 2027년도 과학기술분야 기초연구사업 온라인 설명회 개최 안내(11/11)",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=379004",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "2026회계연도 중앙구매 요구접수 마감 기한 안내",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=378929",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "불용 예정 연구장비 기관 내 활용여부 수요조사 안내",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=378535",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=378535&attachNo=336097",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=378535&attachNo=336098",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=378535&attachNo=336099",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=378535&attachNo=336100",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "2026년 연구시설·장비(3천만원 이상 장비) 활용상태 점검 조사 안내",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=378366",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "[산학지원팀] 한국연구재단 「국내 연구자를 위한 호라이즌 유럽(Horizon Europe) 가이드 북(2026.10.ver) 」 발간 알림",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=378182",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=378182&attachNo=335703",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=378182&attachNo=335704",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "2026년 11월 교외 연구과제 기타소득(학생인건비 포함) 지급 일정 안내",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=377991",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "[안내] 국가연구개발사업 보안등급 분류 가이드라인 안내(과기정통부, 2026.8.20. 시행 개정 반영)",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=377467",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=377467&attachNo=335045",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "[한국연구재단] 한국연구재단 50주년 기념 역사기록물 수집 안내",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=377220",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
+  {
+   "t": "첨부파일다운로드",
+   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=download&articleNo=377220&attachNo=334822",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "ajou",
+   "g": "ajou"
+  },
   {
    "t": "한국연구재단, 정책자문위원 4명 신규 위촉…11명에서 15명으로",
    "u": "https://news.unn.net/news/articleView.html?idxno=602206",
