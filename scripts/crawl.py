@@ -10,8 +10,8 @@ GitHub Actions가 하루 3번 실행합니다. 각 사이트에서 '제목·날�
 
 실행 방법
   python scripts/crawl.py              모든 출처
-  python scripts/crawl.py --skip ajou  아주대만 빼고(GitHub 서버용)
-  python scripts/crawl.py --only ajou  아주대만(학교 안 PC 러너용)
+  python scripts/crawl.py --skip ajou,nrf  아주대·연구재단 빼고(GitHub 서버용)
+  python scripts/crawl.py --only ajou,nrf  아주대·연구재단만(학교 안 PC 러너용: 두 사이트 모두 해외 서버 접속을 막음)
 """
 import json, re, sys, time, datetime as dt
 from pathlib import Path
@@ -43,8 +43,12 @@ SOURCES = [
      "link": r"mode=view.*articleNo=\d+", "list_date": False, "pin_word": "공지",
      "home": "https://www.ajou.ac.kr/iacf/info/notice.do"},
     {"key": "nrf", "group": "gov", "name": "한국연구재단",
-     "kind": "news", "google": '"한국연구재단" when:30d', "bing": '"한국연구재단"',
-     "home": "https://www.nrf.re.kr"},
+     # 홍보관 > NRF 뉴스 > 보도자료. 해외·클라우드 서버는 방화벽이 막으므로 학교 PC 러너에서 수집
+     "kind": "board", "url": "https://www.nrf.re.kr/page/95?menuNo=95",
+     "link": None, "list_date": True, "strip": r"^\s*\[[^\]]{1,6}\]\s*",
+     "home": "https://www.nrf.re.kr/page/95?menuNo=95",
+     # 보도자료 페이지에 못 들어가면 뉴스 검색으로 대신 채움
+     "google": '"한국연구재단" when:30d', "bing": '"한국연구재단"'},
     {"key": "msit", "group": "gov", "name": "과기정통부",
      "kind": "board", "url": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
      "link": r"nttSeqNo=\d+", "list_date": True,
@@ -55,15 +59,40 @@ SOURCES = [
      "view": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq={seq}&lev=0&m=020402&s=moe",
      "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe"},
     {"key": "rnd", "group": "rnd", "name": "R&D 뉴스",
-     "kind": "news", "google": "산학협력단 대학 when:14d", "bing": "산학협력단",
+     # 여러 주제로 넓게 모은 뒤, 제목·요약에 R&D 관련 낱말이 있는 기사만 남긴다(RND_KW, RND_NO)
+     "kind": "news", "filter": True, "keep": 40,
+     "queries": [("산학협력단 when:7d", "산학협력단"),
+                 ("국가연구개발 when:7d", "국가연구개발"),
+                 ("R&D 예산 when:7d", "R&D 예산"),
+                 ("대학 연구팀 개발 when:7d", "대학 연구팀 개발"),
+                 ("연구성과 교수 연구진 when:7d", "교수 연구진 연구성과"),
+                 ("기술이전 대학 when:14d", "대학 기술이전"),
+                 ("과학기술 연구개발 정책 when:7d", "과학기술 연구개발 정책")],
      "home": "https://news.google.com/search?q=" + quote("산학협력단") + "&hl=ko&gl=KR&ceid=KR:ko"},
 ]
+
+# R&D 뉴스 거르기: 아래 낱말이 제목이나 요약에 있어야 포함, RND_NO 낱말이 제목에 있으면 제외
+RND_KW = re.compile(r"(연구개발|R\s*[&＆]\s*D|연구비|산학협력|산학연|기술이전|기술사업화|연구성과|연구팀|연구진|연구소|연구원|연구재단|"
+                    r"과학기술|기초연구|원천기술|국책과제|국가과제|연구과제|연구중심|실험실|논문|특허|공동연구|융합연구|"
+                    r"글로컬|RISE|라이즈|BK21|과기정통부|과기부|교육부|대학원생|박사후|포닥|연구자)", re.I)
+RND_NO = re.compile(r"(특징주|주가|증시|코스닥|코스피|목표주가|공모주|상장|분양|아파트|부고|부음|별세|\[인사\]|인사\s*발령|"
+                    r"운세|날씨|로또|맛집|여행|연예|드라마|야구|축구|골프|오늘의)")
+
+
+def rnd_ok(it):
+    """제목에 R&D 낱말이 있거나, 기사 요약에 R&D 낱말이 2가지 이상 나오면 R&D 기사로 본다."""
+    if RND_NO.search(it["t"]):
+        return False
+    if RND_KW.search(it["t"]):
+        return True
+    return len({m.group(0) for m in RND_KW.finditer(it.get("desc", ""))}) >= 2
+
 
 DATE_RE = re.compile(r"(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})")
 LABEL_DATE_RE = re.compile(r"(작성일|등록일|게시일|등록일자|작성일자|게시일자)\s*[:：]?\s*(20\d{2}\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2})")
 NOISE = re.compile(r"\s*(새\s*글|새글|NEW|첨부파일|첨부|파일\s*있음|자세히\s*보기|N)\s*$", re.I)
 GENERIC = re.compile(r"^(첨부\s*파일\s*다운로드|파일\s*다운로드|상세\s*보기|자세히\s*보기|바로\s*가기|더\s*보기|보기|새\s*창(\s*열림)?|링크|게시물\s*보기|첨부파일|다운로드)$")
-SEQ_RES = [re.compile(r"boardSeq\D{0,8}(\d{4,})"),
+SEQ_RES = [re.compile(r"boardSeq\D{0,8}(\d{4,})"), re.compile(r"nts_no\D{0,8}(\d{4,})"),
            re.compile(r"(?:goView|fn_?[Vv]iew|view\w*|detail\w*)\s*\(([^)]*)\)"),
            re.compile(r"data-(?:seq|no|id|board-?seq)\s*=\s*['\"]?(\d{4,})")]
 
@@ -137,9 +166,10 @@ def parse_board(src, html, debug):
             if "boardSeq=" in a["href"]:
                 src = {**src, "link": r"boardSeq=\d+"}
                 break
+    anchors = []
     if src.get("link"):
         anchors = [a for a in soup.find_all("a", href=True) if re.search(src["link"], a["href"])]
-    else:
+    if not anchors:
         anchors = []
         for tr in soup.select("tbody tr") or soup.select("ul li"):
             a = max(tr.find_all("a"), key=lambda x: len(x.get("title") or x.get_text(strip=True)), default=None)
@@ -153,6 +183,8 @@ def parse_board(src, html, debug):
             # 링크 문구가 '상세보기'뿐이면 같은 줄에서 제목처럼 보이는 글자를 찾는다
             cand = row.select_one(".title, .tit, .subject, strong, dt, h3, h4, p")
             title = clean_title(cand.get_text(" ", strip=True)) if cand else ""
+        if src.get("strip"):
+            title = re.sub(src["strip"], "", title).strip()
         if len(title) < 4 or GENERIC.match(title.replace(" ", "")):
             continue
         rtext = date_text(a, row, src)
@@ -163,6 +195,9 @@ def parse_board(src, html, debug):
             m_art = re.search(r"articleNo=(\d+)", url)
             if m_art and "mode=view" in url:
                 url = src["home"] + "?mode=view&articleNo=" + m_art.group(1)
+            m_nts = re.search(r"nts_no=(\d+)", url)
+            if m_nts and src.get("view") and "{seq}" in src["view"] and "nts_no" in src["view"]:
+                url = src["view"].format(seq=m_nts.group(1))
         elif src.get("view"):
             seq = find_seq(str(row) if row else str(a))
             url = src["view"].format(seq=seq) if seq else src["home"]
@@ -170,6 +205,8 @@ def parse_board(src, html, debug):
                 debug.append(re.sub(r"\s+", " ", str(row) if row else str(a))[:600])
         else:
             url = src["home"]
+            if not debug:   # 상세 주소를 못 만든 줄의 HTML을 남겨 두면 나중에 맞춰 고칠 수 있다
+                debug.append(re.sub(r"\s+", " ", str(row) if row else str(a))[:600])
         key = url if url != src["home"] else title
         if key in seen:
             # 같은 글의 링크가 여러 개면 더 긴(제목다운) 쪽을 남긴다
@@ -264,8 +301,9 @@ def parse_google(xml):
         press = (s.text or "").strip() if s is not None else ""
         if press and t.endswith(" - " + press):
             t = t[: -len(" - " + press)]
+        desc = BeautifulSoup(it.findtext("description") or "", "html.parser").get_text(" ", strip=True)
         if t and u.startswith("https://"):
-            out.append({"t": t, "u": u, "d": rss_date(it.findtext("pubDate")), "via": press, "img": ""})
+            out.append({"t": t, "u": u, "d": rss_date(it.findtext("pubDate")), "via": press, "img": "", "desc": desc[:300]})
     return out
 
 
@@ -285,8 +323,9 @@ def parse_bing(xml):
                 press = ch.text.strip()
         if not press and u:
             press = urlparse(u).netloc.replace("www.", "")
+        desc = BeautifulSoup(it.findtext("description") or "", "html.parser").get_text(" ", strip=True)
         if t and u.startswith(("https://", "http://")):
-            out.append({"t": t, "u": u, "d": rss_date(it.findtext("pubDate")), "via": press, "img": img})
+            out.append({"t": t, "u": u, "d": rss_date(it.findtext("pubDate")), "via": press, "img": img, "desc": desc[:300]})
     return out
 
 
@@ -415,16 +454,24 @@ def enrich_images(items, old_items):
 def collect_news(src, old_items=()):
     """구글 뉴스(제목·출처)와 빙 뉴스(썸네일)를 합친다. 같은 기사는 제목으로 묶는다."""
     g, b, notes = [], [], []
-    try:
-        g = parse_google(get(google_rss(src["google"])))
-    except Exception as e:  # noqa: BLE001
-        notes.append(f"구글 뉴스 실패({e})")
-    try:
-        b = parse_bing(get(bing_rss(src["bing"])))
-    except Exception as e:  # noqa: BLE001
-        notes.append(f"빙 뉴스 실패({e})")
+    queries = src.get("queries") or [(src["google"], src["bing"])]
+    for gq, bq in queries:
+        try:
+            g += parse_google(get(google_rss(gq)))
+        except Exception as e:  # noqa: BLE001
+            notes.append(f"구글 뉴스 실패({gq}: {e})")
+        try:
+            b += parse_bing(get(bing_rss(bq)))
+        except Exception as e:  # noqa: BLE001
+            notes.append(f"빙 뉴스 실패({bq}: {e})")
+        if len(queries) > 1:
+            time.sleep(0.5)
     if not g and not b:
-        raise RuntimeError(" / ".join(notes) or "뉴스를 찾지 못함")
+        raise RuntimeError(" / ".join(notes[:3]) or "뉴스를 찾지 못함")
+    total = len(g) + len(b)
+    if src.get("filter"):
+        g, b = [i for i in g if rnd_ok(i)], [i for i in b if rnd_ok(i)]
+        notes.append(f"R&D 관련 {len(g) + len(b)}/{total}건 통과")
     merged, idx = [], {}
     for it in g + b:
         k = key_of(it["t"])
@@ -435,12 +482,13 @@ def collect_news(src, old_items=()):
         idx[k] = it
         merged.append(it)
     merged.sort(key=lambda x: x["d"], reverse=True)
-    merged = merged[:KEEP]
+    merged = merged[:src.get("keep", KEEP)]
     for it in merged:
         it["pin"] = False
+        it.pop("desc", None)
     enrich_images(merged, old_items)
     n = sum(1 for i in merged if i["img"])
-    return merged, " / ".join(notes + [f"썸네일 {n}/{len(merged)}건"])
+    return merged, " / ".join(notes[-4:] + [f"썸네일 {n}/{len(merged)}건"])
 
 
 def collect_board(src, old_items):
@@ -517,7 +565,13 @@ def main(argv):
                 items, note = collect_news(src, prev)
                 dbg = ""
             else:
-                items, note, dbg = collect_board(src, prev)
+                try:
+                    items, note, dbg = collect_board(src, prev)
+                except Exception as e:  # noqa: BLE001
+                    if not src.get("google"):
+                        raise
+                    items, note = collect_news(src, [i for i in prev if i.get("via")])
+                    note, dbg = f"게시판 접속 실패({str(e)[:80]}) → 뉴스 검색으로 대신 표시 / {note}", ""
             for i in items:
                 i.update({"src": k, "g": src["group"]})
             result["items"] += items
