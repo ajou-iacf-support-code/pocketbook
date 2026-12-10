@@ -209,7 +209,7 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
 .ulab.aj{color:#5a2fa0;font-size:12.5px}
 .ulab b{font-weight:700}
 .ulegend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--mute);margin:8px 2px 0}
-.ulegend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.ulegend i{display:inline-block;width:12px;height:12px;box-sizing:border-box;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .utiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .utile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .utile small{display:block;font-size:12px;color:var(--mute)}
@@ -365,7 +365,7 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
   <div class="ugrid">
     <div class="umapcol">
       <div id="umap" role="region" aria-label="대학 연구비 지도"></div>
-      <div class="ulegend"><span><i style="background:#1f6fd1"></i>사립</span><span><i style="background:#0b8a74"></i>국공립</span><span><i style="background:#6a3fb0"></i>아주대학교</span><span id="ugeo"></span></div>
+      <div class="ulegend"><span><i style="border:2.5px solid #1f6fd1"></i>사립</span><span><i style="border:2.5px solid #0b8a74"></i>국공립</span><span><i style="border:3px solid #6a3fb0"></i>아주대학교</span><span id="ugeo"></span></div>
     </div>
     <div>
       <div class="utiles" id="utiles"></div>
@@ -606,12 +606,12 @@ const CALC={
   f:()=>fld('c-amt','금액','예: 1,100,000')+sel('c-dir','입력한 금액은',[['sum','합계(부가세 포함)'],['sup','공급가액(부가세 별도)']]),
   r(){const a=num('#c-amt');if(!a)return null;const d=$('#c-dir').value;const sup=d==='sum'?Math.round(a/1.1):a;const v=d==='sum'?a-sup:Math.floor(a*.1);
    return row('공급가액',won(sup))+row('부가가치세(10%)',won(v))+row('합계',won(sup+v),'tot')+`<p class="cn">합계에서 나눌 때는 공급가액을 반올림하고 나머지를 세액으로 봅니다. 세금계산서에 적힌 금액이 우선입니다.</p>`},
-  w:'국가R&D 과제에서는 환급받을 수 있는 부가세를 연구비로 계상할 수 없습니다.',src:'부가가치세법, 국가연구개발비 사용기준 제21조제4항'},
+  w:'국가R&D 과제에서는 환급받을 수 있는 부가세를 연구비로 계상할 수 없습니다.',src:'부가가치세법, 국가연구개발사업 연구개발비 사용기준 제21조제4항'},
  stu:{t:'학생인건비',go:'학생인건비',
   f:()=>sel('c-deg','학위과정',[['b','학사과정'],['m','석사과정 (석박통합 1~4학기)'],['d','박사과정 (석박통합 5학기 이상)']])+sel('c-base','기준',[['aj','교내 계상기준 (100% 기준 단가)'],['gov','사용기준 최저 기준 (정부출연기관)']])+fld('c-rate','참여율(%)','예: 50')+fld('c-mon','개월 수','예: 12'),
   r(){const U={aj:{b:1500000,m:2500000,d:3500000},gov:{b:1300000,m:2200000,d:3000000}};const base=U[$('#c-base').value][$('#c-deg').value];const rate=num('#c-rate'),mon=num('#c-mon')||1;if(!rate)return null;
    const m=base*rate/100;return row('100% 기준 월 단가',won(base))+row(`월 지급액 (${rate}%)`,won(m))+row(`${mon}개월 합계`,won(m*mon),'tot')+(rate>100?'<p class="cn bad">한 학생의 계상률 합은 100%를 넘을 수 없습니다.</p>':'')+'<p class="cn">4대보험 기관부담금은 제외한 금액입니다. 같은 학생의 다른 과제 참여율과 합쳐 100% 이하인지 확인하세요.</p>'},
-  w:'통합관리기관은 과제별로 학생인건비 총액만 계상합니다. 매월 본인 명의 계좌로만 지급하고, 회수는 절대 금지입니다.',src:'아주대 학생연구자 지원규정 제13조, 국가연구개발비 사용기준(학생인건비 계상기준)'},
+  w:'통합관리기관은 과제별로 학생인건비 총액만 계상합니다. 매월 본인 명의 계좌로만 지급하고, 회수는 절대 금지입니다.',src:'아주대 학생연구자 지원규정 제13조, 국가연구개발사업 연구개발비 사용기준(학생인건비 계상기준)'},
  trv:{t:'국내 출장 여비',go:'출장',
   f:()=>sel('c-area','숙박 지역',[['100000','서울특별시'],['80000','광역시'],['70000','그 밖의 지역']])+fld('c-days','출장 일수(일)','예: 2')+fld('c-nights','숙박(박)','예: 1')+sel('c-car','이동 수단',[['n','대중교통·자가 등'],['y','공무용 차량 이용 (일비 1/2)']])+fld('c-meal','제공받은 식사 수','0'),
   r(){const days=num('#c-days');if(!days)return null;const nights=num('#c-nights'),cap=Number($('#c-area').value),half=$('#c-car').value==='y';const meals=num('#c-meal');
@@ -628,7 +628,7 @@ const CALC={
    if($('#c-ty').value==='nrd'&&$('#c-who').value==='in')msg.push('<p class="cn bad">국가R&D에서 참여연구자만 참석한 회의는 회의비로 식비를 계상할 수 없습니다(연구혁신비로는 가능).</p>');
    if($('#c-ty').value==='nrd'&&a<=100000)msg.push('<p class="cn">10만원 이하는 목적·일시·장소·내용·참석자 명단을 적은 자료로 회의록을 대신할 수 있습니다(국가R&D).</p>');
    return h+msg.join('')},
-  w:'교내: 카드 결제, 회의록 첨부, 23시 이전, 주류 포함 영수증 불인정.',src:'교외연구비 관리기준 별표1 회의비, 국가연구개발비 사용기준 제25조제4·5항'},
+  w:'교내: 카드 결제, 회의록 첨부, 23시 이전, 주류 포함 영수증 불인정.',src:'교외연구비 관리기준 별표1 회의비, 국가연구개발사업 연구개발비 사용기준 제25조제4·5항'},
  eq:{t:'연구시설·장비 심의 기준',go:'장비',
   f:()=>fld('c-amt','구입 금액(부가세·부대비용 포함)','예: 45,000,000')+sel('c-ty','재원',[['nrd','국가R&D'],['etc','산업체·지자체 등']])+sel('c-plan','연구계획서 반영',[['y','반영됨'],['n','계획에 없음']]),
   r(){const a=num('#c-amt');if(!a)return null;const nrd=$('#c-ty').value==='nrd',plan=$('#c-plan').value==='y';const L=[];
@@ -639,7 +639,7 @@ const CALC={
    if(nrd&&a>=1000000000)L.push(['사전기획보고서','10억원 이상은 사전기획보고서 작성 대상입니다.']);
    L.push(['검수 기한','일반 과제는 종료일 2개월 전까지 구입·설치·검수를 마쳐야 계상할 수 있습니다.']);
    return row('구입 금액',won(a),'tot')+`<ol class="steps">${L.map(x=>`<li><b>${x[0]}</b> ${x[1]}</li>`).join('')}</ol>`},
-  w:'금액 기준은 부가세와 부대비용을 포함한 금액입니다.',src:'국가연구개발비 사용기준 제23조, 국가연구개발시설·장비의 관리 등에 관한 표준지침, 교외연구비 관리기준 제4조제5~7항'}
+  w:'금액 기준은 부가세와 부대비용을 포함한 금액입니다.',src:'국가연구개발사업 연구개발비 사용기준 제23조, 국가연구개발시설·장비의 관리 등에 관한 표준지침, 교외연구비 관리기준 제4조제5~7항'}
 };
 let CK='tax';
 function calcTabs(){$('#ctabs').innerHTML=Object.entries(CALC).map(([k,c])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${k===CK}">${c.t}</button>`).join('')}
@@ -716,7 +716,7 @@ function buildMap(){
   map.fitBounds([[33.2,125.6],[38.4,129.5]]);
   const rend=L.canvas({padding:.3,tolerance:8});
   for(const s of U.d.schools){
-    const m=L.circleMarker(pos(s),{renderer:rend,radius:4,color:'#fff',weight:1,fillColor:color(s),fillOpacity:.72});
+    const m=L.circleMarker(pos(s),{renderer:rend,radius:4,color:color(s),weight:2.5,opacity:.9,fill:true,fillColor:color(s),fillOpacity:0});
     m.bindTooltip('',{permanent:true,direction:'right',offset:[6,0],className:'ulab'+(s.k===AJ?' aj':''),interactive:false});
     m.on('click',()=>pickU(s.k,false));
     m.addTo(map);U.mk[s.k]=m;
@@ -732,7 +732,7 @@ function drawStat(){
     for(const s of U.d.schools){const m=U.mk[s.k];const v=val(s);
       if(!on.has(s.k)||v==null){m.setStyle({opacity:0,fillOpacity:0});m._hid=true;continue}
       m._hid=false;const r=3+(per?20:26)*Math.sqrt(Math.max(v,0)/max);
-      m.setRadius(r);m.setStyle({opacity:1,fillOpacity:s.k===U.sel?.92:.7,color:s.k===U.sel?'#14203a':'#fff',weight:s.k===U.sel?2.5:1,fillColor:color(s)});
+      const sel=s.k===U.sel,aj=s.k===AJ;m.setRadius(r);m.setStyle({opacity:sel||aj?1:.85,color:color(s),weight:sel?4.5:aj?3.5:2.5,fillColor:color(s),fillOpacity:sel?.15:0}); // 채우지 않고 굵은 선으로만(선택한 대학만 옅게 채움)
       if(s.k===AJ||s.k===U.sel)m.bringToFront();
       m.setTooltipContent(`${esc(short(s.n))} <b>${fmt(v)}</b>`);}
     labels();
