@@ -21,24 +21,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: 라이브러리 설치
         run: pip install requests beautifulsoup4
       - name: 소식 수집
-        # 학교 PC 러너(crawl-ajou.yml)를 쓰게 되면 아래 줄 끝에 --skip ajou 를 붙이세요.
+        # 아주대 공지는 학교 PC 러너(crawl-ajou.yml)가 수집하므로 여기서는 건너뜁니다.
         run: python scripts/crawl.py --skip ajou
       - name: 바뀐 내용 저장
         run: |
           git config user.name "pocketbook-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add news.json
-          if git diff --cached --quiet; then
-            echo "새 소식 없음"
-          else
+          commit_push() {
+            git add news.json
+            if git diff --cached --quiet; then echo "새 소식 없음"; return 0; fi
             git commit -m "소식 자동 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
-            git pull --rebase
             git push
-          fi
+          }
+          commit_push && exit 0
+          echo "다른 수집이 먼저 저장해 최신 상태로 다시 시도합니다"
+          git fetch origin main
+          git reset --hard origin/main
+          python scripts/crawl.py --skip ajou
+          commit_push
