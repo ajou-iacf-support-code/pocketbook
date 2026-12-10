@@ -45,7 +45,9 @@ SOURCES = [
     {"key": "nrf", "group": "gov", "name": "한국연구재단",
      # 홍보관 > NRF 뉴스 > 보도자료. 해외·클라우드 서버는 방화벽이 막으므로 학교 PC 러너에서 수집
      "kind": "board", "url": "https://www.nrf.re.kr/page/95?menuNo=95",
-     "link": None, "list_date": True, "strip": r"^\s*(?:\[[^\]]{1,8}\]|\([^)]{1,8}\)|<[^>]{1,8}>)\s*",   # [보도] (연구성과) 같은 머리말 제거
+     "link": None, "list_date": True,
+     "view": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo={seq}",   # 목록의 data-post_no 값으로 상세 주소를 만든다
+     "strip": r"^\s*(?:\[[^\]]{1,8}\]|\([^)]{1,8}\)|<[^>]{1,8}>)\s*",   # [보도] (연구성과) 같은 머리말 제거
      "home": "https://www.nrf.re.kr/page/95?menuNo=95",
      # 보도자료 페이지에 못 들어가면 뉴스 검색으로 대신 채움
      "google": '"한국연구재단" when:30d', "bing": '"한국연구재단"'},
@@ -92,7 +94,7 @@ DATE_RE = re.compile(r"(20\d{2})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})
 LABEL_DATE_RE = re.compile(r"(작성일|등록일|게시일|등록일자|작성일자|게시일자)\s*[:：]?\s*(20\d{2}\s*[.\-/]\s*\d{1,2}\s*[.\-/]\s*\d{1,2})")
 NOISE = re.compile(r"\s*(새\s*글|새글|NEW|첨부파일|첨부|파일\s*있음|자세히\s*보기|N)\s*$", re.I)
 GENERIC = re.compile(r"^(첨부\s*파일\s*다운로드|파일\s*다운로드|상세\s*보기|자세히\s*보기|바로\s*가기|더\s*보기|보기|새\s*창(\s*열림)?|링크|게시물\s*보기|첨부파일|다운로드)$")
-SEQ_RES = [re.compile(r"boardSeq\D{0,8}(\d{4,})"), re.compile(r"nts_no\D{0,8}(\d{4,})"),
+SEQ_RES = [re.compile(r"data-post_?no\s*=\s*['\"]?(\d{4,})"), re.compile(r"boardSeq\D{0,8}(\d{4,})"), re.compile(r"nts_no\D{0,8}(\d{4,})"),
            re.compile(r"(?:goView|fn_?[Vv]iew|view\w*|detail\w*)\s*\(([^)]*)\)"),
            re.compile(r"data-(?:seq|no|id|board-?seq)\s*=\s*['\"]?(\d{4,})")]
 
