@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-10T19:08+09:00",
+ "updated": "2026-12-10T23:44+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-10T19:08+09:00",
+   "at": "2026-12-10T23:44+09:00",
    "ok": true,
    "count": 6,
    "note": ""
@@ -14,17 +14,17 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-10T19:08+09:00",
+   "at": "2026-12-10T23:44+09:00",
    "ok": true,
    "count": 10,
    "note": "",
-   "debug": "<main id=\"skiphome\" tabindex=\"-1\"> <!-- <form name=\"actionForm\" id=\"search-form\" method=\"post\" action=\"/bbs/list.do\" enctype=\"multipart/form-data\"> --> <form action=\"/bbs/list.do\" enctype=\"multipart/form-data\" id=\"search-form\" method=\"get\" name=\"actionForm\"> <input name=\"sCode\" type=\"hidden\" value=\"user\"/> <input name=\"mId\" type=\"hidden\" value=\"307\"/> <input name=\"mPid\" type=\"hidden\" value=\"208\"/> <input name=\"pageIndex\" type=\"hidden\"/> <input id=\"bbsSeqNo\" name=\"bbsSeqNo\" type=\"hidden\" value=\"94\"/> <input id=\"nttSeqNo\" name=\"nttSeqNo\" type=\"hidden\" value=\"\"/> <!-- 검색영역 s --> <div class=\"board_head\"> <div class=\"board_search\"> <div aria-label=\"게시글 수\" class=\"bd_total\">총 <span class=\"navy\"> 17,827</span>건</div> <div class=\"form\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --> <!-- (2025-08 품질개선) 검색영역 label 추가 (end) --> <span class=\"input_select\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --"
+   "debug": "<main id=\"skiphome\" tabindex=\"-1\"> <!-- <form name=\"actionForm\" id=\"search-form\" method=\"post\" action=\"/bbs/list.do\" enctype=\"multipart/form-data\"> --> <form action=\"/bbs/list.do\" enctype=\"multipart/form-data\" id=\"search-form\" method=\"get\" name=\"actionForm\"> <input name=\"sCode\" type=\"hidden\" value=\"user\"/> <input name=\"mId\" type=\"hidden\" value=\"307\"/> <input name=\"mPid\" type=\"hidden\" value=\"208\"/> <input name=\"pageIndex\" type=\"hidden\"/> <input id=\"bbsSeqNo\" name=\"bbsSeqNo\" type=\"hidden\" value=\"94\"/> <input id=\"nttSeqNo\" name=\"nttSeqNo\" type=\"hidden\" value=\"\"/> <!-- 검색영역 s --> <div class=\"board_head\"> <div class=\"board_search\"> <div aria-label=\"게시글 수\" class=\"bd_total\">총 <span class=\"navy\"> 17,829</span>건</div> <div class=\"form\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --> <!-- (2025-08 품질개선) 검색영역 label 추가 (end) --> <span class=\"input_select\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --"
   },
   "moe": {
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-10T19:08+09:00",
+   "at": "2026-12-10T23:44+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -33,7 +33,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-10T19:08+09:00",
+   "at": "2026-12-10T23:44+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -42,10 +42,10 @@
    "name": "R&D 뉴스",
    "group": "rnd",
    "home": "https://news.google.com/search?q=%EC%82%B0%ED%95%99%ED%98%91%EB%A0%A5%EB%8B%A8&hl=ko&gl=KR&ceid=KR:ko",
-   "at": "2026-12-10T19:08+09:00",
+   "at": "2026-12-10T23:44+09:00",
    "ok": true,
    "count": 40,
-   "note": "R&D 관련 324/462건 통과 / 썸네일 38/40건"
+   "note": "R&D 관련 309/449건 통과 / 썸네일 39/40건"
   }
  },
  "items": [
@@ -54,6 +54,9 @@
    "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025217&ancmPrg=",
    "d": "2026-12-08",
    "pin": false,
+   "via": "과학기술정보통신부 > 한국산업기술기획평가원",
+   "start": "2026-12-08",
+   "end": "2026-12-16",
    "seen": "2026-12-10",
    "src": "iris",
    "g": "iris"
@@ -63,6 +66,9 @@
    "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025097&ancmPrg=",
    "d": "2026-12-07",
    "pin": false,
+   "via": "농촌진흥청 > 농촌진흥청",
+   "start": "2026-12-07",
+   "end": "2027-01-05",
    "seen": "2026-12-10",
    "src": "iris",
    "g": "iris"
@@ -72,6 +78,9 @@
    "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024837&ancmPrg=",
    "d": "2026-12-04",
    "pin": false,
+   "via": "과학기술정보통신부 > 한국연구재단",
+   "start": "2026-12-04",
+   "end": "2026-12-28",
    "seen": "2026-12-10",
    "src": "iris",
    "g": "iris"
@@ -81,6 +90,9 @@
    "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024937&ancmPrg=",
    "d": "2026-11-26",
    "pin": false,
+   "via": "기후에너지환경부 > 한국에너지기술평가원",
+   "start": "2026-12-03",
+   "end": "2027-02-02",
    "seen": "2026-12-10",
    "src": "iris",
    "g": "iris"
@@ -90,6 +102,9 @@
    "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024777&ancmPrg=",
    "d": "2026-11-09",
    "pin": false,
+   "via": "과학기술정보통신부 > 한국연구재단",
+   "start": "2026-11-26",
+   "end": "2026-12-11",
    "seen": "2026-12-10",
    "src": "iris",
    "g": "iris"
@@ -99,16 +114,29 @@
    "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=017852&ancmPrg=",
    "d": "2026-07-28",
    "pin": false,
+   "via": "과학기술정보통신부 > 한국과학기술기획평가원",
+   "start": "2026-03-01",
+   "end": "2027-12-31",
    "seen": "2026-12-10",
    "src": "iris",
    "g": "iris"
   },
   {
-   "t": "배경훈 부총리, 출연연구기관장들과 소통의 시간 가져",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188074",
-   "d": "",
+   "t": "과기정통부, LG 계열사* 대상 침해사고 조사 착수 * LG CNS, LG에너지솔루션, LG전자",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188086",
+   "d": "2026-12-10",
    "pin": false,
    "seen": "2026-12-10",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
+   "t": "배경훈 부총리, 출연연구기관장들과 소통의 시간 가져",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188074",
+   "d": "2026-12-10",
+   "pin": false,
+   "seen": "2026-12-10",
+   "est": true,
    "src": "msit",
    "g": "gov"
   },
@@ -171,8 +199,8 @@
    "g": "gov"
   },
   {
-   "t": "국립과천과학관, ‘2026년 수도권과학관 교류회’ 성료",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188081",
+   "t": "2026년 제23회 국제중등과학올림피아드 한국대표단 6명 전원 금메달 획득",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188084",
    "d": "2026-12-10",
    "pin": false,
    "seen": "2026-12-10",
@@ -180,20 +208,11 @@
    "g": "gov"
   },
   {
-   "t": "부처 역량 하나로 모아 ‘창업의 벽’ 허문다 국무총리 주재 「국가창업시대 전략위원회」 가동",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188073",
-   "d": "2026-12-09",
-   "pin": false,
-   "seen": "2026-12-09",
-   "src": "msit",
-   "g": "gov"
-  },
-  {
-   "t": "(보도참고) 딥테크 창업을 통해 7대 SEED를 대한민국의 미래 성장동력으로 키운다",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188072",
+   "t": "국립과천과학관, ‘2026년 수도권과학관 교류회’ 성료",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188081",
    "d": "2026-12-10",
    "pin": false,
-   "seen": "2026-12-09",
+   "seen": "2026-12-10",
    "src": "msit",
    "g": "gov"
   },
@@ -445,6 +464,18 @@
    "g": "rnd"
   },
   {
+   "t": "말 많던 신임 ‘JB지산학협력단장’에 국주영은 전 전북도의장",
+   "u": "https://www.jjan.kr/article/20261210500353",
+   "d": "2026-12-10",
+   "via": "전북일보 인터넷신문",
+   "img": "https://cdn.jjan.kr/data2/content/image/2026/12/10/.cache/512/20261210500309.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5xRklGOEtSdHZnY3lBNFFkalFmVjJIVW5xYzBLdFlSSGxMYnpYMEJWeFBhaHQ3cEc0UVRrdW9EN1hDRV9ZalVNOHNZcW40UUV3Sk1SU9IBWEFVX3lxTE9lQk11QWpGa3JuZ2MxYVlzTWEzX3J5eGVnc0J1MFZrTUhCVDNxbDh3RUhDNHlqTUd2QUplbnlCdEhiWDVTazBkdGVMbThIdE0tREdURk5zOEs?oc=5",
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "중원대 산학협력단, 지역 식품기업 수출 실무교육",
    "u": "https://m.joongdo.co.kr/view.php?key=20261210010003508",
    "d": "2026-12-10",
@@ -453,6 +484,18 @@
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1HQTAzNkdlZkQ4VlZTdGRtWkVYVmY3R1dlVU9PTVFGMmFvZTZ1SEo2MWlVWlk1TVExeTFkR3UyWHNvaTgzc2JBRGVnNXV4RkFCWDl2Vll6UnkxUjNBUTY5eGJ3bWo?oc=5",
    "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "국립한국해양대 산학협력단, 한국해양환경감시협의회와 업무협약 체결",
+   "u": "https://gyeongnampost.com/post/0mgvMQ81",
+   "d": "2026-12-10",
+   "via": "경남포스트",
+   "img": "https://storage.googleapis.com/pressdata-media/gyeongnampost/1796897273513-rcqkse-x.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBFR3VtZklCcUtYYl9JYzNRUElPR0N6dXNPeFB3Q25yRVNWb1R5OEFKd2lUdGNHV0lLUHdKd0J2TzhaUzg5MERwdzN1U1pXZklI?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -481,6 +524,18 @@
    "g": "rnd"
   },
   {
+   "t": "[공식] RBW, 명지전문대학과 K-POP·AI 융합 산학협력",
+   "u": "https://www.starnewskorea.com/music/2026/12/10/2026121011151852907",
+   "d": "2026-12-10",
+   "via": "스타뉴스",
+   "img": "https://image.starnewskorea.com/i/og169/21/2026/12/2026121011151852907_1.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9UcWFxSjJNSV9Ra0xaYTdRQS1jNXFIeUV2UGpIWkdCd1lTdjJGNmZ2WEszZW5XUjQyWGdCWHFCOTdocGZXczhXc2hTOVF3Um0ySXdCLTladG5PWTJmbm0yZGNCcFdQMVZ3eFJ5QXA5MnhMME9K?oc=5",
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "공항·항만을 6G 시험무대로… 인천, 국가 연구개발 연계 제안",
    "u": "https://www.theicn.co.kr/news/articleView.html?idxno=12201",
    "d": "2026-12-10",
@@ -488,18 +543,6 @@
    "img": "https://cdn.theicn.co.kr/news/thumbnail/202612/12201_16447_535_v150.jpg",
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5xMXdZaVM3NFR5VU9fVnBEbEhsQ0lfZDFZS0FRcTFiMWVYdmxLZmdJYW5DazVpSy1FQ2dkWTVzRWVidUNGTWt2Nl9PUmFCNWs5MVFiTTdtLWZjc1JoRHVUSzZyeks3by1WeXc?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "과기정통부, 내년 1분기 첨단연구장비 기술 로드맵 공개",
-   "u": "https://www.etnews.com/20261210000272",
-   "d": "2026-12-10",
-   "via": "전자신문",
-   "img": "https://img.etnews.com/news/article/2026/12/10/news-p.v1.20261210.62e6ba2140124e86953dfbbf1630a693_P1.png",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE05dGExdkRJTlVDUDFfN1JRdXFYQUZ3Ni12cVVkeGlwOXlOMnFrU2dpc1hqZ3FTdVNZVUptdEltRzFZZzBQaUlVV181RGIyQQ?oc=5",
    "imgtry": true,
    "src": "rnd",
    "g": "rnd"
@@ -635,25 +678,13 @@
    "g": "rnd"
   },
   {
-   "t": "주민 아이디어로 동네 문제 푼다…390건 중 뽑힌 R&D 대상은",
-   "u": "http://www.kmkj.kr/news/articleViewAmp.html?idxno=148432",
+   "t": "과기정통부, 내년 1분기 첨단연구장비 기술 로드맵 공개",
+   "u": "https://www.etnews.com/20261210000272",
    "d": "2026-12-10",
-   "via": "국민기자뉴스",
-   "img": "",
+   "via": "전자신문",
+   "img": "https://img.etnews.com/news/article/2026/12/10/news-p.v1.20261210.62e6ba2140124e86953dfbbf1630a693_P1.png",
    "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9wd3RHYTRQRXhYZkIxcnNWenBjaklMSDNHOWROVXlwdnBHWC05dDRMM1IxeEM1Yk5nQ3FITmdYX3NhZl8xbU5RMTJsZjJmVXc5NkdJNVp6T0RMNFduQkZydkVVVmJmZzDSAWdBVV95cUxPcHd0R2E0UEV4WGZCMXJzVnpwY2pJTEgzRzlkTlV5cHZwR1gtOXQ0TDNSMXhDNWJOZ0NxSE5nWF9zYWZfMW1OUTEybGYyZlV3OTZHSTVaek9ETDRXbkJGcnZFVVZiZmcw?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "성남산업진흥원, 2027년 정부 R&D 투자방향 포럼 개최…기업 성장전략 공유",
-   "u": "https://www.gukjenews.com/news/articleView.html?idxno=3778464",
-   "d": "2026-12-10",
-   "via": "국제뉴스",
-   "img": "https://cdn.gukjenews.com/news/photo/202612/3778464_3965028_035.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMibkFVX3lxTE55RWwxeUtody1faVp2bG0ydDhOZDhhZmxJYzZhQ0dBWUpUamwwWlZVRlhfTG9xODNLd1pJTU9aMkJjTDk3RlZibUZwZl9NOGM0dk9jQTJEVklROFk1MVVKSEY4emFZUVRIa29sTm1R?oc=5",
+   "orig": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE05dGExdkRJTlVDUDFfN1JRdXFYQUZ3Ni12cVVkeGlwOXlOMnFrU2dpc1hqZ3FTdVNZVUptdEltRzFZZzBQaUlVV181RGIyQQ?oc=5",
    "imgtry": true,
    "src": "rnd",
    "g": "rnd"
@@ -671,31 +702,11 @@
    "g": "rnd"
   },
   {
-   "t": "화순군·조선대 산학협력단, 펩타이드 신약 연구시설 입주협약",
-   "u": "https://gj.newdaily.co.kr/site/data/html/2026/12/09/2026120950444.html",
+   "t": "성균관대·캘리포니아공대(Caltech) 공동연구팀, 붙이기만 하면 식품 품질 분석하는 '스마트 패치' 개발",
+   "u": "https://www.etnews.com/20261210000276",
    "d": "2026-12-10",
-   "via": "뉴데일리 호남제주",
-   "img": "https://www.bing.com/th?id=ONUT.N40URhIXxt9Zn9livmmdgw&pid=News&w=240&h=160&c=14",
-   "pin": false,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "가천대 휴먼보건과학융합연구소, 건강수명 주제로 제3회 국제콘퍼런스",
-   "u": "https://www.msn.com/ko-kr/news/other/%EA%B0%80%EC%B2%9C%EB%8C%80-%ED%9C%B4%EB%A8%BC%EB%B3%B4%EA%B1%B4%EA%B3%BC%ED%95%99%EC%9C%B5%ED%95%A9%EC%97%B0%EA%B5%AC%EC%86%8C-%EA%B1%B4%EA%B0%95%EC%88%98%EB%AA%85-%EC%A3%BC%EC%A0%9C%EB%A1%9C-%EC%A0%9C3%ED%9A%8C-%EA%B5%AD%EC%A0%9C%EC%BD%98%ED%8D%BC%EB%9F%B0%EC%8A%A4/ar-AA2jfapf",
-   "d": "2026-12-10",
-   "via": "국민일보 on MSN",
-   "img": "https://www.bing.com/th?id=ONUT._1FGh7Lm6_m_r9Jz4y0yBQ&pid=News&w=240&h=160&c=14",
-   "pin": false,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "성균관대·캘리포니아공대(Caltech) 공동연구팀, 붙이기만 하면 식품 품질 분석하는 스마트 패치 개발",
-   "u": "https://www.msn.com/ko-kr/news/other/%EC%84%B1%EA%B7%A0%EA%B4%80%EB%8C%80-%EC%BA%98%EB%A6%AC%ED%8F%AC%EB%8B%88%EC%95%84%EA%B3%B5%EB%8C%80caltech-%EA%B3%B5%EB%8F%99%EC%97%B0%EA%B5%AC%ED%8C%80-%EB%B6%99%EC%9D%B4%EA%B8%B0%EB%A7%8C-%ED%95%98%EB%A9%B4-%EC%8B%9D%ED%92%88-%ED%92%88%EC%A7%88-%EB%B6%84%EC%84%9D%ED%95%98%EB%8A%94-%EC%8A%A4%EB%A7%88%ED%8A%B8-%ED%8C%A8%EC%B9%98-%EA%B0%9C%EB%B0%9C/ar-AA2jewNs",
-   "d": "2026-12-10",
-   "via": "전자신문 on MSN",
-   "img": "https://www.bing.com/th?id=ONUT.gDxCVg7uvA_1o2ugkgvZDg&pid=News&w=240&h=160&c=14",
+   "via": "전자신문",
+   "img": "https://www.bing.com/th?id=ONUT.UBMJ_N1Hvzb7PiU27Ep77w&pid=News&w=240&h=160&c=14",
    "pin": false,
    "src": "rnd",
    "g": "rnd"
@@ -718,16 +729,6 @@
    "img": "https://cdn.kyosu.net/news/photo/202612/213609_217167_2459.png",
    "pin": false,
    "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "AI 활용 과학문제 해결 겨루는 'ASK 2027' 참가팀 모집",
-   "u": "https://www.aitimes.com/news/articleView.html?idxno=218306",
-   "d": "2026-12-10",
-   "via": "AI타임스",
-   "img": "https://www.bing.com/th?id=ONUT.-w76HOQOOXpk3WFGsHyBoA&pid=News&w=240&h=160&c=14",
-   "pin": false,
    "src": "rnd",
    "g": "rnd"
   },
@@ -832,8 +833,32 @@
    "via": "내외뉴스통신",
    "img": "https://cdn.nbnnews.co.kr/news/thumbnail/202612/1076491_1135848_4350_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1BS3dhQjVlRC1hcHRXRXlpSlVDVmxfVDJmTElHSkdVZUJGVnU3OWxuNnd6SzZldGFhMUMzLVF5N2hpcF92Tk5Lb0N3dmRMcjB4R05BNlZaYTVpdkI2djh6b3R3OWhxeW9WTTl2MtIBcEFVX3lxTE5BaWpNQ2VPcXlTM3V2NG50R211eEI4ZjNyNUVvSHpTTk1taDZqY3BSbjdnUlZOajgzWnl3Y0NKbnZQMWlIQXdWX1VIdTNhdmhqeWdiamFHdC16dEYya1dDaDg4UFFGaFBPWG5xMThHdHY?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "코이카-LG전자, 산학협력으로 방글라 청년 취업길 넓힌다",
+   "u": "https://www.yna.co.kr/view/RPR20261209003900353",
+   "d": "2026-12-09",
+   "via": "연합뉴스",
+   "img": "https://img2.yna.co.kr/etc/inner/PR/2026/12/09/RPR20261209003900353_01_i_P4.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1POVBIVXNUc2JRVWpxVWp2Z3VJRVhMUE5EV0tjM0gxbTVlZTBEcjU4TG1ybVBHX0ZwbFpZS0pndnpqTkpuUUEtR1dvUTB1RzNOekJwSU9FUHd5VEk?oc=5",
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "우송대, 산학협력 현장 인재양성 교류 확대",
+   "u": "https://www.dtnews24.com/news/articleView.html?idxno=818218",
+   "d": "2026-12-09",
+   "via": "디트NEWS24",
+   "img": "https://cdn.dtnews24.com/news/thumbnail/202612/818218_444612_2320_v150.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA2RDJPc2hLdUxhZzkyQnU4bG16TnFDZElyWm56TThYek1tSF84bW5EOXlnMGt0R2hLM0tmM2NiRFlmc2NNWDdLQ1VuOVlIRlpkSTFNS2VZMl9ZRGtMNXpYU3hHM3JoNWZNc1A4?oc=5",
    "src": "rnd",
    "g": "rnd"
   }
