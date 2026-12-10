@@ -1,6 +1,7 @@
 # (선택) 아주대 산단 공지사항 수집 - 학교 안 PC(셀프 호스티드 러너)에서 실행
 # 아주대 홈페이지는 해외 서버(GitHub)의 접속을 막기 때문에, 학교 네트워크의 PC에서 돌려야 합니다.
-# 러너를 설치하기 전에는 이 파일을 올리지 마세요(실행 대기 상태로 쌓입니다). 설치 방법은 README 참고.
+# 학교 PC 보안 정책상 PowerShell 스크립트 실행이 막힐 수 있어 명령 프롬프트(cmd)로 실행합니다.
+# run 안의 명령에는 한글을 쓰지 않습니다(윈도우 명령창 글자 깨짐 방지).
 name: 산단 공지 수집(학교 PC)
 
 on:
@@ -17,41 +18,62 @@ concurrency:
   group: crawl
   cancel-in-progress: false
 
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+
 jobs:
   ajou:
     runs-on: [self-hosted, windows]
     timeout-minutes: 10
     defaults:
       run:
-        shell: powershell
+        shell: cmd
     steps:
       - uses: actions/checkout@v4
         with:
           clean: false   # 가상환경(.venv)을 지우지 않고 재사용
+
       - name: 환경 점검
         run: |
-          Write-Output ("Run as: " + (whoami))
-          Get-Command py, python -ErrorAction SilentlyContinue | Format-Table Name, Source -AutoSize | Out-String | Write-Output
+          whoami
+          where py
+          where python
+          where git
+          exit /b 0
+
       - name: 라이브러리 설치(작업 폴더 안 가상환경)
         run: |
-          if (-not (Test-Path .venv\Scripts\python.exe)) {
-            if (Get-Command py -ErrorAction SilentlyContinue) { py -3 -m venv .venv }
-            elseif (Test-Path "C:\Program Files\Python3*\python.exe") { & (Get-Item "C:\Program Files\Python3*\python.exe" | Select-Object -Last 1).FullName -m venv .venv }
-            else { python -m venv .venv }
-            if (-not (Test-Path .venv\Scripts\python.exe)) { throw "Failed to create venv - check Python is installed for all users" }
-          }
-          .\.venv\Scripts\python.exe -m pip install --quiet --disable-pip-version-check requests beautifulsoup4
-          if ($LASTEXITCODE -ne 0) { throw "pip install failed - check access to pypi.org from campus network" }
+          if exist .venv\Scripts\python.exe goto :pip
+          where py >nul 2>nul && py -3 -m venv .venv
+          if exist .venv\Scripts\python.exe goto :pip
+          for /d %%D in ("C:\Program Files\Python3*") do if exist "%%D\python.exe" "%%D\python.exe" -m venv .venv
+          if exist .venv\Scripts\python.exe goto :pip
+          python -m venv .venv
+          if not exist .venv\Scripts\python.exe (
+            echo Failed to create venv - check Python is installed for all users
+            exit /b 1
+          )
+          :pip
+          .venv\Scripts\python.exe -m pip install --quiet --disable-pip-version-check requests beautifulsoup4
+          if errorlevel 1 (
+            echo pip install failed - check access to pypi.org from campus network
+            exit /b 1
+          )
+
       - name: 산단 공지 수집
-        run: .\.venv\Scripts\python.exe scripts\crawl.py --only ajou
+        run: .venv\Scripts\python.exe scripts\crawl.py --only ajou
+
       - name: 바뀐 내용 저장
         run: |
           git config user.name "pocketbook-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add news.json
           git diff --cached --quiet
-          if ($LASTEXITCODE -ne 0) {
-            git commit -m "ajou notice auto update"
-            git pull --rebase
-            git push
-          } else { Write-Output "No new notices" }
+          if not errorlevel 1 (
+            echo No new notices
+            exit /b 0
+          )
+          git commit -m "ajou notice auto update" || exit /b 1
+          git pull --rebase || exit /b 1
+          git push || exit /b 1
