@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-10T16:47+09:00",
+ "updated": "2026-12-10T16:57+09:00",
  "sources": {
   "ajou": {
    "name": "아주대 산학협력단",
    "group": "ajou",
    "home": "https://www.ajou.ac.kr/iacf/info/notice.do",
-   "at": "2026-12-10T16:47+09:00",
+   "at": "2026-12-10T16:57+09:00",
    "ok": true,
    "count": 24,
    "note": ""
@@ -14,11 +14,10 @@
    "name": "한국연구재단",
    "group": "gov",
    "home": "https://www.nrf.re.kr/page/95?menuNo=95",
-   "at": "2026-12-10T16:47+09:00",
+   "at": "2026-12-10T16:57+09:00",
    "ok": true,
    "count": 10,
-   "note": "상세 주소를 찾지 못해 목록 페이지로 연결함",
-   "debug": "<tr> <td> 3435 </td> <td class=\"style--align-left\"> <div class=\"table-list-category\">[보도]</div> <a class=\"table-list-link view_btn\" data-post_close_yn=\"N\" data-post_no=\"287858\" href=\"javascript:;\">(연구성과) 찰나의 반응 단백질 라디칼…분자탐침으로 포착</a> <span aria-label=\"NEW\" class=\"table-list-new\"> </span> </td> <td class=\"is--mobile-none\">고홍숙</td> <td class=\"is--mobile-none\"> <span class=\"table-list-date\">2026-12-08</span> </td> <td class=\"is--mobile-none\">33</td> <td class=\"is--mobile-none\"> <div class=\"table-list-attached\"> <button class=\"attached-toggle\" type=\"button\"><i class=\"omks--icon-clip\"></i><span clas"
+   "note": ""
   },
   "msit": {
    "name": "과기정통부",
@@ -268,7 +267,7 @@
   },
   {
    "t": "찰나의 반응 단백질 라디칼…분자탐침으로 포착",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95",
+   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=287858",
    "d": "2026-12-08",
    "pin": false,
    "seen": "2026-12-10",
@@ -277,7 +276,7 @@
   },
   {
    "t": "한국연구재단, 정책자문위원회 15인 체제로 확대… 정책자문 외연 넓힌다.",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95",
+   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=287667",
    "d": "2026-12-07",
    "pin": false,
    "seen": "2026-12-10",
@@ -286,7 +285,7 @@
   },
   {
    "t": "원자 하나 교체해 ‘어두운 빛’ 발광 성공",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95",
+   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=287454",
    "d": "2026-12-03",
    "pin": false,
    "seen": "2026-12-10",
@@ -295,7 +294,7 @@
   },
   {
    "t": "한국연구재단, 2026년 GRC 아시아·태평양 지역회의 개최",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95",
+   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=287336",
    "d": "2026-12-02",
    "pin": false,
    "seen": "2026-12-10",
@@ -304,7 +303,7 @@
   },
   {
    "t": "한국연구재단, 8년 연속 지역사회공헌 인정· 2년 연속 ‘S등급’ 달성… 보건복지부 장관상 수상",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95",
+   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=287245",
    "d": "2026-12-01",
    "pin": false,
    "seen": "2026-12-10",
@@ -313,7 +312,7 @@
   },
   {
    "t": "칩 속 깊이 숨긴 ‘나노 지문’, 빛으로 읽는 차세대 반도체 보안기술 개발",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95",
+   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=287219",
    "d": "2026-12-01",
    "pin": false,
    "seen": "2026-12-10",
@@ -322,7 +321,7 @@
   },
   {
    "t": "수전해 속 '산소 기포'의 비밀, 45도 프리즘으로 꿰뚫다.",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95",
+   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=286950",
    "d": "2026-11-27",
    "pin": false,
    "seen": "2026-12-10",
@@ -331,7 +330,7 @@
   },
   {
    "t": "줄기세포가 ‘살기 좋은 집’ 만들어 뼈 재생 돕는다",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95",
+   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=286854",
    "d": "2026-11-26",
    "pin": false,
    "seen": "2026-12-10",
@@ -340,7 +339,7 @@
   },
   {
    "t": "한국연구재단, 기초연구본부장 선임",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95",
+   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=286837",
    "d": "2026-11-26",
    "pin": false,
    "seen": "2026-12-10",
@@ -349,7 +348,7 @@
   },
   {
    "t": "한국연구재단-교육부, ‘제13회 교육 ODA 컨퍼런스’성료… 지속가능한 협력 모델 모색",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95",
+   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=286722",
    "d": "2026-11-25",
    "pin": false,
    "seen": "2026-12-10",
