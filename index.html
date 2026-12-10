@@ -172,6 +172,19 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
 .apriv b{display:block;margin-bottom:2px}
 .ai .btn[aria-disabled=true]{opacity:.4;pointer-events:none}
 @media(prefers-color-scheme:dark){.apriv{background:#3a2a10;border-color:#7a5a20;color:#f6dfb5}}
+/* 찾기: 조문 보기 */
+.ref .ra{display:flex;gap:10px;align-items:center;flex:none}
+.artbtn{font:inherit;font-size:13px;font-weight:600;color:var(--nrd);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
+.artbtn[aria-expanded=true]{background:var(--nrd);color:#fff;border-color:var(--nrd)}
+.artbox{display:grid;gap:6px;margin:-2px 0 4px}
+.artbox details{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.artbox summary{cursor:pointer;font-weight:600;font-size:13.5px}
+.artbox pre{white-space:pre-wrap;font:inherit;font-size:13.5px;line-height:1.6;margin:8px 0 2px}
+/* 소식: 사업공고 마감 */
+.dl{font-size:13px;color:var(--mute);margin:-2px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dd{font-weight:700;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--ink)}
+.dd.warm{background:#fff1d6;color:#8a5300}.dd.hot{background:#fde2df;color:#b42318}.dd.over{opacity:.6}
+@media(prefers-color-scheme:dark){.dd.warm{background:#4a3712;color:#f6d28c}.dd.hot{background:#4d1d1a;color:#ffb4ab}}
 /* ===== 계산기 ===== */
 .cbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:10px}
 .cbox h3{margin:0 0 10px;font-size:18px}
@@ -452,11 +465,18 @@ const GRP={iris:'IRIS 사업공고',gov:'정부 보도자료',rnd:'R&D 뉴스'};
 const IRIS_HOME='https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do';
 function allNews(){
   const SRC=(AUTO&&AUTO.sources)||{};
-  return ((AUTO&&AUTO.items)||[]).filter(x=>x&&x.t&&GRP[x.g]).map(x=>({g:x.g,src:x.src,sn:(SRC[x.src]||{}).name||x.src,t:x.t,u:x.u,dt:pd(x.d),pin:!!x.pin,est:!!x.est,via:x.via,img:/^https:\/\//.test(x.img||'')?x.img:''}));
+  return ((AUTO&&AUTO.items)||[]).filter(x=>x&&x.t&&GRP[x.g]).map(x=>({g:x.g,src:x.src,sn:(SRC[x.src]||{}).name||x.src,t:x.t,u:x.u,dt:pd(x.d),pin:!!x.pin,est:!!x.est,via:x.via,img:/^https:\/\//.test(x.img||'')?x.img:'',st:pd(x.start),en:pd(x.end)}));
 }
+/* 사업공고 접수기간·D-day */
+function dday(st,en,now){const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());const d=Math.round((en-t0)/864e5);
+  const lab=d<0?'마감':d===0?'오늘 마감':'D-'+d;const cls=d<0?'over':d<=3?'hot':d<=7?'warm':'';
+  const f=x=>x?`${x.getMonth()+1}.${x.getDate()}.`:'';
+  return `<div class="dl"><span class="dd ${cls}">${lab}</span>접수 ${f(st)?f(st)+' ~ ':''}${f(en)}${st&&st>t0?' (접수 전)':''}</div>`}
+let isort='due';
 function card(x,now){const isNew=x.dt&&now-x.dt<7*864e5&&now>=x.dt;
   const meta=`<div class="meta">${x.pin?'<span class="tag pin">공지</span>':''}${ng==='gov'?`<span class="tag src">${esc(x.sn)}</span>`:''}${x.via?`<span>${esc(x.via)}</span>`:''}<span>${esc(fd(x.dt))}${x.est&&x.dt?' 수집':''}</span>${isNew?'<span class="new">NEW</span>':''}</div>`;
-  const body=`${meta}<h3>${esc(x.t)}</h3>${okU(x.u)||/^http:\/\//.test(x.u||'')?`<a class="more" href="${esc(x.u)}" target="_blank" rel="noopener">원문 보기 →</a>`:''}`;
+  const dl=x.en?dday(x.st,x.en,now):'';
+  const body=`${meta}<h3>${esc(x.t)}</h3>${dl}${okU(x.u)||/^http:\/\//.test(x.u||'')?`<a class="more" href="${esc(x.u)}" target="_blank" rel="noopener">원문 보기 →</a>`:''}`;
   return x.img?`<article class="news has-img"><img class="thumb" src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-img');this.remove()"><div>${body}</div></article>`:`<article class="news">${body}</article>`}
 function news(){
   const now=new Date(),A=allNews();
@@ -465,8 +485,12 @@ function news(){
   const ORD=Object.keys((AUTO&&AUTO.sources)||{});
   const cs=[...new Map(G.map(x=>[x.src,x.sn])).entries()].sort((a,b)=>ORD.indexOf(a[0])-ORD.indexOf(b[0]));
   if(nc&&!cs.some(([k])=>k===nc))nc='';
-  $('#nchips').innerHTML=ng==='gov'&&cs.length>1?[['','전체'],...cs].map(([k,n])=>`<button class="chip" type="button" data-c="${esc(k)}" aria-pressed="${k===nc}">${esc(n)}</button>`).join(''):'';
-  const V=G.filter(x=>!nc||x.src===nc).sort((a,b)=>(b.pin-a.pin)||((b.dt||0)-(a.dt||0))).slice(0,40);
+  $('#nchips').innerHTML=ng==='gov'&&cs.length>1?[['','전체'],...cs].map(([k,n])=>`<button class="chip" type="button" data-c="${esc(k)}" aria-pressed="${k===nc}">${esc(n)}</button>`).join('')
+    :ng==='iris'&&G.some(x=>x.en)?[['due','마감 임박순'],['new','최신 공고순']].map(([k,n])=>`<button class="chip" type="button" data-s="${k}" aria-pressed="${k===isort}">${n}</button>`).join(''):'';
+  const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  let V=G.filter(x=>!nc||x.src===nc).sort((a,b)=>(b.pin-a.pin)||((b.dt||0)-(a.dt||0)));
+  if(ng==='iris'){V=V.filter(x=>!x.en||x.en>=t0);if(isort==='due')V.sort((a,b)=>(a.en?+a.en:9e15)-(b.en?+b.en:9e15)||((b.dt||0)-(a.dt||0)))}
+  V=V.slice(0,40);
   const st=Object.values((AUTO&&AUTO.sources)||{}).filter(v=>v.group===ng);
   let html=V.map(x=>card(x,now)).join('');
   if(ng==='iris'){
@@ -484,7 +508,7 @@ function news(){
   $('#ndot').classList.toggle('on',latest>seen&&now-latest<7*864e5);
 }
 function bindNews(){
-  $('#nchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;nc=b.dataset.c;news()});
+  $('#nchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.s){isort=b.dataset.s;news();return}nc=b.dataset.c;news()});
   $('#ngrp').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;ng=b.dataset.g;nc='';try{localStorage.setItem('rp_ng',ng)}catch(x){}news()});
   try{const v=localStorage.getItem('rp_ng');if(GRP[v])ng=v}catch(e){}
 }
@@ -502,13 +526,27 @@ const hl=(s,ts)=>{let h=esc(s);for(const w of ts){const e=esc(w).replace(/[.*+?^
 function hay(d){return (d.t+' '+d.s+' '+d.p.join(' ')+' '+d.k+' '+d.c+' '+d.r.map(x=>S[x[0]].n+' '+x[1]).join(' ')).toLowerCase()}
 function prep(){D.forEach((d,i)=>{d.i=i;d.ty=[...new Set(d.ty)];d.r=d.r.filter(x=>S[x[0]]);d.h=hay(d)})}
 prep();
+/* 찾기 카드의 '근거' → 조문 원문 바로 보기 (data/rules_text.json 재사용) */
+const RTC=new Set(['aj1','aj2','aj3','acc','std','trv']);
+function findArts(k,ref){if(!RT)return [];const C=RT.filter(c=>c.s===k),out=[];const add=c=>{if(!out.includes(c))out.push(c)};
+  for(const m of ref.matchAll(/제\s*(\d+)\s*조(?:\s*의\s*(\d+))?/g)){const key='제'+m[1]+'조'+(m[2]?'의'+m[2]:'')+'(';C.filter(c=>c.a.startsWith(key)).forEach(add)}
+  for(const m of ref.matchAll(/별표\s*(\d+)(?:\s*(\d-\d))?\s*([가-힣·ㆍ]{2,})?/g)){let L=C.filter(c=>c.a.startsWith('별표'+m[1]+' ')||c.a==='별표'+m[1]);
+    if(m[2])L=L.filter(c=>c.a.includes(' '+m[2]+' '));const kw=(m[3]||'').replace(/[·ㆍ]/g,'');
+    if(kw){const L2=L.filter(c=>c.a.replace(/[·ㆍ⋅\s]/g,'').includes(kw));if(L2.length)L=L2}
+    L.slice(0,4).forEach(add)}
+  return out.slice(0,6)}
+async function toggleArts(btn){const box=btn.closest('.ref').nextElementSibling;const open=btn.getAttribute('aria-expanded')==='true';
+  if(open){box.hidden=true;btn.setAttribute('aria-expanded','false');btn.textContent='조문 보기';return}
+  btn.textContent='불러오는 중…';await loadRT();const L=findArts(btn.dataset.k,btn.dataset.a);
+  box.innerHTML=L.length?L.map((c,i)=>`<details${i===0?' open':''}><summary>${esc(c.a)}</summary><pre>${esc(c.x)}</pre></details>`).join(''):'<div class="mini"><b>조문을 찾지 못했습니다.</b><span>오른쪽 원문 링크에서 확인하세요.</span></div>';
+  box.hidden=false;btn.setAttribute('aria-expanded','true');btn.textContent='조문 닫기'}
 function render(){
   const ts=terms(st.q);
   const rows=D.filter(d=>(st.t==='all'||d.ty.includes(st.t))&&ts.every(w=>d.h.includes(w)));
   $('#cnt').textContent=rows.length?`${rows.length}개 항목`+(st.q?` · “${st.q}”`:''):'';
   $('#list').innerHTML=rows.length?rows.map(d=>{
     const o=st.open.has(d.i)||(ts.length&&rows.length<=3);
-    return `<article class="card${o?' open':''}" data-i="${d.i}"><button type="button" aria-expanded="${o}"><div class="ct">${hl(d.t,ts)}</div><div class="cs">${hl(d.s,ts)}</div><div class="badges">${d.ty.map(t=>`<span class="b ${t}">${TN[t]}</span>`).join('')}<span class="b cat">${esc(d.c)}</span></div></button><div class="body"><ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>${d.w?`<div class="warn">확인 필요 · ${esc(d.w)}</div>`:''}<div class="refs">${d.r.map(([k,a])=>`<div class="ref"><span><b>${esc(S[k].n)}</b> ${esc(a)}</span>${S[k].u?`<a href="${esc(S[k].u)}" target="_blank" rel="noopener">${/etcResourceDown/.test(S[k].u)?'내려받기':'원문'}</a>`:''}</div>`).join('')}</div></div></article>`}).join('')
+    return `<article class="card${o?' open':''}" data-i="${d.i}"><button type="button" aria-expanded="${o}"><div class="ct">${hl(d.t,ts)}</div><div class="cs">${hl(d.s,ts)}</div><div class="badges">${d.ty.map(t=>`<span class="b ${t}">${TN[t]}</span>`).join('')}<span class="b cat">${esc(d.c)}</span></div></button><div class="body"><ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>${d.w?`<div class="warn">확인 필요 · ${esc(d.w)}</div>`:''}<div class="refs">${d.r.map(([k,a])=>`<div class="ref"><span><b>${esc(S[k].n)}</b> ${esc(a)}</span><span class="ra">${RTC.has(k)&&/제\s*\d+\s*조|별표/.test(a)?`<button type="button" class="artbtn" data-k="${esc(k)}" data-a="${esc(a)}" aria-expanded="false">조문 보기</button>`:''}${S[k].u?`<a href="${esc(S[k].u)}" target="_blank" rel="noopener">${/etcResourceDown/.test(S[k].u)?'내려받기':'원문'}</a>`:''}</span></div><div class="artbox" hidden></div>`).join('')}</div></div></article>`}).join('')
   :`<div class="q"><p>찾는 항목이 없습니다.</p><small>단어를 줄이거나 ‘전체’ 탭에서 다시 찾아보세요. ‘질문’ 탭에서 상황을 문장으로 물어볼 수도 있습니다.</small></div>`;
   document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===st.t));
   document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.q));
@@ -518,7 +556,7 @@ $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
 $('#clr').addEventListener('click',()=>{st.q='';$('#q').value='';render();$('#q').focus()});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;st.t=b.dataset.t;try{localStorage.setItem('rp_t',st.t)}catch(x){}render()});
-$('#list').addEventListener('click',e=>{const b=e.target.closest('.card>button');if(!b)return;const c=b.parentElement,i=+c.dataset.i;c.classList.toggle('open');const o=c.classList.contains('open');b.setAttribute('aria-expanded',o);o?st.open.add(i):st.open.delete(i)});
+$('#list').addEventListener('click',async e=>{const ab=e.target.closest('.artbtn');if(ab){await toggleArts(ab);return}const b=e.target.closest('.card>button');if(!b)return;const c=b.parentElement,i=+c.dataset.i;c.classList.toggle('open');const o=c.classList.contains('open');b.setAttribute('aria-expanded',o);o?st.open.add(i):st.open.delete(i)});
 
 /* 점검 */
 const QS=[
