@@ -62,7 +62,7 @@ jobs:
           )
 
       - name: 산단 공지 수집
-        run: .venv\Scripts\python.exe scripts\crawl.py --only ajou
+        run: .venv\Scripts\python.exe scripts\crawl.py --only ajou,nrf
 
       - name: 바뀐 내용 저장
         run: |
@@ -76,7 +76,7 @@ jobs:
           echo Push rejected - main changed while running. Retrying on latest main.
           git fetch origin main || exit /b 1
           git reset --hard origin/main || exit /b 1
-          .venv\Scripts\python.exe scripts\crawl.py --only ajou || exit /b 1
+          .venv\Scripts\python.exe scripts\crawl.py --only ajou,nrf || exit /b 1
           git add news.json
           git diff --cached --quiet && (echo No new notices & exit /b 0)
           git commit -m "ajou notice auto update" || exit /b 1
