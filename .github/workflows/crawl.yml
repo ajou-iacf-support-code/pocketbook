@@ -29,7 +29,7 @@ jobs:
         run: pip install requests beautifulsoup4
       - name: 소식 수집
         # 학교 PC 러너(crawl-ajou.yml)를 쓰게 되면 아래 줄 끝에 --skip ajou 를 붙이세요.
-        run: python scripts/crawl.py
+        run: python scripts/crawl.py --skip ajou
       - name: 바뀐 내용 저장
         run: |
           git config user.name "pocketbook-bot"
