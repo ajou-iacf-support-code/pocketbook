@@ -29,7 +29,7 @@ jobs:
         run: pip install requests beautifulsoup4
       - name: 소식 수집
         # 아주대 공지는 학교 PC 러너(crawl-ajou.yml)가 수집하므로 여기서는 건너뜁니다.
-        run: python scripts/crawl.py --skip ajou
+        run: python scripts/crawl.py
       - name: 바뀐 내용 저장
         run: |
           git config user.name "pocketbook-bot"
@@ -44,5 +44,5 @@ jobs:
           echo "다른 수집이 먼저 저장해 최신 상태로 다시 시도합니다"
           git fetch origin main
           git reset --hard origin/main
-          python scripts/crawl.py --skip ajou
+          python scripts/crawl.py
           commit_push
