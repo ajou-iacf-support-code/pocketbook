@@ -137,6 +137,21 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
  .toast{bottom:28px;left:calc(50% + var(--side)/2)}
 }
 @media(min-width:1500px){:root{--side:240px}#list,#nlist,#qs,#rlist{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}}
+/* ===== 계산기 ===== */
+.cbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:10px}
+.cbox h3{margin:0 0 10px;font-size:18px}
+.cform{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.fl{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--mute);font-weight:600}
+.fl input,.fl select{font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;font-variant-numeric:tabular-nums}
+.fl input:focus,.fl select:focus{outline:none;border-color:var(--nrd);box-shadow:0 0 0 2px color-mix(in srgb,var(--nrd) 25%,transparent)}
+.cres{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.kv span{color:var(--mute)}.kv b{font-variant-numeric:tabular-nums}
+.kv.tot{border-bottom:0;font-size:18px}.kv.tot b{color:var(--nrd);font-size:21px}
+.cn{font-size:13.5px;color:var(--mute);margin:8px 0 0;line-height:1.55}
+.cn.bad{color:#c0392b;font-weight:600}.cn.good{color:var(--ind);font-weight:600}
+.steps{margin:10px 0 0;padding-left:20px;font-size:14.5px}.steps li{margin:6px 0}.steps b{margin-right:4px}
+@media(min-width:900px){#calc-pane{max-width:900px}}
 /* ===== 통계: 전국대학 교외연구비 현황 ===== */
 .ubar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
 .ubar select,.ubar input{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:8px 10px;min-height:42px}
@@ -147,8 +162,8 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
 .seg button:focus-visible,.ubar select:focus-visible,.ubar input:focus-visible{outline:3px solid var(--nrd);outline-offset:1px}
 #umap{position:relative;z-index:0;isolation:isolate;height:min(62vh,520px);min-height:340px;border-radius:14px;border:1px solid var(--line);background:var(--paper);overflow:hidden}
 #umap .leaflet-container{font:inherit}
-#umap.dk .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
-#umap .leaflet-tile-pane{filter:saturate(.55)}
+#umap.osm.dk .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.85) contrast(.9)}
+#umap.osm .leaflet-tile-pane{filter:saturate(.55)}
 .ulab{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;font:600 11px/1.15 "IBM Plex Sans KR",system-ui,sans-serif;color:#14203a;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;white-space:nowrap}
 .ulab:before{display:none!important}
 .ulab.aj{color:#5a2fa0;font-size:12.5px}
@@ -199,7 +214,7 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
 <body>
 <header>
   <h1 class="brand"><img class="logo" src="logo.png" alt="아주대학교" onerror="this.remove()"><span>연구비 집행 규정 포켓북</span></h1>
-  <p>아주대학교 산학협력단은 연구자의 꿈이 실현되는 연구환경을 지원하기 위해 노력하고 있습니다.<br><span class="sub">(국가연구개발혁신법, 국가연구개발사업 연구개발비 사용기준, 교내규정 등 2026.12.9.기준 수록)</span></p>
+  <p>아주대학교 산학협력단은 연구자의 꿈이 실현되는 연구환경을 지원하기 위해 노력하고 있습니다.<br><span class="sub">(국가연구개발혁신법, 국가연구개발비 사용기준, 교내규정 등 2026.12.9.기준 수록)</span></p>
 </header>
 <main>
 <div id="stat" class="note" role="status" hidden style="margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--hi);color:var(--ink)"></div>
@@ -223,11 +238,23 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
 </section>
 
 <section class="view" id="v-check">
+  <div class="tabs" role="group" aria-label="점검 구분" id="ckind">
+    <button class="tab" data-k="chk" aria-pressed="true">집행 점검</button>
+    <button class="tab" data-k="calc" aria-pressed="false">계산기</button>
+  </div>
+  <div id="chk-pane">
   <h2>집행 전 8단계 점검</h2>
   <p class="lead">한 건의 지출을 놓고 차례로 답해 보세요. ‘아니오’나 ‘모름’이면 확인할 근거를 바로 보여줍니다.</p>
   <div id="qs"></div>
   <div class="res" id="res" aria-live="polite"></div>
   <button class="btn" id="reset" type="button">처음부터 다시</button>
+  </div>
+  <div id="calc-pane" hidden>
+  <h2>계산기</h2>
+  <p class="lead">금액을 넣으면 바로 계산합니다. 결과는 참고용이며, 지원기관 지침과 협약서가 우선합니다.</p>
+  <div class="chips" id="ctabs" aria-label="계산기 선택"></div>
+  <div class="cbox" id="cbox"></div>
+  </div>
 </section>
 
 <section class="view" id="v-news">
@@ -326,6 +353,8 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
    시트 주소 https://docs.google.com/spreadsheets/d/【여기가 ID】/edit 의 ID를 붙여 넣으세요.
    비워 두면 이 파일에 들어 있는 내장 데이터(2026.11.26. 기준)로 표시합니다. */
 const SHEET_ID='1WZ1Om9V409mtPY_PvCTBYdu7YZhbGGWPH05auFGe8rs';
+/* 브이월드 지도 인증키: vworld.kr에서 발급받은 키를 따옴표 안에 붙여 넣으세요. 비워 두면 OpenStreetMap 지도를 씁니다. */
+const VWORLD_KEY='';
 const FALLBACK=JSON.parse(document.getElementById('fallback').textContent);
 let S=FALLBACK.S, D=FALLBACK.D;
 const CODE={'국가R&D':'nrd','국가r&d':'nrd','산업체':'ind','지자체 용역':'loc','지자체':'loc','교내 규정':'ajou','교내':'ajou'};
@@ -501,6 +530,75 @@ function bindAsk(){
   for(const id of ['go-ajou','go-claude','go-gpt','go-gem'])$('#'+id).addEventListener('click',async e=>{const fit=e.currentTarget.dataset.fit;const ok=await copyText(APROMPT);
     toast(id==='go-gem'||id==='go-ajou'||!fit?(ok?'질문을 복사했습니다. 열린 창에 붙여 넣으세요':'미리 보기에서 질문을 복사해 붙여 넣으세요'):'질문이 입력된 창을 엽니다(전체 질문도 복사됨)')});
 }
+/* ===== 계산기 ===== */
+const won=n=>(Math.round(n)||0).toLocaleString('ko-KR')+'원';
+const num=id=>{const v=String($(id)?.value??'').replace(/[^\d.]/g,'');return v?Number(v):0};
+const f10=n=>Math.floor(n/10)*10;
+const row=(k,v,c='')=>`<div class="kv${c?' '+c:''}"><span>${k}</span><b>${v}</b></div>`;
+const fld=(id,label,ph,extra='')=>`<label class="fl"><span>${label}</span><input id="${id}" inputmode="numeric" placeholder="${ph}" autocomplete="off"${extra}></label>`;
+const sel=(id,label,opts)=>`<label class="fl"><span>${label}</span><select id="${id}">${opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></label>`;
+const CALC={
+ tax:{t:'자문료·강사료 원천징수',go:'자문료',
+  f:()=>fld('c-amt','지급액(세전)','예: 300,000')+sel('c-kind','소득 구분',[['etc','기타소득 (일시적 자문·강의·원고)'],['biz','사업소득 (계속·반복, 사업자)']])+sel('c-dir','입력한 금액은',[['gross','세전 지급액'],['net','받을 실수령액(역산)']]),
+  r(){const kind=$('#c-kind').value,dir=$('#c-dir').value;let a=num('#c-amt');if(!a)return null;
+   const tax=g=>{if(kind==='biz'){const it=f10(g*.03);return[it,f10(it*.1)]}const inc=g*.4;if(inc<=50000)return[0,0];const it=f10(inc*.2);return[it,f10(it*.1)]};
+   if(dir==='net'){let g=Math.round(a/(kind==='biz'?0.967:0.912));for(let i=0;i<40;i++){const[x,y]=tax(g);const d=a-(g-x-y);if(d===0)break;g+=d}a=g}
+   const[it,lt]=tax(a);
+   return row('세전 지급액',won(a))+row('소득세',won(it))+row('지방소득세(소득세의 10%)',won(lt))+row('원천징수 합계',won(it+lt))+row('실지급액',won(a-it-lt),'tot')+
+    `<p class="cn">${kind==='etc'?'기타소득: 필요경비 60%를 뺀 소득금액(지급액의 40%)에 소득세 20% + 지방소득세 2% → 지급액의 약 8.8%. 소득금액이 건당 5만원 이하(지급액 125,000원 이하)면 원천징수하지 않습니다.':'사업소득: 지급액의 소득세 3% + 지방소득세 0.3% = 3.3%.'} 세액은 10원 미만을 버립니다. 비거주 외국인은 세율이 다르니 산학협력단에 문의하세요.</p>`},
+  w:'소득 구분(기타·사업)은 지급 형태로 판단합니다. 교내 자문료·강사료 단가 상한도 함께 확인하세요.',src:'소득세법(기타소득 필요경비·세율·과세최저한), 교외연구비 관리기준 별표1 외부전문기술활용비'},
+ vat:{t:'부가가치세',go:'부가세',
+  f:()=>fld('c-amt','금액','예: 1,100,000')+sel('c-dir','입력한 금액은',[['sum','합계(부가세 포함)'],['sup','공급가액(부가세 별도)']]),
+  r(){const a=num('#c-amt');if(!a)return null;const d=$('#c-dir').value;const sup=d==='sum'?Math.round(a/1.1):a;const v=d==='sum'?a-sup:Math.floor(a*.1);
+   return row('공급가액',won(sup))+row('부가가치세(10%)',won(v))+row('합계',won(sup+v),'tot')+`<p class="cn">합계에서 나눌 때는 공급가액을 반올림하고 나머지를 세액으로 봅니다. 세금계산서에 적힌 금액이 우선입니다.</p>`},
+  w:'국가R&D 과제에서는 환급받을 수 있는 부가세를 연구비로 계상할 수 없습니다.',src:'부가가치세법, 국가연구개발비 사용기준 제21조제4항'},
+ stu:{t:'학생인건비',go:'학생인건비',
+  f:()=>sel('c-deg','학위과정',[['b','학사과정'],['m','석사과정 (석박통합 1~4학기)'],['d','박사과정 (석박통합 5학기 이상)']])+sel('c-base','기준',[['aj','교내 계상기준 (100% 기준 단가)'],['gov','사용기준 최저 기준 (정부출연기관)']])+fld('c-rate','참여율(%)','예: 50')+fld('c-mon','개월 수','예: 12'),
+  r(){const U={aj:{b:1500000,m:2500000,d:3500000},gov:{b:1300000,m:2200000,d:3000000}};const base=U[$('#c-base').value][$('#c-deg').value];const rate=num('#c-rate'),mon=num('#c-mon')||1;if(!rate)return null;
+   const m=base*rate/100;return row('100% 기준 월 단가',won(base))+row(`월 지급액 (${rate}%)`,won(m))+row(`${mon}개월 합계`,won(m*mon),'tot')+(rate>100?'<p class="cn bad">한 학생의 계상률 합은 100%를 넘을 수 없습니다.</p>':'')+'<p class="cn">4대보험 기관부담금은 제외한 금액입니다. 같은 학생의 다른 과제 참여율과 합쳐 100% 이하인지 확인하세요.</p>'},
+  w:'통합관리기관은 과제별로 학생인건비 총액만 계상합니다. 매월 본인 명의 계좌로만 지급하고, 회수는 절대 금지입니다.',src:'아주대 학생연구자 지원규정 제13조, 국가연구개발비 사용기준(학생인건비 계상기준)'},
+ trv:{t:'국내 출장 여비',go:'출장',
+  f:()=>sel('c-area','숙박 지역',[['100000','서울특별시'],['80000','광역시'],['70000','그 밖의 지역']])+fld('c-days','출장 일수(일)','예: 2')+fld('c-nights','숙박(박)','예: 1')+sel('c-car','이동 수단',[['n','대중교통·자가 등'],['y','공무용 차량 이용 (일비 1/2)']])+fld('c-meal','제공받은 식사 수','0'),
+  r(){const days=num('#c-days');if(!days)return null;const nights=num('#c-nights'),cap=Number($('#c-area').value),half=$('#c-car').value==='y';const meals=num('#c-meal');
+   const il=(half?12500:25000)*days,food=Math.max(0,25000*days-Math.round(25000/3)*meals),stay=cap*nights;
+   return row(`일비 (${half?'12,500':'25,000'}원 × ${days}일)`,won(il))+row(`식비 (25,000원 × ${days}일${meals?` − 제공 ${meals}끼`:''})`,won(food))+row(`숙박비 상한 (${won(cap)} × ${nights}박)`,won(stay))+row('합계 (운임 제외)',won(il+food+stay),'tot')+
+   `<p class="cn">운임(철도·버스·항공)은 실비로 따로 더합니다. 숙박비는 실제 쓴 금액을 상한 안에서 지급하며, 부득이하게 넘으면 상한의 30%(1박 ${won(cap*.3)})까지 추가할 수 있습니다. 제공받은 식사는 1끼당 하루 식비의 1/3을 뺐습니다(인사혁신처 지침). 같은 시·군 안 또는 12km 미만 출장은 근무지 내 출장(4시간 이상 2만원, 미만 1만원)입니다.</p>`},
+  w:'공무원 여비 규정 별표 2 제2호 기준입니다. 공무원이 아닌 참여연구자는 교내 「여비지급규칙」과 이 규정 중 과제에서 정한 기준을 따릅니다. 국외 출장은 별표 4의 국가 등급으로 따로 계산합니다.',src:'공무원 여비 규정 제16·17·18조, 별표 2'},
+ meet:{t:'회의비 식대',go:'회의',
+  f:()=>fld('c-amt','식대 총액(부가세 포함)','예: 240,000')+fld('c-ppl','참석 인원(명)','예: 6')+sel('c-ty','과제 유형',[['nrd','국가R&D'],['etc','산업체·지자체 등']])+sel('c-who','참석자',[['out','외부 인사 포함'],['in','참여연구자만']])+sel('c-kim','청탁금지법 대상자(공직자 등)',[['n','없음'],['y','있음']]),
+  r(){const a=num('#c-amt'),p=num('#c-ppl');if(!a||!p)return null;const per=a/p;const kim=$('#c-kim').value==='y';const cap=50000;
+   let h=row('1인당 금액',won(per),'tot')+row('교내 상한 (1인당)',won(cap));const msg=[];
+   if(per>cap)msg.push(`<p class="cn bad">1인당 ${won(per-cap)} 초과입니다. 교내 기준(1인 5만원)을 넘어 집행할 수 없습니다.</p>`);else msg.push('<p class="cn good">1인당 금액은 교내 상한 안입니다.</p>');
+   if(kim)msg.push('<p class="cn">청탁금지법 대상자가 있으면 그 법의 음식물 가액 한도도 넘지 않아야 합니다.</p>');
+   if($('#c-ty').value==='nrd'&&$('#c-who').value==='in')msg.push('<p class="cn bad">국가R&D에서 참여연구자만 참석한 회의는 회의비로 식비를 계상할 수 없습니다(연구혁신비로는 가능).</p>');
+   if($('#c-ty').value==='nrd'&&a<=100000)msg.push('<p class="cn">10만원 이하는 목적·일시·장소·내용·참석자 명단을 적은 자료로 회의록을 대신할 수 있습니다(국가R&D).</p>');
+   return h+msg.join('')},
+  w:'교내: 카드 결제, 회의록 첨부, 23시 이전, 주류 포함 영수증 불인정.',src:'교외연구비 관리기준 별표1 회의비, 국가연구개발비 사용기준 제25조제4·5항'},
+ eq:{t:'연구시설·장비 심의 기준',go:'장비',
+  f:()=>fld('c-amt','구입 금액(부가세·부대비용 포함)','예: 45,000,000')+sel('c-ty','재원',[['nrd','국가R&D'],['etc','산업체·지자체 등']])+sel('c-plan','연구계획서 반영',[['y','반영됨'],['n','계획에 없음']]),
+  r(){const a=num('#c-amt');if(!a)return null;const nrd=$('#c-ty').value==='nrd',plan=$('#c-plan').value==='y';const L=[];
+   if(a<3000000)L.push(['직접구매 가능','300만원 미만: 연구책임자 직접구매 가능(자산 등재, 검수조서).']);else L.push(['산학구매팀 구매','300만원 이상은 산학구매팀을 통해 구매합니다.']);
+   if(!plan)L.push(['계획 변경 확인',nrd&&a>=30000000?'계획에 없던 3천만원 이상 장비는 중앙행정기관(전문기관) 사전승인이 필요합니다.':'교내 기준상 연구계획서에 반영된 장비만 구입할 수 있습니다. 지원기관 승인을 받으세요.']);
+   if(nrd&&a>=30000000){L.push(['ZEUS 확인·등록','구입 전 ZEUS에서 공동활용 가능 장비를 확인하고, 취득 후 30일 안에 ZEUS에 등록합니다.']);L.push(['교내 연구장비심의위원회','국가R&D 3천만원 이상 장비는 교내 심의를 거쳐야 합니다. 심의 없이 구축하면 불인정.'])}
+   if(nrd&&a>=100000000)L.push(['국가 연구시설·장비 심의','1억원 이상은 국가연구시설장비 구축 심의 대상입니다. 심의 금액기준이 바뀌는 중(2027년 3억원 상향 예정)이므로 시행 시점을 산학협력단에 확인하세요.']);
+   if(nrd&&a>=1000000000)L.push(['사전기획보고서','10억원 이상은 사전기획보고서 작성 대상입니다.']);
+   L.push(['검수 기한','일반 과제는 종료일 2개월 전까지 구입·설치·검수를 마쳐야 계상할 수 있습니다.']);
+   return row('구입 금액',won(a),'tot')+`<ol class="steps">${L.map(x=>`<li><b>${x[0]}</b> ${x[1]}</li>`).join('')}</ol>`},
+  w:'금액 기준은 부가세와 부대비용을 포함한 금액입니다.',src:'국가연구개발비 사용기준 제23조, 국가연구개발시설·장비의 관리 등에 관한 표준지침, 교외연구비 관리기준 제4조제5~7항'}
+};
+let CK='tax';
+function calcTabs(){$('#ctabs').innerHTML=Object.entries(CALC).map(([k,c])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${k===CK}">${c.t}</button>`).join('')}
+function calcShow(){const c=CALC[CK];calcTabs();
+ $('#cbox').innerHTML=`<h3>${c.t}</h3><div class="cform">${c.f()}</div><div class="cres" id="cres" aria-live="polite"></div><p class="warn">${esc(c.w)}</p><p class="note" style="margin:8px 0 0">근거: ${esc(c.src)} · <a href="#find" data-go="${esc(c.go)}">관련 규정 보기</a></p>`;
+ calcRun()}
+function calcRun(){let h=null;try{h=CALC[CK].r()}catch(e){h=null}$('#cres').innerHTML=h||'<p class="cn">값을 입력하면 바로 계산됩니다.</p>'}
+function bindCalc(){
+ $('#ckind').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('#ckind .tab').forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.k==='calc';$('#chk-pane').hidden=c;$('#calc-pane').hidden=!c;if(c&&!$('#cbox').innerHTML)calcShow()});
+ $('#ctabs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;CK=b.dataset.c;calcShow()});
+ $('#cbox').addEventListener('input',e=>{const t=e.target;if(t.tagName==='INPUT'&&t.inputMode==='numeric'){const raw=t.value.replace(/[^\d]/g,'');t.value=raw?Number(raw).toLocaleString('ko-KR'):''}calcRun()});
+ $('#cbox').addEventListener('change',calcRun);
+ $('#cbox').addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){st.q=a.dataset.go;$('#q').value=st.q;st.t='all';render()}});
+}
 /* ===== 통계: 전국대학 교외연구비 현황 ===== */
 const U={d:null,geo:{},yi:2,m:'tot',e:'all',reg:'',q:'',sel:null,map:null,mk:{},lim:30,ready:false};
 const SIDO={서울:[37.5665,126.978],부산:[35.1796,129.0756],대구:[35.8714,128.6014],인천:[37.4563,126.7052],광주:[35.1595,126.8526],대전:[36.3504,127.3845],울산:[35.5384,129.3114],세종:[36.48,127.289],경기:[37.4138,127.5183],강원:[37.8228,128.1555],충북:[36.6357,127.4917],충남:[36.6588,126.6728],전북:[35.8203,127.1088],전남:[34.8161,126.4629],전남광주:[35.0,126.7],경북:[36.5759,128.5056],경남:[35.2383,128.6924],제주:[33.4996,126.5312]};
@@ -532,7 +630,7 @@ async function initStat(){
   $('#ureg').insertAdjacentHTML('beforeend',regs.map(r=>`<option>${esc(r)}</option>`).join(''));
   const miss=U.d.schools.filter(s=>!U.geo[s.k]).length;
   $('#ugeo').textContent=miss?(Object.keys(U.geo).length?`위치 근사 ${miss}곳`:'좌표 파일이 없어 시·도 중심에 임시 표시'):'';
-  $('#unote').innerHTML=`출처: ${esc(M.source)}. ${esc(M.note)} 단위는 억원(공시 원자료는 천원)이며, 연도는 실적 기준연도입니다(공시연도 = 실적연도+1). 캠퍼스·분교는 공시 단위 그대로 표시합니다. 지도: © OpenStreetMap contributors.`;
+  $('#unote').innerHTML=`출처: ${esc(M.source)}. ${esc(M.note)} 단위는 억원(공시 원자료는 천원)이며, 연도는 실적 기준연도입니다(공시연도 = 실적연도+1). 캠퍼스·분교는 공시 단위 그대로 표시합니다. 지도: 브이월드(국토교통부) 또는 © OpenStreetMap contributors.`;
   bindStat();
   try{
     await Promise.all([loadCss('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'),loadJs('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js')]);
@@ -544,8 +642,16 @@ function pos(s){const g=U.geo[s.k];if(g)return [g[0],g[1]];const c=SIDO[s.reg]||
 function buildMap(){
   const dark=matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light';
   const map=U.map=L.map('umap',{zoomSnap:.5,minZoom:6,maxZoom:16,preferCanvas:true,attributionControl:true});
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
-  if(dark)$('#umap').classList.add('dk');
+  const osm=()=>L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'});
+  let base;
+  if(VWORLD_KEY){ // 브이월드 배경지도(국토교통부). 타일이 계속 실패하면 OpenStreetMap으로 자동 전환
+    const vw=n=>L.tileLayer(`https://api.vworld.kr/req/wmts/1.0.0/${VWORLD_KEY}/${n}/{z}/{y}/{x}.${n==='Satellite'?'jpeg':'png'}`,{minZoom:6,maxZoom:19,attribution:'© <a href="https://www.vworld.kr">브이월드(국토교통부)</a>'});
+    const layers={'회색 지도':vw(dark?'midnight':'white'),'일반 지도':vw('Base'),'위성 사진':vw('Satellite')};
+    base=layers['회색 지도'];L.control.layers(layers,null,{position:'topright'}).addTo(map);
+    let bad=0,good=0;const watch=l=>{l.on('tileerror',()=>{if(++bad>=6&&!good&&map.hasLayer(l)){map.removeLayer(l);osm().addTo(map);$('#umap').classList.add('osm');if(dark)$('#umap').classList.add('dk');console.warn('VWorld 타일 실패: 인증키·서비스URL 확인')}});l.on('tileload',()=>good++)};
+    Object.values(layers).forEach(watch);
+  }else{base=osm();$('#umap').classList.add('osm');if(dark)$('#umap').classList.add('dk')}
+  base.addTo(map);
   map.fitBounds([[33.2,125.6],[38.4,129.5]]);
   const rend=L.canvas({padding:.3,tolerance:8});
   for(const s of U.d.schools){
@@ -622,7 +728,7 @@ function route(){const h=(location.hash||'#find').slice(1);const k=V[h]?h:'find'
   if(k==='stat')initStat();
   scrollTo(0,0)}
 addEventListener('hashchange',route);
-bindNews();bindAsk();render();rq();news();route();load();loadAuto();
+bindNews();bindAsk();bindCalc();render();rq();news();route();load();loadAuto();
 }
 </script>
 <div class="toast" id="toast" role="status"></div>
