@@ -1,29 +1,21 @@
 {
- "updated": "2026-12-10T16:57+09:00",
+ "updated": "2026-12-10T17:43+09:00",
  "sources": {
-  "ajou": {
-   "name": "아주대 산학협력단",
-   "group": "ajou",
-   "home": "https://www.ajou.ac.kr/iacf/info/notice.do",
-   "at": "2026-12-10T16:57+09:00",
-   "ok": true,
-   "count": 24,
-   "note": ""
-  },
-  "nrf": {
-   "name": "한국연구재단",
-   "group": "gov",
-   "home": "https://www.nrf.re.kr/page/95?menuNo=95",
-   "at": "2026-12-10T16:57+09:00",
+  "iris": {
+   "name": "IRIS 사업공고",
+   "group": "iris",
+   "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
+   "at": "2026-12-10T17:43+09:00",
    "ok": true,
    "count": 10,
-   "note": ""
+   "note": "상세 주소를 찾지 못해 목록 페이지로 연결함",
+   "debug": "<li> <span class=\"inst_title\">과학기술정보통신부 &gt; 한국산업기술기획평가원</span> <div class=\"form-row\"> <div class=\"group1\"> <strong class=\"title\"><a href=\"\" onclick=\"f_bsnsAncmBtinSituListForm_view('025217','ancmIng'); return false;\">범부처 신속대응R&amp;D KEIT 전담 지정 과제</a></strong> <div class=\"etc_info\"> <span><em>공고번호 :</em>KT_2026_010</span> <span class=\"ancmDe\"><em>공고일자 :</em>2026-12-08</span> <span class=\"rcveSttSeNmLst\"><em>공고상태 :</em> 공고접수중 </span> <span class=\"pbofrTpSeNmLst\"><em>공모유형 :</em>자유공모</span> </div> </div> <div class=\"group2\"> <span class=\"d_day end\">접수중</span> </div> </div> </li>"
   },
   "msit": {
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-10T16:38+09:00",
+   "at": "2026-12-10T17:43+09:00",
    "ok": true,
    "count": 10,
    "note": "",
@@ -33,7 +25,16 @@
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-10T16:38+09:00",
+   "at": "2026-12-10T17:43+09:00",
+   "ok": true,
+   "count": 10,
+   "note": ""
+  },
+  "motir": {
+   "name": "산업통상부",
+   "group": "gov",
+   "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
+   "at": "2026-12-10T17:43+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -42,318 +43,102 @@
    "name": "R&D 뉴스",
    "group": "rnd",
    "home": "https://news.google.com/search?q=%EC%82%B0%ED%95%99%ED%98%91%EB%A0%A5%EB%8B%A8&hl=ko&gl=KR&ceid=KR:ko",
-   "at": "2026-12-10T16:38+09:00",
+   "at": "2026-12-10T17:43+09:00",
    "ok": true,
    "count": 40,
-   "note": "R&D 관련 332/468건 통과 / 썸네일 36/40건"
+   "note": "R&D 관련 330/466건 통과 / 썸네일 38/40건"
   }
  },
  "items": [
   {
-   "t": "「국가연구개발혁신법」 개정 안내 – 연구부정행위 제재 강화 (2027년 3월 시행 예정)",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=379902",
-   "d": "2026-11-24",
-   "pin": true,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "[산학지원팀] 아주대학교 이공계 연구생활장려금 사업운영 가이드",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=375295",
-   "d": "2026-01-22",
-   "pin": true,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "[산학재무팀] 부가가치세 대리납부 제도 안내 및 협조 요청",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=370769",
-   "d": "2026-06-23",
-   "pin": true,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "국가연구개발사업 간접비고시비율 안내(고시: 2026.01.22.)",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=361846",
-   "d": "2026-01-23",
-   "pin": true,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "[한국연구재단] 2027년도 기초연구사업 현장 설명회 개최 안내 (발표자료 포함)",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=379450",
-   "d": "2026-11-16",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "[한국연구재단] 2027년도 국가전략연구사업 신규과제 공모계획 설명회 개최 안",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=379405",
-   "d": "2026-11-16",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "2026년 학생연구자 연구환경 실태조사 실시 안내(11/16~11/27)",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=379401",
-   "d": "2026-11-16",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "[한국연구재단] 2027년도 과학기술분야 기초연구사업 온라인 설명회 개최 안내(11/11)",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=379004",
-   "d": "2026-11-09",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "2026회계연도 중앙구매 요구접수 마감 기한 안내",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=378929",
-   "d": "2026-11-07",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "불용 예정 연구장비 기관 내 활용여부 수요조사 안내",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=378535",
-   "d": "2026-11-03",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "2026년 연구시설·장비(3천만원 이상 장비) 활용상태 점검 조사 안내",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=378366",
-   "d": "2026-11-01",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "[산학지원팀] 한국연구재단 「국내 연구자를 위한 호라이즌 유럽(Horizon Europe) 가이드 북(2026.10.ver) 」 발간 알림",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=378182",
-   "d": "2026-10-28",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "2026년 11월 교외 연구과제 기타소득(학생인건비 포함) 지급 일정 안내",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=377991",
-   "d": "2026-10-26",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "[안내] 국가연구개발사업 보안등급 분류 가이드라인 안내(과기정통부, 2026.8.20. 시행 개정 반영)",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=377467",
-   "d": "2026-10-14",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "[한국연구재단] 한국연구재단 50주년 기념 역사기록물 수집 안내",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=377220",
-   "d": "2026-10-08",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "2026년 10월 교외 연구과제 기타소득(학생인건비 포함) 지급 일정 안내",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=376503",
-   "d": "2026-09-28",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "추석 명절 연휴 전일(2026. 9. 23.(수)) 업무시간 안내",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=376335",
-   "d": "2026-09-22",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "[미래교육·창의연구소] 등재지「교육과 문화」8권2호 논문 투고 안내",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=375831",
-   "d": "2026-09-15",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "2026년 국가연구개발 행정제도개선 설명회 개최 안내",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=375817",
-   "d": "2026-09-15",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "[한국연구재단] 2026년도 국가과학자 지원사업(리더급 국가과학기술자) 공모 및 사업설명회 안내",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=375634",
-   "d": "2026-09-11",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "2026학년도 2학기 학생인건비 통합관리 연구개발기관계정 정보 공개",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=375606",
-   "d": "2026-09-11",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "[한국연구재단] 2026 한중일 산학연협력 국제포럼 개최 안내",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=375509",
-   "d": "2026-09-10",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "2026년 9월 교외 연구과제 기타소득(학생인건비 포함) 지급 일정 안내",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=374094",
-   "d": "2026-08-24",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "[한국연구재단] 2026년 교육부 학술연구지원사업 우수성과 50선 선정 안내",
-   "u": "https://www.ajou.ac.kr/iacf/info/notice.do?mode=view&articleNo=373611",
-   "d": "2026-08-12",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "ajou",
-   "g": "ajou"
-  },
-  {
-   "t": "찰나의 반응 단백질 라디칼…분자탐침으로 포착",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=287858",
+   "t": "범부처 신속대응R&D KEIT 전담 지정 과제",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
    "d": "2026-12-08",
    "pin": false,
    "seen": "2026-12-10",
-   "src": "nrf",
-   "g": "gov"
+   "src": "iris",
+   "g": "iris"
   },
   {
-   "t": "한국연구재단, 정책자문위원회 15인 체제로 확대… 정책자문 외연 넓힌다.",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=287667",
+   "t": "2027년도 농촌진흥청 농업과학기술 연구개발사업 신규과제 1차공모",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
    "d": "2026-12-07",
    "pin": false,
    "seen": "2026-12-10",
-   "src": "nrf",
-   "g": "gov"
+   "src": "iris",
+   "g": "iris"
   },
   {
-   "t": "원자 하나 교체해 ‘어두운 빛’ 발광 성공",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=287454",
-   "d": "2026-12-03",
+   "t": "2027년도 국산양자컴퓨터 그랜드제조챌린지사업",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
+   "d": "2026-12-04",
    "pin": false,
    "seen": "2026-12-10",
-   "src": "nrf",
-   "g": "gov"
+   "src": "iris",
+   "g": "iris"
   },
   {
-   "t": "한국연구재단, 2026년 GRC 아시아·태평양 지역회의 개최",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=287336",
-   "d": "2026-12-02",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "nrf",
-   "g": "gov"
-  },
-  {
-   "t": "한국연구재단, 8년 연속 지역사회공헌 인정· 2년 연속 ‘S등급’ 달성… 보건복지부 장관상 수상",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=287245",
-   "d": "2026-12-01",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "nrf",
-   "g": "gov"
-  },
-  {
-   "t": "칩 속 깊이 숨긴 ‘나노 지문’, 빛으로 읽는 차세대 반도체 보안기술 개발",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=287219",
-   "d": "2026-12-01",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "nrf",
-   "g": "gov"
-  },
-  {
-   "t": "수전해 속 '산소 기포'의 비밀, 45도 프리즘으로 꿰뚫다.",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=286950",
-   "d": "2026-11-27",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "nrf",
-   "g": "gov"
-  },
-  {
-   "t": "줄기세포가 ‘살기 좋은 집’ 만들어 뼈 재생 돕는다",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=286854",
+   "t": "2027년 한-스페인 에너지국제공동연구사업신규지원대상 연구개발과제 공고",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
    "d": "2026-11-26",
    "pin": false,
    "seen": "2026-12-10",
-   "src": "nrf",
-   "g": "gov"
+   "src": "iris",
+   "g": "iris"
   },
   {
-   "t": "한국연구재단, 기초연구본부장 선임",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=286837",
-   "d": "2026-11-26",
+   "t": "2027년도 리더연구 후속과제 공모",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
+   "d": "2026-11-09",
    "pin": false,
    "seen": "2026-12-10",
-   "src": "nrf",
-   "g": "gov"
+   "src": "iris",
+   "g": "iris"
   },
   {
-   "t": "한국연구재단-교육부, ‘제13회 교육 ODA 컨퍼런스’성료… 지속가능한 협력 모델 모색",
-   "u": "https://www.nrf.re.kr/page/95?menuNo=95&ac=view&postNo=286722",
-   "d": "2026-11-25",
+   "t": "2027년도 1차 개인기초연구(세종과학펠로우십(복귀·유치트랙)) 신규과제 공모",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
+   "d": "2026-11-05",
    "pin": false,
    "seen": "2026-12-10",
-   "src": "nrf",
-   "g": "gov"
+   "src": "iris",
+   "g": "iris"
+  },
+  {
+   "t": "2027년도 1차 개인기초연구(세종과학펠로우십(국내트랙)) 신규과제 공모",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
+   "d": "2026-11-05",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "iris",
+   "g": "iris"
+  },
+  {
+   "t": "2027년도 1차 개인기초연구(핵심연구(한우물파기 기초연구)) 신규과제 공모",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
+   "d": "2026-11-05",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "iris",
+   "g": "iris"
+  },
+  {
+   "t": "2027년도 1차 개인기초연구(신진연구(유형B)) 신규과제 공모",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
+   "d": "2026-11-05",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "iris",
+   "g": "iris"
+  },
+  {
+   "t": "2027년도 1차 개인기초연구(신진연구(지역장기연구)) 신규과제 공모",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
+   "d": "2026-11-05",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "iris",
+   "g": "iris"
   },
   {
    "t": "[과학과 자연의 만남] 국립과천과학관-삼양라운드힐㈜ 업무협약 체결",
@@ -367,27 +152,30 @@
   {
    "t": "내년 1분기, 첨단연구장비 기술개발 단계별 이행안 마련 추진",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188076",
-   "d": "",
+   "d": "2026-12-10",
    "pin": false,
    "seen": "2026-12-10",
+   "est": true,
    "src": "msit",
    "g": "gov"
   },
   {
    "t": "과기정통부, 제조 인공지능 혁신의 거점이 될 ‘경남 이노베이션아카데미’ 신설",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188080",
-   "d": "",
+   "d": "2026-12-10",
    "pin": false,
    "seen": "2026-12-10",
+   "est": true,
    "src": "msit",
    "g": "gov"
   },
   {
    "t": "지역이 그리는 인공지능 전환, 5극3특 균형성장 이끈다",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188077",
-   "d": "",
+   "d": "2026-12-10",
    "pin": false,
    "seen": "2026-12-10",
+   "est": true,
    "src": "msit",
    "g": "gov"
   },
@@ -537,6 +325,96 @@
    "g": "gov"
   },
   {
+   "t": "K-신기술로 산업 이끈 주역들 포상",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172526/view",
+   "d": "2026-12-10",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "‘세미콘 재팬 2026’ 계기 한-일 반도체 투자협력 기회 모색",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172525/view",
+   "d": "2026-12-10",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "한-에스토니아, 연구개발(R&D)･에너지 등 전략분야 협력 방안 모색",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172524/view",
+   "d": "2026-12-10",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "자동차 분야 상생 무역금융 확대",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172523/view",
+   "d": "2026-12-10",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "M.AX 규제혁신, 현장에서 답 찾는다. 「찾아가는 M.AX 현장 규제발굴단」 가동!",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172522/view",
+   "d": "2026-12-10",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "에너지공기업, 70개 기업에 기술 123건을 무상으로 나눈다",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172521/view",
+   "d": "2026-12-10",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "공공기관, 국산 반도체 ‘퍼스트 펭귄’된다",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172520/view",
+   "d": "2026-12-10",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "한국과 체코, 굳건한 신뢰를 기반으로 원전 및 첨단산업 파트너십 강화",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172519/view",
+   "d": "2026-12-10",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "수입을 통해 교역국과 함께 성장",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172517/view",
+   "d": "2026-12-09",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "핵심광물부터 통상 인재까지, 한-아세안 경제협력 지평을 넓힌다",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172516/view",
+   "d": "2026-12-09",
+   "pin": false,
+   "seen": "2026-12-10",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
    "t": "화순군·조선대 산학협력단, 펩타이드 연구시설 입주협약",
    "u": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1NVTFKclczUWk5czNKLU5HMXVhX25id04yeXJCWndDaEpDNTFEQU1pTXV1ZVMtdklmX2Nnb2trbEtBd3E1ZVJlckZFWkRpaE5QQjlnWExpUGZlXzRtQVk2aGFWdk8wWTkxTlEzZ2o2RQ?oc=5",
    "d": "2026-12-10",
@@ -554,8 +432,8 @@
    "via": "스트레이트뉴스",
    "img": "https://cdn.straightnews.co.kr/news/thumbnail/202612/317427_231171_4010_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA3TEhNQkhwNHlselNvT0tGdjdsOFVSYThhQWNoWXFWZUNIYjhSaktmNHlMQXUwdDdsRVk2a053MEluSkNlUzd0YmRKVGcwTmdmaTdzNEdEUktfOHI4NDZ0cGhEMkZWTGNmdHJUdlhoanNpZlHSAXdBVV95cUxQY3FabmV6OEEzVXB3eGVQb0VkSWZFVzRHUjkyLVY4RHp1SU1IM2xaMjR5bTh6M1djSkJ1QnllMTQ0dUJhMHVsWU5UdUFUZXU4M0ZVQ2xmSFBVUlN0OW92UGwtN1hJZnpGN3NHWDB1ellubklqMVlKOA?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -566,20 +444,8 @@
    "via": "단국대학교",
    "img": "https://cdn.webzine.dankook.ac.kr/news/thumbnail/202612/1527_3582_5814_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB5UmlVbkgtUVZSNTJLeVduekJIaHExNXBNb3JoZ2lTOE5wV3BGV1BWYXVveDY2bmZSaE1ZdkVvNjlTN1kwRXRlMGtWQ1BxUDN2OTcydnZacWVmREdFb1RXdE5DSUN2UDg1TklDbE5PQQ?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "포항 청년창업LAB·선린대 산학협력단 ‘창업자의 밤’개최",
-   "u": "http://www.dkitnews.com/530000",
-   "d": "2026-12-10",
-   "via": "다경뉴스",
-   "img": "",
-   "pin": false,
    "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMiREFVX3lxTE5rWGJ6V09XNEUxT3lOMnotLVdZbENlX2JaVTJNMEJYT1dOTGhMQ1ZzeExmMWZWbTVWdGZ1WkVRMVBqc3hM?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -594,14 +460,24 @@
    "g": "rnd"
   },
   {
+   "t": "포항 청년창업LAB·선린대 산학협력단, 청년 ‘창업자의 밤’ 개최",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5zUFJmRkxBSVVTN1hsOU1iYTdCYjdlNVk1QWtPYnhMN3JGbC1EellRZl9BM2lJWVA2alljZ09Nd0xVQlJRaW0wMjdUbWg2QlhPUXhjdg?oc=5",
+   "d": "2026-12-10",
+   "via": "타임뉴스",
+   "img": "https://www.bing.com/th?id=ONUT.AE9Wzet6SxVeXtH0IRm6BQ&pid=News&w=240&h=160&c=14",
+   "pin": false,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "국립창원대 산학협력단 주민정 팀장, 이공계 연구생활장려금 유공 부총리 표창 수상",
    "u": "https://www.newsgn.com/news/articleView.html?idxno=591141",
    "d": "2026-12-10",
    "via": "뉴스경남",
    "img": "https://cdn.newsgn.com/news/thumbnail/202612/591141_400038_5131_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1na1o1cWdCYnlIaVNPUFMtV3pMRTV4N1pLVTNBZmpud3pBZWowbzJxUkR6MU02Q0VqMkJINF9yeDBkVUtFU19XV3Zxd25kb0JYandFSnZwNlJ1b2poWDMyUmg2WmR6c3BU?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -612,8 +488,8 @@
    "via": "중도일보",
    "img": "https://www.joongdo.co.kr/mnt/images/file/2026y/12m/10d/2026121001000815500035081.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1HQTAzNkdlZkQ4VlZTdGRtWkVYVmY3R1dlVU9PTVFGMmFvZTZ1SEo2MWlVWlk1TVExeTFkR3UyWHNvaTgzc2JBRGVnNXV4RkFCWDl2Vll6UnkxUjNBUTY5eGJ3bWo?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -624,8 +500,8 @@
    "via": "웨슬리안타임즈",
    "img": "https://www.kmcdaily.com/news/thumbnail/202612/14204_299435_2715_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1GQ3J0ZlRoWmJCazJ3UzV5UktyRXY1OUVLWkhCQXpfQ0IxUTFvQ0w4SU1RY0tJeTJORkJGU3BCY2RIV25WdnVwNW5VbFVYMjdiLUszSHpSY0tTQ3FlZzNfblp6cXJfaG93MUE?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -636,8 +512,8 @@
    "via": "얼리어답터뉴스",
    "img": "https://img.ehom.kr/news/2026/12/10/0a4307790bb19120dd25baadbcf48edf100317_thumb.png",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE95cmlBZmF6TTlRWjVVdXR0dWFQdFFpazhTWl9nYk5MYXcyS29zOU1YbktGYmZSLVFpZnVMZGx1NUVZM2dRR3hDNFlB?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -648,8 +524,8 @@
    "via": "THE인천​",
    "img": "https://cdn.theicn.co.kr/news/thumbnail/202612/12201_16447_535_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5xMXdZaVM3NFR5VU9fVnBEbEhsQ0lfZDFZS0FRcTFiMWVYdmxLZmdJYW5DazVpSy1FQ2dkWTVzRWVidUNGTWt2Nl9PUmFCNWs5MVFiTTdtLWZjc1JoRHVUSzZyeks3by1WeXc?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -660,20 +536,8 @@
    "via": "전자신문",
    "img": "https://img.etnews.com/news/article/2026/12/10/news-p.v1.20261210.62e6ba2140124e86953dfbbf1630a693_P1.png",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE05dGExdkRJTlVDUDFfN1JRdXFYQUZ3Ni12cVVkeGlwOXlOMnFrU2dpc1hqZ3FTdVNZVUptdEltRzFZZzBQaUlVV181RGIyQQ?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "경북대 지산학연협력기술연구소, 오는 16일 '제2회 대구 지산학연 R&D 협력 포럼' 개최",
-   "u": "https://www.etnews.com/20261210000222",
-   "d": "2026-12-10",
-   "via": "전자신문",
-   "img": "https://img.etnews.com/news/article/2026/12/10/news-p.v1.20261210.2204854a600441a1b1f6756bfc038370_P1.jpg",
-   "pin": false,
    "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE15NEJyTEdXcE9qQVVMTzkwRUtNMDNtRXFsZ25pdlE1TnpSZVpsY0F0T0toaER6VkNKai00QjEyb1dzUV9pSHA3dGF2TUtUQQ?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -684,8 +548,20 @@
    "via": "부산일보",
    "img": "https://www.busan.com/nas/wcms/wcms_data/photos/2026/12/10/2026121012533976462_m.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBJcWZHUjVTdmFQTF9MRGVfZ2Q0X3VUSWZZdDdnODdySjlHNTVHcXdobmNDZ3llT2ktNHN2VVI4MDFsRExkUnNjY3Z1Yk1mTDZRalhYUEwzV2lxQlBieGtLQ1JsYjBQcHZyM0c2dHlDdU8ya2E2dGdYag?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "경북대 지산학연협력기술연구소, 오는 16일 '제2회 대구 지산학연 R&D 협력 포럼' 개최",
+   "u": "https://www.etnews.com/20261210000222",
+   "d": "2026-12-10",
+   "via": "전자신문",
+   "img": "https://img.etnews.com/news/article/2026/12/10/news-p.v1.20261210.2204854a600441a1b1f6756bfc038370_P1.jpg",
+   "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE15NEJyTEdXcE9qQVVMTzkwRUtNMDNtRXFsZ25pdlE1TnpSZVpsY0F0T0toaER6VkNKai00QjEyb1dzUV9pSHA3dGF2TUtUQQ?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -696,8 +572,8 @@
    "via": "뉴시스",
    "img": "https://img1.newsis.com/2026/12/10/NISI20261210_0002315784_web.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5NeHhYdVRGNWFsaXVjMEtkVmlhVWJWdEpJVVgxZ1NJT2NNNUZ0WkNvbXlUUFpHdUJTMzRCQ0JxcVhuT2x0Smt0TmtONG9EYnVlR3U1TVZ4MHlpeGtwcEJSZlQydE8wRjg0cHhUdTBZeGpydWZDT0tBZ9IBeEFVX3lxTE5NeHhYdVRGNWFsaXVjMEtkVmlhVWJWdEpJVVgxZ1NJT2NNNUZ0WkNvbXlUUFpHdUJTMzRCQ0JxcVhuT2x0Smt0TmtONG9EYnVlR3U1TVZ4MHlpeGtwcEJSZlQydE8wRjg0cHhUdTBZeGpydWZDT0tBZw?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -708,8 +584,8 @@
    "via": "MTN 머니투데이방송",
    "img": "https://files.mtn.co.kr/article-asset/2026/12/10/d8dbede1-d274-4502-bcae-487f7ded1cf6.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE54NmJSdlVCUG9kMGl3VU5QOW1rNXI4S0d2aDV1RDgwS04tMkkwWHM4XzY3V2RTVUlGNTZxNGs4eEVsZUFGQk5XMEZWQVRmMHFFOXdsdkZjVlkwLVY0cHF3?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -730,8 +606,20 @@
    "via": "시사줌뉴스",
    "img": "https://www.bing.com/th?id=ONUT.S3w69xKSEd1EsUlV2kyR1w&pid=News&w=240&h=160&c=14",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFA3NzdNOHBiaHpsM3c2cENxVzl6cGRtNk5vMW5CWWVFbVlDaGw2R2tqMG1jVWhpeFVyUkt1c3EtUXF0MTFrSm1r?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "강원연구개발특구본부 품은 춘천…강원 첨단산업 연결 거점으로 우뚝",
+   "u": "https://www.news1.kr/local/kangwon/6382554",
+   "d": "2026-12-10",
+   "via": "뉴스1",
+   "img": "https://www.bing.com/th?id=ONUT.rjH9UXnU6z2YURdibmjvEw&pid=News&w=240&h=160&c=14",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1WSEhOOFowdjh6blpEcWp3ZmViVFRqM1NXSDFkVC1RbF9sLXUyN3lXMk9XUGduaFZkTnE5eHNLZjh4Yk1mcFlTTGNndVAzc0h4RTg2Uw?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -742,8 +630,8 @@
    "via": "메디포뉴스",
    "img": "https://www.medifonews.com/data/photos/20261250/art_17968645690158_1ec783.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBQRHlFbHdzdDRzOG1JRWVPM1dKU1NXLWc3RDBYMVVVRUE2Mm42QUQ2bVRrQTZsZFdfUTFPcmR0VmtheTdoMlB6eGJ3dFBSV3RmMjN5RmVXMGh5VlpsNVVRb1lpRVE?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -754,8 +642,8 @@
    "via": "뉴스워커",
    "img": "https://cdn.newsworker.co.kr/news/photo/202612/518913_525852_267.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBVS3VjNmxGeVhNWllyX19UaFpXSzM5dGlyZUNadG1ZLVhCX0lyVWZEMDEzdTZtaXZOS0E3VG1rUDVLcUxWX19tSUoyclpFWDhNZ0czakFNdlFBbTlud19NU2RUT1k1YThBQkEzeWJ5Z27SAXRBVV95cUxOaUhZa01lSnVCWnBMR3N5djNVSzFfeTlweWFWRGlOVHgyMzZhU0loNGtGeUJ3THo4aDJJRTlhbXhGNGxNUHVsblNudFoxc3hsTmNmaWprbVc2YlJ2QWxiQi1lNUVva1hNT2JtaThvTGxYWS1kSw?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -766,8 +654,8 @@
    "via": "스포트라이트유",
    "img": "https://www.spotlightuniv.com/wp-content/uploads/2026/12/20261210_101-5.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMizwJBVV95cUxPMENEaTU0RE5DMUFaRFRrdG1WVW5LQkRMcmVUcWlaSk1CY19jSXdCaFJ1YngxNkNVRHBHLWF4VXZFVkhJb0pTNHhxbElaTjQ0am1XbG9WWVNVRDFFQS1Zb1Q5MWRMNTE4NGU3dzFIdjBmMi0ydjZLNkRsYWZaMG5LNlZkb1FSQVRRZHgxblVwQi0wU2dGMWlUTlJmWTRzUjV1anNLOVpwUDlNbHJON1NVS0RYWC04Zk16LTNTRE4tcVZxYUlxXy02dDBFeDQ5QWJPWUJXYXNvVnJBTHJ5R3hqNkVVczZFc2gwcnVfOVI4TFA4MmRhU3JQcG5odkdoTHBYX1RHbmFQZmF6Z0dhZ3RYcEFHdFJVbHdxaDllRDJDeXJJSWUta3JwdmlZX2FfMzB5elJ6bHNzRFdWdEszTDFxZzFQbktWT1JsTldENjV2OA?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -778,8 +666,20 @@
    "via": "국민기자뉴스",
    "img": "",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9wd3RHYTRQRXhYZkIxcnNWenBjaklMSDNHOWROVXlwdnBHWC05dDRMM1IxeEM1Yk5nQ3FITmdYX3NhZl8xbU5RMTJsZjJmVXc5NkdJNVp6T0RMNFduQkZydkVVVmJmZzDSAWdBVV95cUxPcHd0R2E0UEV4WGZCMXJzVnpwY2pJTEgzRzlkTlV5cHZwR1gtOXQ0TDNSMXhDNWJOZ0NxSE5nWF9zYWZfMW1OUTEybGYyZlV3OTZHSTVaek9ETDRXbkJGcnZFVVZiZmcw?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "성남산업진흥원, 2027년 정부 R&D 투자방향 포럼 개최…기업 성장전략 공유",
+   "u": "https://www.gukjenews.com/news/articleView.html?idxno=3778464",
+   "d": "2026-12-10",
+   "via": "국제뉴스",
+   "img": "https://cdn.gukjenews.com/news/photo/202612/3778464_3965028_035.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMibkFVX3lxTE55RWwxeUtody1faVp2bG0ydDhOZDhhZmxJYzZhQ0dBWUpUamwwWlZVRlhfTG9xODNLd1pJTU9aMkJjTDk3RlZibUZwZl9NOGM0dk9jQTJEVklROFk1MVVKSEY4emFZUVRIa29sTm1R?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -790,17 +690,17 @@
    "via": "분당신문",
    "img": "https://www.bing.com/th?id=ONUT.OUw3OUrhfta_53oQA19DxQ&pid=News&w=240&h=160&c=14",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5BSmpCOExfSVZ3bEJVUGx2S3dZSXhfWW5nV1VpNlJNM2tlNzVlRURlY2dYX2toekNMbmVTWEk4djFHajVmWGlJU2JYNA?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
   {
-   "t": "포항 청년창업LAB·선린대 산학협력단, 청년 ‘창업자의 밤’ 개최",
-   "u": "https://www.andongdaily.com/news/articleView.html?idxno=126778",
+   "t": "화순군·조선대 산학협력단, 펩타이드 신약 연구시설 입주협약",
+   "u": "https://gj.newdaily.co.kr/site/data/html/2026/12/09/2026120950444.html",
    "d": "2026-12-10",
-   "via": "안동데일리",
-   "img": "https://www.bing.com/th?id=ONUT.AE9Wzet6SxVeXtH0IRm6BQ&pid=News&w=240&h=160&c=14",
+   "via": "뉴데일리 호남제주",
+   "img": "https://www.bing.com/th?id=ONUT.N40URhIXxt9Zn9livmmdgw&pid=News&w=240&h=160&c=14",
    "pin": false,
    "src": "rnd",
    "g": "rnd"
@@ -875,8 +775,8 @@
    "via": "서울매일신문",
    "img": "https://www.bing.com/th?id=ONUT.6eATWlLImHR7Rbvm5zOdCg&pid=News&w=240&h=160&c=14",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBNN3FJSng4Sy1pOF8tUVdMTzVWRTRDYXVab2RJS0VNM2E0WF8yQXJuUWVRVS1LYlBXZjVKU0FmbHlQVXlrelQzQVlIZmVCa0VVSVVyT1N5TTdHYzl3QXFCM1V5TEJXenFSMEZr0gFrQVVfeXFMUE03cUlKeDhLLWk4Xy1RV0xPNVZFNENhdVpvZElLRU0zYTRYXzJBcm5RZVFVLUtiUFdmNUpTQWZseVBVeWt6VDNBWUhmZUJrRVVJVXJPU3lNN0djOXdBcUIzVXlMQld6cVIwRms?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -899,8 +799,20 @@
    "via": "베리타스알파",
    "img": "https://cdn.veritas-a.com/news/thumbnail/202612/642059_556291_2836_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1oTzdtbjBjTnZlT3hjZFFDTHgxYzhPZnNERVEyYlgyYUk0SFZpVERrRi1xMC1GSTI5dHNtZkZzbXQ3OXlXTFZabHZPTlVoM29VZnFWZ0lFczVoSUpkN25oZF81ZmJ0VmxyNWZSTw?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "전주비전대 산학협력단 앵커사업단 백윤선 직원 '전북특별자치도의회의장상' 수상..창업 활성화 기여",
+   "u": "https://www.veritas-a.com/news/articleView.html?idxno=642048",
+   "d": "2026-12-09",
+   "via": "베리타스알파",
+   "img": "https://cdn.veritas-a.com/news/thumbnail/202612/642048_556281_2540_v150.jpg",
+   "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA2ckd3Q2tDZWc5OVhSTmNTWE1UQm5DZkk3R09KeFVHbmcwa0pMYllBWFk5dGVnOC0zQmNUUi1YbFJvSl9ZME5Eb3dma1d6S0I5LV9LOEVNSlNEeTJhMlZheFM2ZXVFWmI3ZHNTdA?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -917,26 +829,14 @@
    "g": "rnd"
   },
   {
-   "t": "전주비전대 산학협력단 앵커사업단 백윤선 직원 '전북특별자치도의회의장상' 수상..창업 활성화 기여",
-   "u": "https://www.veritas-a.com/news/articleView.html?idxno=642048",
-   "d": "2026-12-09",
-   "via": "베리타스알파",
-   "img": "https://cdn.veritas-a.com/news/thumbnail/202612/642048_556281_2540_v150.jpg",
-   "pin": false,
-   "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA2ckd3Q2tDZWc5OVhSTmNTWE1UQm5DZkk3R09KeFVHbmcwa0pMYllBWFk5dGVnOC0zQmNUUi1YbFJvSl9ZME5Eb3dma1d6S0I5LV9LOEVNSlNEeTJhMlZheFM2ZXVFWmI3ZHNTdA?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "화순군, '조선대 산학협력단과 입주협약'... 펩타이드 첨단신약 거점 도약",
    "u": "https://www.newsworker.co.kr/news/articleViewAmp.html?idxno=518861",
    "d": "2026-12-09",
    "via": "뉴스워커",
    "img": "https://cdn.newsworker.co.kr/news/photo/202612/518861_525790_2611.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1MUHBEX2RPNGx5dkllR2M3UDctWGlfcWpXYk1qVlpOQ1B1ZnZMOW1TQ0ROTWhIUWx1a2llWGlDemM1T3llQ3dwN3NtVHpZTHpHZjYwTW1VTVhzTE4tNGJYMXZGSUxlZDVUQXEyNWlJd09iQlRK0gF0QVVfeXFMTUxQcERfZE80bHl2SWVHYzdQNy1YaV9xaldiTWpWWk5DUHVmdkw5bVNDRE5NaEhRbHVraWVYaUN6YzVPeWVDd3A3c21UellMekdmNjBNbVVNWHNMTi00YlgxdkZJTGVkNVRBcTI1aUl3T2JCVEo?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -957,8 +857,8 @@
    "via": "연합뉴스",
    "img": "https://img2.yna.co.kr/etc/inner/PR/2026/12/09/RPR20261209003900353_01_i_P4.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1POVBIVXNUc2JRVWpxVWp2Z3VJRVhMUE5EV0tjM0gxbTVlZTBEcjU4TG1ybVBHX0ZwbFpZS0pndnpqTkpuUUEtR1dvUTB1RzNOekJwSU9FUHd5VEk?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -971,28 +871,6 @@
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA2RDJPc2hLdUxhZzkyQnU4bG16TnFDZElyWm56TThYek1tSF84bW5EOXlnMGt0R2hLM0tmM2NiRFlmc2NNWDdLQ1VuOVlIRlpkSTFNS2VZMl9ZRGtMNXpYU3hHM3JoNWZNc1A4?oc=5",
    "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "우송대, 4i ICC 우수기업 20개사와 산학협력 교류회 개최",
-   "u": "https://www.news1.kr/local/daejeon-chungnam/6380884",
-   "d": "2026-12-09",
-   "via": "뉴스1",
-   "img": "https://www.bing.com/th?id=ONUT.DOh63YValjHH9rtQhGrEKw&pid=News&w=240&h=160&c=14",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9QNmdmTWE5MzNvMGJoN05pN0hZSkZvVFRmUE9VT0VqdGlfcnJfYzRwa3pUdnlyN1c5dU1nYkx0Rkx0ekJ5eUd2UHVnWlVmSVE1c2VsM21BY2gzaE9udXczaA?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "용인시산업진흥원·단국대 산학협력단, 지역기업 기술사업화 지원 협",
-   "u": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5BaWpNQ2VPcXlTM3V2NG50R211eEI4ZjNyNUVvSHpTTk1taDZqY3BSbjdnUlZOajgzWnl3Y0NKbnZQMWlIQXdWX1VIdTNhdmhqeWdiamFHdC16dEYya1dDaDg4UFFGaFBPWG5xMThHdHbSAXBBVV95cUxOQWlqTUNlT3F5UzN1djRudEdtdXhCOGYzcjVFb0h6U05NbWg2amNwUm43Z1JWTmo4M1p5d2NDSm52UDFpSEF3Vl9VSHUzYXZoanlnYmphR3QtenRGMmtXQ2g4OFBRRmhQT1hucTE4R3R2?oc=5",
-   "d": "2026-12-09",
-   "via": "내외뉴스통신",
-   "img": "",
-   "pin": false,
    "src": "rnd",
    "g": "rnd"
   }
