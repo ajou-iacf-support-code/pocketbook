@@ -30,7 +30,7 @@ jobs:
       run:
         shell: cmd
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           clean: false   # 가상환경(.venv)을 지우지 않고 재사용
 
@@ -68,12 +68,16 @@ jobs:
         run: |
           git config user.name "pocketbook-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git status --short
           git add news.json
-          git diff --cached --quiet
-          if not errorlevel 1 (
-            echo No new notices
-            exit /b 0
-          )
+          git diff --cached --quiet && (echo No new notices & exit /b 0)
           git commit -m "ajou notice auto update" || exit /b 1
-          git pull --rebase || exit /b 1
+          git push && exit /b 0
+          echo Push rejected - main changed while running. Retrying on latest main.
+          git fetch origin main || exit /b 1
+          git reset --hard origin/main || exit /b 1
+          .venv\Scripts\python.exe scripts\crawl.py --only ajou || exit /b 1
+          git add news.json
+          git diff --cached --quiet && (echo No new notices & exit /b 0)
+          git commit -m "ajou notice auto update" || exit /b 1
           git push || exit /b 1
