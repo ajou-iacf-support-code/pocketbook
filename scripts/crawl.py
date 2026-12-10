@@ -67,7 +67,8 @@ SOURCES = [
                  ("대학 연구팀 개발 when:7d", "대학 연구팀 개발"),
                  ("연구성과 교수 연구진 when:7d", "교수 연구진 연구성과"),
                  ("기술이전 대학 when:14d", "대학 기술이전"),
-                 ("과학기술 연구개발 정책 when:7d", "과학기술 연구개발 정책")],
+                 ("과학기술 연구개발 정책 when:7d", "과학기술 연구개발 정책"),
+                 ("아주대 when:14d", "아주대학교 연구")],
      "home": "https://news.google.com/search?q=" + quote("산학협력단") + "&hl=ko&gl=KR&ceid=KR:ko"},
 ]
 
@@ -83,6 +84,8 @@ def rnd_ok(it):
     """제목에 R&D 낱말이 있거나, 기사 요약에 R&D 낱말이 2가지 이상 나오면 R&D 기사로 본다."""
     if RND_NO.search(it["t"]):
         return False
+    if "아주대" in it["t"] and re.search(r"(연구|교수|산학|기술|개발|사업|선정|창업|특허|협약|유치)", it["t"] + it.get("desc", "")):
+        return True   # 아주대 기사는 연구·산학 관련이면 포함
     if RND_KW.search(it["t"]):
         return True
     return len({m.group(0) for m in RND_KW.finditer(it.get("desc", ""))}) >= 2
