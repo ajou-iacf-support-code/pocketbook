@@ -30,8 +30,8 @@ header .meta{margin:3px 0 0;font-size:clamp(10.5px,3vw,14px);line-height:1.4;opa
 header .org{display:block;font-size:12.5px;line-height:1.3;opacity:.85;letter-spacing:.02em}
 .btxt{min-width:0}
 .brand{display:flex;align-items:center;gap:12px}
-.brand .logo{height:76px;width:auto;flex:none;display:block}
-@media(max-width:360px){.brand .logo{height:68px}.brand{gap:10px}}
+.brand .logo{height:clamp(50px,calc(20px + 10vw),76px);width:auto;flex:none;display:block} /* 휴대폰: 오른쪽 글 세 줄 높이에 맞춤 */
+@media(max-width:360px){.brand{gap:10px}}
 main{max-width:none;margin:0;padding:18px max(4vw,14px)}
 .view{display:none}.view.on{display:block}
 .search{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
