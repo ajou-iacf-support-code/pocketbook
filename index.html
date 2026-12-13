@@ -408,6 +408,9 @@ nav.bar{z-index:1101}
 .kw .chip[aria-pressed=true]{color:var(--navy);font-weight:800}
 .kw .chip:focus-visible{outline:0}.kw .chip:focus-visible .ic{outline:3px solid var(--nrd);outline-offset:2px}
 .kw .chip{-webkit-tap-highlight-color:transparent}
+.kv b{white-space:nowrap}
+.copy{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-right:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px))}
+.copy .in{max-width:none;margin:0}
 header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-right:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px))}
 @media(min-width:640px){.hero h2{font-size:28px}}
 @media(min-width:900px){
@@ -577,7 +580,7 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
   </details>
 </footer>
 </main>
-<div class="copy"><div class="in"><img src="img/ajou-wordmark.png" alt="아주대학교" width="403" height="85"><p>16499 경기도 수원시 영통구 월드컵로 206 아주대학교 산학협력단<br>Copyright © 2020 Ajou University. All Rights Reserved.</p></div></div>
+<div class="copy"><div class="in"><img src="img/ajou-wordmark.png" alt="아주대학교" width="403" height="85"><p>16499 경기도 수원시 영통구 월드컵로 206 아주대학교 산학협력단<br>Copyright © 2026 Ajou University. All Rights Reserved.</p></div></div>
 
 <nav class="bar" aria-label="화면">
   <a href="#find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>찾기</a>
@@ -867,11 +870,17 @@ const CALC={
    return row('세전 지급액',won(a))+row('소득세',won(it))+row('지방소득세(소득세의 10%)',won(lt))+row('원천징수 합계',won(it+lt))+row('실지급액',won(a-it-lt),'tot')+
     `<p class="cn">${kind==='etc'?'기타소득: 필요경비 60%를 뺀 소득금액(지급액의 40%)에 소득세 20% + 지방소득세 2% → 지급액의 약 8.8%. 소득금액이 건당 5만원 이하(지급액 125,000원 이하)면 원천징수하지 않습니다.':'사업소득: 지급액의 소득세 3% + 지방소득세 0.3% = 3.3%.'} 세액은 10원 미만을 버립니다. 비거주 외국인은 세율이 다르니 산학협력단에 문의하세요.</p>`},
   w:'소득 구분(기타·사업)은 지급 형태로 판단합니다. 교내 자문료·강사료 단가 상한도 함께 확인하세요.',src:'소득세법(기타소득 필요경비·세율·과세최저한), 교외연구비 관리기준 별표1 외부전문기술활용비'},
- vat:{t:'부가가치세',go:'부가세',
-  f:()=>fld('c-amt','금액','예: 1,100,000')+sel('c-dir','입력한 금액은',[['sum','합계(부가세 포함)'],['sup','공급가액(부가세 별도)']]),
-  r(){const a=num('#c-amt');if(!a)return null;const d=$('#c-dir').value;const sup=d==='sum'?Math.round(a/1.1):a;const v=d==='sum'?a-sup:Math.floor(a*.1);
-   return row('공급가액',won(sup))+row('부가가치세(10%)',won(v))+row('합계',won(sup+v),'tot')+`<p class="cn">합계에서 나눌 때는 공급가액을 반올림하고 나머지를 세액으로 봅니다. 세금계산서에 적힌 금액이 우선입니다.</p>`},
-  w:'국가R&D 과제에서는 환급받을 수 있는 부가세를 연구비로 계상할 수 없습니다.',src:'부가가치세법, 국가연구개발사업 연구개발비 사용기준 제21조제4항'},
+ pay:{t:'연구수당',go:'연구수당',
+  f:()=>fld('c-pc','참여연구자 인건비 (현금+현물, 연구근접지원인력 제외)','예: 60,000,000')+fld('c-ps','학생인건비','예: 30,000,000')+fld('c-pu','미지급 인건비 (위에 넣지 않은 경우)','0')+fld('c-pa','연구수당 계상액 (비우면 상한으로 계산)','예: 18,000,000')+fld('c-dr','직접비 사용비율(%) (정산 시점)','예: 75')+fld('c-pn','참여연구자 수(명)','예: 4'),
+  r(){const base=num('#c-pc')+num('#c-ps')+num('#c-pu');if(!base)return null;const cap=Math.floor(base*.2);const a=num('#c-pa')||cap;const dr=num('#c-dr'),n=num('#c-pn');
+   let h=row('수정인건비',won(base))+row('연구수당 계상 상한 (20%)',won(cap),'tot');const m=[];
+   if(num('#c-pa')){h+=row('입력한 계상액',won(a));if(a>cap)m.push(`<p class="cn bad">계상액이 상한보다 ${won(a-cap)} 많습니다. 수정인건비의 20%를 넘게 계상할 수 없습니다.</p>`)}
+   if(dr){const pr=Math.min(100,dr+20);h+=row(`지급 가능 비율 (${dr}%+20%p)`,pr+'%')+row('지급 가능액',won(Math.floor(Math.min(a,cap)*pr/100)),'tot');m.push(dr>=80?'<p class="cn good">직접비 사용비율이 80% 이상이라 계상액 전부를 지급할 수 있습니다.</p>':`<p class="cn">직접비 사용비율이 80%보다 낮으면 연구수당은 계상액의 ‘직접비 사용비율+20%’까지만 쓸 수 있습니다. 넘게 지급하면 그만큼 반납합니다.</p>`)}
+   if(n>=2)h+=row(`1명 최대 (계상액의 70%)`,won(Math.floor(Math.min(a,cap)*.7)));
+   else if(n===1)m.push('<p class="cn">연구기간 내내 연구책임자 1명만 참여하면 70% 제한 없이 지급할 수 있습니다.</p>');
+   m.push('<p class="cn">수정인건비가 원래 계획보다 줄면 줄어든 금액의 20%를 넘는 연구수당은 반납합니다. 협약 때 계획서 금액보다 늘리려면 사전승인이 필요합니다.</p>');
+   return h+m.join('')},
+  w:'교내: 「연구수당 지급을 위한 평가기준」으로 참여연구자 전원의 기여도를 평가한 뒤 본인 계좌로 이체합니다. 연구근접지원인력·비참여자에게는 줄 수 없고, 임금처럼 매달 정기 지급하거나 특정인에게만 몰아 주면 안 됩니다. 국가R&D 기준이며, 산업체·지자체 과제는 협약서를 따릅니다.',src:'국가연구개발사업 연구개발비 사용 기준 제26조·제73조제1항제10호, 교외연구비 관리기준 별표1 1-5'},
  stu:{t:'학생인건비',go:'학생인건비',
   f:()=>sel('c-deg','학위과정',[['b','학사과정'],['m','석사과정 (석박통합 1~4학기)'],['d','박사과정 (석박통합 5학기 이상)']])+sel('c-base','기준',[['aj','교내 계상기준 (100% 기준 단가)'],['gov','사용기준 최저 기준 (정부출연기관)']])+fld('c-rate','참여율(%)','예: 50')+fld('c-mon','개월 수','예: 12'),
   r(){const U={aj:{b:1500000,m:2500000,d:3500000},gov:{b:1300000,m:2200000,d:3000000}};const base=U[$('#c-base').value][$('#c-deg').value];const rate=num('#c-rate'),mon=num('#c-mon')||1;if(!rate)return null;
