@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="규정포켓북">
+<meta name="apple-mobile-web-app-title" content="포켓북">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="description" content="아주대학교 산학협력단 연구비 집행 규정 검색">
 <title>아주대학교 교외연구비 집행 규정 포켓북</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -410,6 +414,18 @@ nav.bar{z-index:1101}
 .kw .chip{-webkit-tap-highlight-color:transparent}
 .kv b{white-space:nowrap}
 .cres[hidden]{display:none!important}
+.inst{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 12px 14px 16px;margin-top:22px;position:relative}
+.inst[hidden]{display:none}
+.inst img{width:52px;height:52px;border-radius:14px;flex:none}
+.inst .it{flex:1;min-width:0;padding-right:10px}.inst .it>b{display:block;color:var(--navy);font-size:15.5px;margin-bottom:2px}.inst span b{color:var(--ink);font-weight:700}.inst span{font-size:13.5px;line-height:1.5;color:var(--mute)}
+.inst .btn{flex:none;min-height:40px;padding:0 16px;color:#fff}.inst .btn[hidden]{display:none}
+.inst .ix{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--mute);font-size:20px;line-height:1;padding:6px;cursor:pointer}
+@media(min-width:900px){.inst{display:none!important}}
+@media(max-width:639px){
+ #v-find .tabs{display:grid;grid-template-columns:repeat(5,1fr);width:100%;gap:2px}
+ #v-find .tab{padding:8px 2px;min-height:40px;font-size:14px;white-space:nowrap;text-align:center}
+ #v-find .tab .lgt{display:none}
+}
 /* 휴대폰 가독성: 3초 답 */
 .kn{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .kn span{background:var(--yel);color:#132B8A;font-weight:800;font-size:13.5px;padding:4px 10px;border-radius:999px;letter-spacing:-.02em}
@@ -489,8 +505,8 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
       <button class="tab" data-t="all" aria-pressed="true">전체</button>
       <button class="tab" data-t="nrd" aria-pressed="false">국가R&amp;D</button>
       <button class="tab" data-t="ind" aria-pressed="false">산업체</button>
-      <button class="tab" data-t="loc" aria-pressed="false">지자체 용역</button>
-      <button class="tab" data-t="ajou" aria-pressed="false">교내 규정</button>
+      <button class="tab" data-t="loc" aria-pressed="false">지자체<span class="lgt"> 용역</span></button>
+      <button class="tab" data-t="ajou" aria-pressed="false">교내<span class="lgt"> 규정</span></button>
     </div>
   </div>
   <div class="sec kwsec"><div class="sh"><h3>어떤 연구비를 쓰려고 하세요?</h3><div class="kwnav"><button type="button" class="kwb" data-d="-1" aria-label="이전 키워드">‹</button><button type="button" class="kwb" data-d="1" aria-label="다음 키워드">›</button></div></div>
@@ -502,7 +518,8 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
   </div></div>
   <div class="sec"><div class="sh"><h3 id="lh">자주 찾는 항목</h3><div class="count" id="cnt" aria-live="polite"></div></div>
   <div id="list"></div>
-  <button type="button" class="more" id="more" hidden></button></div> 
+  <button type="button" class="more" id="more" hidden></button></div>
+  <div class="inst" id="inst" hidden><img src="icons/icon-192.png" alt="" width="52" height="52"><div class="it"><b>포켓북을 홈 화면에 두세요</b><span id="inst-msg">앱처럼 아이콘을 눌러 바로 열 수 있어요.</span></div><button type="button" class="btn pri" id="inst-go">추가</button><button type="button" class="ix" id="inst-x" aria-label="안내 닫기">×</button></div> 
 </section>
 
 <section class="view" id="v-check">
@@ -797,6 +814,21 @@ $('#clr').addEventListener('click',()=>{st.q='';$('#q').value='';render();$('#q'
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;st.t=b.dataset.t;try{localStorage.setItem('rp_t',st.t)}catch(x){}render()});
 $('#list').addEventListener('click',async e=>{const ab=e.target.closest('.artbtn');if(ab){await toggleArts(ab);return}const b=e.target.closest('.card>button');if(!b)return;const c=b.parentElement,i=+c.dataset.i;c.classList.toggle('open');const o=c.classList.contains('open');b.setAttribute('aria-expanded',o);o?st.open.add(i):st.open.delete(i)});
 
+
+/* 홈 화면 설치(PWA) */
+(()=>{const box=$('#inst');if(!box)return;
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ let closed=false;try{closed=localStorage.getItem('rp_inst_x')==='1'}catch(e){}
+ if(standalone||closed)return;
+ const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ let ev=null;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;box.hidden=false});
+ if(ios){$('#inst-msg').innerHTML='Safari 아래쪽 <b>공유 버튼</b>(네모에 위쪽 화살표)을 누른 뒤 <b>‘홈 화면에 추가’</b>를 고르세요.';$('#inst-go').hidden=true;box.hidden=false}
+ $('#inst-go').addEventListener('click',async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;box.hidden=true});
+ $('#inst-x').addEventListener('click',()=>{box.hidden=true;try{localStorage.setItem('rp_inst_x','1')}catch(e){}});
+ addEventListener('appinstalled',()=>{box.hidden=true});
+})();
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 /* 점검 */
 const QS=[
  ['연구기간(또는 단계) 안에 사용했나요?','논문게재료·보고서 발간비 등 일부만 종료 후 사용 가능',['사용기간 원칙: 종료일 이전(사용기준 제22조제4항, 교외연구비 관리기준 제4조제14항).','장비·SW는 종료 2개월 전, 재료는 1개월 전 납품·검수(권장)도 확인하세요.'],'사용기간'],
