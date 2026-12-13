@@ -7,6 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="포켓북">
 <meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -414,12 +415,15 @@ nav.bar{z-index:1101}
 .kw .chip{-webkit-tap-highlight-color:transparent}
 .kv b{white-space:nowrap}
 .cres[hidden]{display:none!important}
-.inst{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 12px 14px 16px;margin-top:22px;position:relative}
+@media(prefers-color-scheme:dark){.copy img{background:#fff;padding:6px 10px;border-radius:10px;box-sizing:content-box}}
+.inst{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 8px;margin-top:22px}
 .inst[hidden]{display:none}
-.inst img{width:52px;height:52px;border-radius:14px;flex:none}
-.inst .it{flex:1;min-width:0;padding-right:10px}.inst .it>b{display:block;color:var(--navy);font-size:15.5px;margin-bottom:2px}.inst span b{color:var(--ink);font-weight:700}.inst span{font-size:13.5px;line-height:1.5;color:var(--mute)}
-.inst .btn{flex:none;min-height:40px;padding:0 16px;color:#fff}.inst .btn[hidden]{display:none}
-.inst .ix{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--mute);font-size:20px;line-height:1;padding:6px;cursor:pointer}
+.inst img{width:36px;height:36px;border-radius:11px;flex:none}
+.inst .it{flex:1;min-width:0;font-size:14.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inst .it b{color:var(--navy);font-weight:800}
+.inst .btn{flex:none;min-height:36px;padding:0 16px;border-radius:999px;color:#fff;font-size:14px}
+.inst .btn[hidden]{display:none}
+.inst .ix{flex:none;width:32px;height:32px;border:0;background:none;color:var(--mute);font-size:19px;line-height:1;cursor:pointer;border-radius:50%}
 @media(min-width:900px){.inst{display:none!important}}
 @media(max-width:639px){
  #v-find .tabs{display:grid;grid-template-columns:repeat(5,1fr);width:100%;gap:2px}
@@ -519,7 +523,7 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
   <div class="sec"><div class="sh"><h3 id="lh">자주 찾는 항목</h3><div class="count" id="cnt" aria-live="polite"></div></div>
   <div id="list"></div>
   <button type="button" class="more" id="more" hidden></button></div>
-  <div class="inst" id="inst" hidden><img src="icons/icon-192.png" alt="" width="52" height="52"><div class="it"><b>포켓북을 홈 화면에 두세요</b><span id="inst-msg">앱처럼 아이콘을 눌러 바로 열 수 있어요.</span></div><button type="button" class="btn pri" id="inst-go">추가</button><button type="button" class="ix" id="inst-x" aria-label="안내 닫기">×</button></div> 
+  <div class="inst" id="inst" hidden><img src="icons/icon-192.png" alt="" width="36" height="36"><span class="it" id="inst-msg">홈 화면에 <b>포켓북</b> 추가하기</span><button type="button" class="btn pri" id="inst-go">추가</button><button type="button" class="ix" id="inst-x" aria-label="안내 닫기">×</button></div> 
 </section>
 
 <section class="view" id="v-check">
@@ -823,7 +827,7 @@ $('#list').addEventListener('click',async e=>{const ab=e.target.closest('.artbtn
  const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  let ev=null;
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;box.hidden=false});
- if(ios){$('#inst-msg').innerHTML='Safari 아래쪽 <b>공유 버튼</b>(네모에 위쪽 화살표)을 누른 뒤 <b>‘홈 화면에 추가’</b>를 고르세요.';$('#inst-go').hidden=true;box.hidden=false}
+ if(ios){$('#inst-msg').innerHTML='<b>공유</b> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-label="공유 버튼" style="vertical-align:-2px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> → <b>홈 화면에 추가</b>';$('#inst-go').hidden=true;box.hidden=false}
  $('#inst-go').addEventListener('click',async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;box.hidden=true});
  $('#inst-x').addEventListener('click',()=>{box.hidden=true;try{localStorage.setItem('rp_inst_x','1')}catch(e){}});
  addEventListener('appinstalled',()=>{box.hidden=true});
