@@ -409,6 +409,20 @@ nav.bar{z-index:1101}
 .kw .chip:focus-visible{outline:0}.kw .chip:focus-visible .ic{outline:3px solid var(--nrd);outline-offset:2px}
 .kw .chip{-webkit-tap-highlight-color:transparent}
 .kv b{white-space:nowrap}
+.cres[hidden]{display:none!important}
+.cbox .ch{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 12px}
+.cbox .ch h3{margin:0}
+.cbox .ch span{font-size:13px;color:var(--mute)}
+@media(min-width:900px){
+ .cbox{display:block}
+ .cbox .cform{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px 16px}
+ .cbox .cres{position:static;margin-top:20px;border-left:0;border-top:1px dashed var(--line);padding:14px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:end}
+ .cbox .cres>:not(.kv){grid-column:1/-1}
+ .cbox .cres{grid-auto-flow:row dense;align-items:center}
+ .cbox .cres>.kv:not(.tot){grid-column:1}
+ .cbox .cres>.kv.tot{grid-column:2;background:light-dark(#EEF2FB,#1b2540);border-radius:14px;padding:10px 16px;margin:3px 0}
+ .cbox .warn{margin-top:16px}
+}
 .copy{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-right:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px))}
 .copy .in{max-width:none;margin:0}
 header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-right:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px))}
@@ -871,14 +885,14 @@ const CALC={
     `<p class="cn">${kind==='etc'?'기타소득: 필요경비 60%를 뺀 소득금액(지급액의 40%)에 소득세 20% + 지방소득세 2% → 지급액의 약 8.8%. 소득금액이 건당 5만원 이하(지급액 125,000원 이하)면 원천징수하지 않습니다.':'사업소득: 지급액의 소득세 3% + 지방소득세 0.3% = 3.3%.'} 세액은 10원 미만을 버립니다. 비거주 외국인은 세율이 다르니 산학협력단에 문의하세요.</p>`},
   w:'소득 구분(기타·사업)은 지급 형태로 판단합니다. 교내 자문료·강사료 단가 상한도 함께 확인하세요.',src:'소득세법(기타소득 필요경비·세율·과세최저한), 교외연구비 관리기준 별표1 외부전문기술활용비'},
  pay:{t:'연구수당',go:'연구수당',
-  f:()=>fld('c-pc','참여연구자 인건비 (현금+현물, 연구근접지원인력 제외)','예: 60,000,000')+fld('c-ps','학생인건비','예: 30,000,000')+fld('c-pu','미지급 인건비 (위에 넣지 않은 경우)','0')+fld('c-pa','연구수당 계상액 (비우면 상한으로 계산)','예: 18,000,000')+fld('c-dr','직접비 사용비율(%) (정산 시점)','예: 75')+fld('c-pn','참여연구자 수(명)','예: 4'),
+  f:()=>fld('c-pc','인건비 (현금+현물)','예: 60,000,000')+fld('c-ps','학생인건비','예: 30,000,000')+fld('c-pu','미지급 인건비','0')+fld('c-pa','연구수당 계상액 (선택)','비우면 상한으로 계산')+fld('c-dr','직접비 사용비율(%)','예: 75')+fld('c-pn','참여연구자 수(명)','예: 4'),
   r(){const base=num('#c-pc')+num('#c-ps')+num('#c-pu');if(!base)return null;const cap=Math.floor(base*.2);const a=num('#c-pa')||cap;const dr=num('#c-dr'),n=num('#c-pn');
    let h=row('수정인건비',won(base))+row('연구수당 계상 상한 (20%)',won(cap),'tot');const m=[];
    if(num('#c-pa')){h+=row('입력한 계상액',won(a));if(a>cap)m.push(`<p class="cn bad">계상액이 상한보다 ${won(a-cap)} 많습니다. 수정인건비의 20%를 넘게 계상할 수 없습니다.</p>`)}
    if(dr){const pr=Math.min(100,dr+20);h+=row(`지급 가능 비율 (${dr}%+20%p)`,pr+'%')+row('지급 가능액',won(Math.floor(Math.min(a,cap)*pr/100)),'tot');m.push(dr>=80?'<p class="cn good">직접비 사용비율이 80% 이상이라 계상액 전부를 지급할 수 있습니다.</p>':`<p class="cn">직접비 사용비율이 80%보다 낮으면 연구수당은 계상액의 ‘직접비 사용비율+20%’까지만 쓸 수 있습니다. 넘게 지급하면 그만큼 반납합니다.</p>`)}
    if(n>=2)h+=row(`1명 최대 (계상액의 70%)`,won(Math.floor(Math.min(a,cap)*.7)));
    else if(n===1)m.push('<p class="cn">연구기간 내내 연구책임자 1명만 참여하면 70% 제한 없이 지급할 수 있습니다.</p>');
-   m.push('<p class="cn">수정인건비가 원래 계획보다 줄면 줄어든 금액의 20%를 넘는 연구수당은 반납합니다. 협약 때 계획서 금액보다 늘리려면 사전승인이 필요합니다.</p>');
+   m.push('<p class="cn">인건비에는 연구근접지원인력 인건비를 넣지 않습니다. 직접비 사용비율은 정산 시점 기준입니다. 수정인건비가 원래 계획보다 줄면 줄어든 금액의 20%를 넘는 연구수당은 반납합니다. 협약 때 계획서 금액보다 늘리려면 사전승인이 필요합니다.</p>');
    return h+m.join('')},
   w:'교내: 「연구수당 지급을 위한 평가기준」으로 참여연구자 전원의 기여도를 평가한 뒤 본인 계좌로 이체합니다. 연구근접지원인력·비참여자에게는 줄 수 없고, 임금처럼 매달 정기 지급하거나 특정인에게만 몰아 주면 안 됩니다. 국가R&D 기준이며, 산업체·지자체 과제는 협약서를 따릅니다.',src:'국가연구개발사업 연구개발비 사용 기준 제26조·제73조제1항제10호, 교외연구비 관리기준 별표1 1-5'},
  stu:{t:'학생인건비',go:'학생인건비',
@@ -918,9 +932,9 @@ const CALC={
 let CK='tax';
 function calcTabs(){$('#ctabs').innerHTML=Object.entries(CALC).map(([k,c])=>`<button class="chip" type="button" data-c="${k}" aria-pressed="${k===CK}">${c.t}</button>`).join('')}
 function calcShow(){const c=CALC[CK];calcTabs();
- $('#cbox').innerHTML=`<h3>${c.t}</h3><div class="cform">${c.f()}</div><div class="cres" id="cres" aria-live="polite"></div><p class="warn">${esc(c.w)}</p><p class="note" style="margin:8px 0 0">근거: ${esc(c.src)} · <a href="#find" data-go="${esc(c.go)}">관련 규정 보기</a></p>`;
+ $('#cbox').innerHTML=`<div class="ch"><h3>${c.t}</h3><span>값을 입력하면 바로 계산됩니다.</span></div><div class="cform">${c.f()}</div><div class="cres" id="cres" aria-live="polite"></div><p class="warn">${esc(c.w)}</p><p class="note" style="margin:8px 0 0">근거: ${esc(c.src)} · <a href="#find" data-go="${esc(c.go)}">관련 규정 보기</a></p>`;
  calcRun()}
-function calcRun(){let h=null;try{h=CALC[CK].r()}catch(e){h=null}$('#cres').innerHTML=h||'<p class="cn">값을 입력하면 바로 계산됩니다.</p>'}
+function calcRun(){let h=null;try{h=CALC[CK].r()}catch(e){h=null}$('#cres').innerHTML=h||'';$('#cres').hidden=!h}
 function bindCalc(){
  $('#ckind').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('#ckind .tab').forEach(x=>x.setAttribute('aria-pressed',x===b));const c=b.dataset.k==='calc';$('#chk-pane').hidden=c;$('#calc-pane').hidden=!c;if(c&&!$('#cbox').innerHTML)calcShow()});
  $('#ctabs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;CK=b.dataset.c;calcShow()});
