@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-13T09:02+09:00",
+ "updated": "2026-12-13T13:49+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-13T09:02+09:00",
+   "at": "2026-12-13T13:49+09:00",
    "ok": true,
    "count": 6,
    "note": ""
@@ -14,7 +14,7 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-13T09:02+09:00",
+   "at": "2026-12-13T13:49+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -23,7 +23,7 @@
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-13T09:02+09:00",
+   "at": "2026-12-13T13:49+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -32,7 +32,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-13T09:02+09:00",
+   "at": "2026-12-13T13:49+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -41,10 +41,10 @@
    "name": "R&D 뉴스",
    "group": "rnd",
    "home": "https://news.google.com/search?q=%EC%82%B0%ED%95%99%ED%98%91%EB%A0%A5%EB%8B%A8&hl=ko&gl=KR&ceid=KR:ko",
-   "at": "2026-12-13T09:02+09:00",
+   "at": "2026-12-13T13:49+09:00",
    "ok": true,
    "count": 40,
-   "note": "R&D 관련 366/656건 통과 / 썸네일 36/40건"
+   "note": "R&D 관련 369/659건 통과 / 썸네일 37/40건"
   }
  },
  "items": [
@@ -211,6 +211,15 @@
    "g": "gov"
   },
   {
+   "t": "데이터로 읽는 우리 교육 제20호 발간 - 한국의 아동, 건강하게 성장하고 있는가?",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108081&lev=0&m=020402&s=moe",
+   "d": "2026-12-13",
+   "pin": false,
+   "seen": "2026-12-13",
+   "src": "moe",
+   "g": "gov"
+  },
+  {
    "t": "교육부 소관 법안 「고등교육법」 국회 본회의 통과",
    "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108067&lev=0&m=020402&s=moe",
    "d": "2026-12-10",
@@ -286,15 +295,6 @@
    "t": "해외 한국어반 3,133개교 개설,전 세계 교실에서 배우는 한국어",
    "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108040&lev=0&m=020402&s=moe",
    "d": "2026-12-09",
-   "pin": false,
-   "seen": "2026-12-09",
-   "src": "moe",
-   "g": "gov"
-  },
-  {
-   "t": "2027년 첨단산업·청년도약 인재양성 부트캠프 운영계획 공고 안내",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108020&lev=0&m=020402&s=moe",
-   "d": "2026-12-08",
    "pin": false,
    "seen": "2026-12-09",
    "src": "moe",
@@ -391,14 +391,38 @@
    "g": "gov"
   },
   {
+   "t": "벌무리 250군 지킨 명인의 월동 비결, 국가 연구개발 기술로 고도화",
+   "u": "https://www.dailian.co.kr/news/view/1726640/%EB%B2%8C%EB%AC%B4%EB%A6%AC-250%EA%B5%B0-%EC%A7%80%ED%82%A8-%EB%AA%85%EC%9D%B8-%EC%9B%94%EB%8F%99-%EB%B9%84%EA%B2%B0-2026",
+   "d": "2026-12-13",
+   "via": "데일리안",
+   "img": "https://cdnimage.dailian.co.kr/news/202612/news_1797121427728_1726640_m_1.jpeg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOM1N0bUNNN1l0MW4yXzNKSmgwYi1kbGFuV1l2TzcyZE5NajlvcnVpVkhiOGZtTVZRalJJWEhnbmxnc2hEOG9PSHM4Vlo4MW1BRlZqOUd1NjdWaEFibWpvWlhyYngzSjJucWs4UEZNRWJCeXZFZmlqUmt1Unc1ekMyN3BXdlhNYlkxMWRwZlROcWg5LURZdW5qeXp3aHRzWFlVeWMtR05WT1BFaU4wQ1VINXlTa2Y2Q0NtbnJSQVJUSkpMeTBjZXE3NGZtWXltVXNHRGxxMEhFbm9VcEZqNFItRktGdlYxbldJZkFGVmQ4eGp1SnlLV3hkcA?oc=5",
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "“출연硏 지역조직, 혁신성장 전진기지로”…NST, 지역 R&D 대전환 모색",
    "u": "https://biz.heraldcorp.com/article/10967669",
    "d": "2026-12-13",
    "via": "헤럴드경제",
    "img": "https://wimg.heraldcorp.com/news/cms/2026/12/13/news-p.v1.20261213.060cece4e0f244aa8d403ae80ce04f29_P1.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB6V2xhTDlxQmh6WkluQlBoamVVOFMza0ViWk5nN1JuOFQ3a3Q4ZHkwalhmTmRxdXV3Nk84YVpKblRIZ0xtT0pVVlVxaHczUVpXeWhqNVhB?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "강원연구개발특구 본부, 춘천·원주·강릉 연구성과 기업에 연결",
+   "u": "https://www.yna.co.kr/view/AKR20261211154700062",
+   "d": "2026-12-13",
+   "via": "연합뉴스",
+   "img": "https://img8.yna.co.kr/etc/inner/KR/2026/12/11/AKR20261211154700062_04_i_P4.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5MeF9ndDRrTnVrX3hnWnJuS2RzemtHWkZxUk4tdzd2R0dha05zSkVTU3VuVWYwc0k0Rm95eUxkdE5mOGJDZVdSLVpYVi1GNGsyTnZ5TjN4YVBVUUHSAWBBVV95cUxPUG1neGVwSFR3RGhQaUlhWW5XMUU1UGgwV0ZQcU9raTBfTk1tdlcwLURCSWJ5d3ROTGNfbk5tU1k4VWJhWTJzR3JLUnBkOWZXZlZJYW9HemJiQUZPelBiOFY?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -409,8 +433,20 @@
    "via": "Vietnam.vn",
    "img": "https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2026/12/12/1797044611832_hdt.webp",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWTdBTzNuVlJlZ20xLS00cXZvdVBDLVBoX2dBTDVSOHRHeG9FTDRaMDRJWWZzT3hrd1dZamlRYnA1cDdybHRVQkNKX0t2MlRFWDE0ejI2akllSENLbXdoSU43MDdjWVlrX1pITlFnNWVic1BYUnFwOWQwX016UDBHZDhnVmVkaVJVbmFfcnJ1UnpoTUZZNTQtSDRha2dkZGN3?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "“현장 아이디어가 정책과 기술로”…농진청, K-농업과학기술협의체 유공자 시상",
+   "u": "https://www.dailian.co.kr/news/view/1726639/%E2%80%9C%ED%98%84%EC%9E%A5-%EC%95%84%EC%9D%B4%EB%94%94%EC%96%B4-%EC%A0%95%EC%B1%85%EA%B3%BC-%EA%B8%B0%EC%88%A0%EB%A1%9C%E2%80%9D%EB%86%8D%EC%A7%84%EC%B2%AD-2026",
+   "d": "2026-12-13",
+   "via": "데일리안",
+   "img": "https://cdnimage.dailian.co.kr/news/202612/news_1797121329839_1726639_m_1.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMirgJBVV95cUxQcGVtSzVsVmpWSWd0d0VPa0xvaEloRzlLMm8tcmFvYVN1LWR4RlgxRXVXU0NVSWNBN1k0ZFQ2VDVGSTlBLWd4WjVKVDNMVmEzVkdfa0pycF8yUFJNb1dvQll2T0V2T1dITDk0RU5lTUZaVHNnV2NwZE9lT2I5bnBGMUw1SS10eFMxRmZCWXF3Uk5Nd19ETTZjczA3ZzRkNzZLVEIyNXdVSHdXWGZELVJUXzkxZVFpeWVBMnhFeWVxVGVob2JIN29XclY0dkdkNmViaG51SFB5ZUxaWnl1OEgzRG1fX1IwSElwZDV5aEpERnM1b0lVYUc2TC1veThPR2ZqODlxUWNjRHpNQnA0eHlOQlpKcnY2dGhzaGpfT1ZPcjQtUnRKSERDMkkzMUg4UQ?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -421,8 +457,20 @@
    "via": "Vietnam.vn",
    "img": "https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2026/12/12/1797074736889_hl.webp",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRk9tWVBwLTdLY1E1aElkYnktYVRQd1M0TDVLOXQ5QnF3OGc0WnlvTjNlaEozU1ZRQmFhaFNRV2FOZGJTckdzckdXM29nYnRySkpreDFsblFfZmZGaHZ0aHRCdkRPMFRvRThDeXhQMVl5MmUxUVp0eXc5TE5vRmtrRU1qX2NiM0hsNHpKcThPQ1A5alBEWnIwUmduT1VlU3dkNHlMbWd5Ull6Zw?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "국립목포대 공동실험실습관, 첨단 연구장비 활용 교육으로 산학협력 강화",
+   "u": "https://www.etnews.com/20261213000027",
+   "d": "2026-12-13",
+   "via": "전자신문",
+   "img": "https://img.etnews.com/news/article/2026/12/13/news-p.v1.20261213.a6d5a0707c77476f82bcaee2563f6c83_P1.jpeg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1XSjN6S1VrdXFTLVdTNjFqR0lPanRJT05mLTUyUldKNU5kNXAzMGFCdmpZYnZpTVVaN2tKb3NYVWZ3ay1wbU9fSFpWWE1IUQ?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -433,8 +481,8 @@
    "via": "한국공공정책신문",
    "img": "",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5ManRMbUFjVUFuQ1pNWVR0UHNFeWQ5VDJ5NVdvX3FYOWx0TjBtT0JILV9vaHF0Mkw4dFlfeWFSeFlqb1k?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -487,12 +535,14 @@
    "g": "rnd"
   },
   {
-   "t": "제주관광대학교 산학협력단·사회적협동조합 반디, 사랑의 김치·지름떡 나눔행사 개최",
-   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1uamZGNG9TTVlXbnh1RXExSHRUWnhqVk5nRjFzakotMHVJTi1sX1JNanJSVGl4bkRjT3NwcF9nTDAyVGNPWTM5dnhCWkg2STYwMFd4YXZ2dTNoclZSRjZKUmc2Smh3elk?oc=5",
+   "t": "부산대학교-성우하이텍, 산학협력 업무협약 체결",
+   "u": "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261211.99099003828",
    "d": "2026-12-11",
-   "via": "뉴스N제주",
-   "img": "https://www.bing.com/th?id=ONUT.hEf8qqxcA5p8Bvm-UbCy6g&pid=News&w=240&h=160&c=14",
+   "via": "국제신문",
+   "img": "https://db.kookje.co.kr/news2000/photo/2026/1211/L20261211.99099003828i1.jpg?48",
    "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdS1GR3pWelk2X2lIejFqYW8yTWVzbXlndUEyekhJRFgtVUNRVzZHcmc4Vk5qZVlYQThsRXNGWUhibXVKY1ZtekZkV2xNMmdiM2dFaW9jeF85U1NrdGlCN0REQzZJLWloT2R1dF9vWVFHUjB4NjhKMzJZQW03M1VBQXd0dWUtTEhJRGJUR053?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -509,13 +559,35 @@
    "g": "rnd"
   },
   {
-   "t": "부산대학교-성우하이텍, 산학협력 업무협약 체결",
-   "u": "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261211.99099003828",
+   "t": "제주관광대학교 산학협력단·사회적협동조합 반디, 사랑의 김치·지름떡 나눔행사 개최",
+   "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1uamZGNG9TTVlXbnh1RXExSHRUWnhqVk5nRjFzakotMHVJTi1sX1JNanJSVGl4bkRjT3NwcF9nTDAyVGNPWTM5dnhCWkg2STYwMFd4YXZ2dTNoclZSRjZKUmc2Smh3elk?oc=5",
    "d": "2026-12-11",
-   "via": "국제신문",
-   "img": "https://db.kookje.co.kr/news2000/photo/2026/1211/L20261211.99099003828i1.jpg?48",
+   "via": "뉴스N제주",
+   "img": "https://www.bing.com/th?id=ONUT.hEf8qqxcA5p8Bvm-UbCy6g&pid=News&w=240&h=160&c=14",
    "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdS1GR3pWelk2X2lIejFqYW8yTWVzbXlndUEyekhJRFgtVUNRVzZHcmc4Vk5qZVlYQThsRXNGWUhibXVKY1ZtekZkV2xNMmdiM2dFaW9jeF85U1NrdGlCN0REQzZJLWloT2R1dF9vWVFHUjB4NjhKMzJZQW03M1VBQXd0dWUtTEhJRGJUR053?oc=5",
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "부산대 산학협력단-성우하이텍 협약.. 공동연구/재직자 교육/인재 양성 협력체계 구축",
+   "u": "https://www.veritas-a.com/news/articleView.html?idxno=642616",
+   "d": "2026-12-11",
+   "via": "베리타스알파",
+   "img": "https://cdn.veritas-a.com/news/thumbnail/202612/642616_556875_59_v150.jpg",
+   "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1wT3B2aUs2YmJnQmZBZS1PVjZ4NjNtVWx4bVpadTdOSTU5b2tfWHo5RnZOay1BZWFvakZJaHdWa1BNOUJhMVFTdkt1RzdrdmhtOUI1RlFPaDM0c2VJZmJuM2g5M2s3Z0hJNzlCYg?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "영산대 산학협력단 위탁 양산시 탄소중립지원센터 4개 기관과 '탄소중립 거버넌스' 구축 나서",
+   "u": "https://www.veritas-a.com/news/articleView.html?idxno=642449",
+   "d": "2026-12-11",
+   "via": "베리타스알파",
+   "img": "https://cdn.veritas-a.com/news/thumbnail/202612/642449_556710_5024_v150.jpg",
+   "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5jTm5sSUpxUVA1c3lLMVVRQlEyY19BdUJjdk9lXzI1UkYwSWlzLU80VHVQVFFxOEJfTXpkaF9VbkdkSUNBUWJtVkRPQUdPb0RqVFVsTzFuYWVQYkVPNGNVNTc4YXduYUdGdFc5Qg?oc=5",
    "imgtry": true,
    "src": "rnd",
    "g": "rnd"
@@ -528,30 +600,6 @@
    "img": "https://www.bing.com/th?id=ONUT.-nSALlKnJASm4FhP0ifErg&pid=News&w=240&h=160&c=14",
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1CRWl6SEVUd01hRjhHaTNER0l4SjNEMmlob21yNGQ4UHdPSFNka3pXRWlSRHNTc1I5bmNHTC1oNUx2T3doUWJsa2IxWnhVUEctX3BEV2VRQlU1clZBcHRSNjdOOXF3cjV3bG9r?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "부산대 산학협력단-성우하이텍 협약.. 공동연구/재직자 교육/인재 양성 협력체계 구축",
-   "u": "https://www.veritas-a.com/news/articleView.html?idxno=642616",
-   "d": "2026-12-11",
-   "via": "베리타스알파",
-   "img": "https://cdn.veritas-a.com/news/thumbnail/202612/642616_556875_59_v150.jpg",
-   "pin": false,
-   "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1wT3B2aUs2YmJnQmZBZS1PVjZ4NjNtVWx4bVpadTdOSTU5b2tfWHo5RnZOay1BZWFvakZJaHdWa1BNOUJhMVFTdkt1RzdrdmhtOUI1RlFPaDM0c2VJZmJuM2g5M2s3Z0hJNzlCYg?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "영산대 산학협력단 위탁 양산시 탄소중립지원센터 4개 기관과 '탄소중립 거버넌스' 구축 나서",
-   "u": "https://www.veritas-a.com/news/articleView.html?idxno=642449",
-   "d": "2026-12-11",
-   "via": "베리타스알파",
-   "img": "https://cdn.veritas-a.com/news/thumbnail/202612/642449_556710_5024_v150.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5jTm5sSUpxUVA1c3lLMVVRQlEyY19BdUJjdk9lXzI1UkYwSWlzLU80VHVQVFFxOEJfTXpkaF9VbkdkSUNBUWJtVkRPQUdPb0RqVFVsTzFuYWVQYkVPNGNVNTc4YXduYUdGdFc5Qg?oc=5",
    "imgtry": true,
    "src": "rnd",
    "g": "rnd"
@@ -627,6 +675,18 @@
    "g": "rnd"
   },
   {
+   "t": "한국인터넷진흥원, 과기정통부 공공기관 브랜드평판 1위…연구재단 2위",
+   "u": "https://www.pinpointnews.co.kr/news/articleViewAmp.html?idxno=513182",
+   "d": "2026-12-11",
+   "via": "핀포인트뉴스",
+   "img": "https://www.bing.com/th?id=ONUT.omGytp1_ZXMqMc3og9hjwg&pid=News&w=240&h=160&c=14",
+   "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBVd0tQRi1XcHVxSXdzdU55RlA2YktHdWdtMUZlWlJUSTM2UmNwZFRYdldfNTZWaWxfSXNGWkhuQ2lRU2s1YkhXQUFDdjJUeWFnQTQ4WEx4cmlsa0hmMjdfZWlTQjlLX1ZuOWNydU5FRF9sdFluWU0w0gF3QVVfeXFMUFV3S1BGLVdwdXFJd3N1TnlGUDZiS0d1Z20xRmVaUlRJMzZSY3BkVFh2V181NlZpbF9Jc0ZaSG5DaVFTazViSFdBQUN2MlR5YWdBNDhYTHhyaWxrSGYyN19laVNCOUtfVm45Y3J1TkVEX2x0WW5ZTTA?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "연구개발특구 거점된 춘천, 강원과학기술원 설립도 박차",
    "u": "https://www.kwnews.co.kr/article/20261210501609",
    "d": "2026-12-11",
@@ -651,6 +711,18 @@
    "g": "rnd"
   },
   {
+   "t": "경남도, 연구개발장비 공동활용으로 올해 중기 51개사 지원",
+   "u": "https://www.yna.co.kr/view/AKR20261211110500052",
+   "d": "2026-12-11",
+   "via": "연합뉴스",
+   "img": "https://img1.yna.co.kr/photo/cms/2026/10/28/53/PCM20261028000053052_P4.jpg",
+   "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5PQ2RSbzZfMWxFZFFpUU5XUXZnLV9xdzhKYVNrSkZ0N1RyWF9zRzF2TEpGaEFtcG1adXphQm11d1BseXdHVXJzU0ZST21WeXlOMHV3Sk1fYXRMWXPSAWBBVV95cUxQT3h2c1YxOG1VYms3a3pITkFOa2JtZ192Rm5aa21ScE5wSDMxaHVWa3g5N1RTdUdZTF9wWFNCa2JiOWxfSTV4WThKU285X252aGNiRS1QNUE3YTZCTlZxbHo?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "부산연구개발특구 기업 2곳, 올해 우수·명예 연구소기업 선정",
    "u": "https://www.yna.co.kr/view/AKR20261211019300051",
    "d": "2026-12-11",
@@ -659,18 +731,6 @@
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5pdDBsaFVWNnNmUEhPRkh5MU1nV3R0dTc3YzBNVm5tREZfb29pZ0hwazUwcndLRnBLZHowTHItb3FtUEl5c2RRN1RJWGRKRmJ6aWVqNWhZTUQ2em_SAWBBVV95cUxNazNnOHJiVmFnZDB5bWxQbWdiVXpXc3dSOXRWQ0ZBbVBmVGFnV19GakpjUWdJb0RuQ0lYbURsT3RjVkFLOVZCbVZQY2tFRTg3aU8wUHJIbGN6LW52U21pYnk?oc=5",
    "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "경남도, 연구개발장비 공동활용으로 올해 중기 51개사 지원",
-   "u": "https://www.yna.co.kr/view/AKR20261211110500052",
-   "d": "2026-12-11",
-   "via": "연합뉴스",
-   "img": "https://img1.yna.co.kr/photo/cms/2026/10/28/53/PCM20261028000053052_P4.jpg",
-   "pin": false,
-   "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5PQ2RSbzZfMWxFZFFpUU5XUXZnLV9xdzhKYVNrSkZ0N1RyWF9zRzF2TEpGaEFtcG1adXphQm11d1BseXdHVXJzU0ZST21WeXlOMHV3Sk1fYXRMWXPSAWBBVV95cUxQT3h2c1YxOG1VYms3a3pITkFOa2JtZ192Rm5aa21ScE5wSDMxaHVWa3g5N1RTdUdZTF9wWFNCa2JiOWxfSTV4WThKU285X252aGNiRS1QNUE3YTZCTlZxbHo?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -741,8 +801,8 @@
    "via": "핀포인트뉴스",
    "img": "",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1Lc0d3VHRSMGFiY0xRajIwNzdXNng1SUVOZmdEYUN5WWtrNVFlM3F1Z2U5VThmZ1A0ejlqTFI2aFE1cEJ4TDJWdlFkSmZ5Q0VJeVlTM2tZUlVXcjdpN0Q4cTdqeGI1OVBsTGRxa0F5Z05LNmF0N1VR0gF3QVVfeXFMTUtzR3dUdFIwYWJjTFFqMjA3N1c2eDVJRU5mZ0RhQ3lZa2s1UWUzcXVnZTlVOGZnUDR6OWpMUjZoUTVwQnhMMlZ2UWRKZnlDRUl5WVMza1lSVVdyN2k3RDhxN2p4YjU5UGxMZHFrQXlnTks2YXQ3VVE?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -765,8 +825,20 @@
    "via": "뉴스H",
    "img": "https://cdn.newshyu.com/news/thumbnail/202612/1027325_262454_1927_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZdG1SZEtiV2FmSWFRVzhqbUV4OHN4YjktN05LVlFITi1OQURzLWNXODE3ZWdMNkc5WmNMNXFRaGMzV1JkaTlMVUxoLUlGeTdKa012d2dmQkhBM0taeUx0bjJxTkgtOWp1aFhF?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "한국유교문화진흥원, 대만 국립칭화대 화문문학연구소와 업무협약 체결",
+   "u": "http://www.koreasisailbo.com/2506509",
+   "d": "2026-12-11",
+   "via": "시사일보",
+   "img": "https://www.bing.com/th?id=ONUT.9uNgtUlS2Fn5zW9hIQRubQ&pid=News&w=240&h=160&c=14",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5ZMHFuQnpDNnZ0Uk1rZk9NVkRPMWRfTXMxb2J3bFFVN25nWjZNaV9uVWV0MGlLSDRsQko3aTFZeUtXM2EyMnQtMnI5d18?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -783,85 +855,14 @@
    "g": "rnd"
   },
   {
-   "t": "한국유교문화진흥원, 대만 국립칭화대 화문문학연구소와 업무협약 체결",
-   "u": "https://www.newsfire.co.kr/news/articleView.html?idxno=2029551",
-   "d": "2026-12-11",
-   "via": "뉴스파이어",
-   "img": "https://cdn.newsfire.co.kr/news/photo/202612/2029551_2029559_5503.jpg",
-   "pin": false,
-   "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMib0FVX3lxTE4yeDdOc3NwNjZYOXB3czJoMF9GY0t6bmlnc2dxWjhTWU10czh4c3dLdXZiMjVwQWFQdjFNU012eGdmYVJlUGU0VHg4VjdfMkJjb2NVcldNcEVQMGJldG5STEtRZUFEMnFWb3gtOVFkYw?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "유교문화진흥원, 대만 칭화대 연구소와 MOU",
-   "u": "https://www.briefingcc.com/news/articleView.html?idxno=24773",
-   "d": "2026-12-11",
-   "via": "www.briefingcc.com",
-   "img": "https://cdn.briefingcc.com/news/photo/202612/24773_25149_3428.jpg",
-   "pin": false,
-   "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9sRjRldkdtZUdzdTZnc3h5andXb01YZm5vMG56THU0Q2hoeDZLU1ZSTEJ5SGpRUkVnM1JmSFZ5QzRfcU9wbnlmWG1KRHA3ckFaeVVubEVfSWg5X1poRldXeXIweUhOeTRWMHlTag?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "과기정통부, 첨단연구장비 기술개발 로드맵 마련…핵심기술 자립 추진",
-   "u": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5NN1hEZ2h0YS1vanN1eGtjd1IyNjRFTDRRQnhnMzJWQ2hNQlJfT3RBV3NtQ0VNbnpYLWxjMmJFUlZaWDd2QjVMdDFDZmd1ZWxBcVVMRUJxd0x4UXpRd0VZ?oc=5",
+   "t": "과기정통부, AI 공동연구 경진대회 개최…과학기술 연구혁신 지원",
+   "u": "https://www.hellot.net/news/article.html?no=117097",
    "d": "2026-12-11",
    "via": "헬로티",
-   "img": "https://www.bing.com/th?id=ONUT.r_xA5mNCdJGClmezDc7BLg&pid=News&w=240&h=160&c=14",
+   "img": "https://www.hellot.net/data/photos/20261250/art_1796954601.jpg",
    "pin": false,
    "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "농촌진흥청, K-농업과학기술협의체 성과공유회 개최",
-   "u": "https://news.bbsi.co.kr/news/articleView.html?idxno=4124320",
-   "d": "2026-12-11",
-   "via": "BBS",
-   "img": "https://cdn.news.bbsi.co.kr/news/thumbnail/202612/4124320_793045_5310_v150.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuN1JKOERSeFB1MDcxUHdIb18wSU8xa3g0MFlKLWRTTTdoWGJORmNaUkI5aTRPX2ZwXzkwZUpHRjBzQlNlR2s5T19kX0RqOVF1WUNDVU1RTjE1QWVFRmlseFQzMU16cWUxZGRN?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "한국인터넷진흥원, 과기정통부 공공기관 브랜드평판 1위…연구재단 2위",
-   "u": "https://www.pinpointnews.co.kr/news/articleViewAmp.html?idxno=513182",
-   "d": "2026-12-11",
-   "via": "핀포인트뉴스",
-   "img": "https://www.bing.com/th?id=ONUT.omGytp1_ZXMqMc3og9hjwg&pid=News&w=240&h=160&c=14",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBVd0tQRi1XcHVxSXdzdU55RlA2YktHdWdtMUZlWlJUSTM2UmNwZFRYdldfNTZWaWxfSXNGWkhuQ2lRU2s1YkhXQUFDdjJUeWFnQTQ4WEx4cmlsa0hmMjdfZWlTQjlLX1ZuOWNydU5FRF9sdFluWU0w0gF3QVVfeXFMUFV3S1BGLVdwdXFJd3N1TnlGUDZiS0d1Z20xRmVaUlRJMzZSY3BkVFh2V181NlZpbF9Jc0ZaSG5DaVFTazViSFdBQUN2MlR5YWdBNDhYTHhyaWxrSGYyN19laVNCOUtfVm45Y3J1TkVEX2x0WW5ZTTA?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "농진청, 2026년 K-농업과학기술협의체 성과공유회 개최",
-   "u": "http://www.jeollailbo.com/news/articleViewAmp.html?idxno=819536",
-   "d": "2026-12-11",
-   "via": "전라일보",
-   "img": "",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5TeHZmTUVqYkc3VGREX2JuNXMwTXBHaWNObkUyajNZYkszOVdYVkI2UWl0bXlfUDVabVJTZ3VzTkNrSVVWM1AzNF9YQTA2UlUtek56TmRjN2V0Vk9lX21LeGRNZlpSaUNreVlWeGMwTGzSAXBBVV95cUxOU3h2Zk1FamJHN1RkRF9ibjVzME1wR2ljTm5FMmozWWJLMzlXWFZCNlFpdG15X1A1Wm1SU2d1c05Da0lVVjNQMzRfWEEwNlJVLXpOek5kYzdldFZPZV9tS3hkTWZaUmlDa3lZVnhjMExs?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "농진청, 2027년 농업 연구개발 신규 83과제 공모",
-   "u": "https://dazabi.com/insurance_magazine/article.php?id=49768",
-   "d": "2026-12-11",
-   "via": "이즈보험",
-   "img": "https://dazabi.com/insurance_magazine/uploads/images/policy-local/2026/12/korea-policy-local-57658d3cf07d852d04054bc7e1bbe7554dfa8ca4d7a83aaae913b2f502304aab.png",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB2NWVjQVhVZUE2UFQ0Yk1ja2VQdGJvdk1FMHA5aGNsNHpzd2NEWHBhQVhBOVBoOGthZjB6dFZWM2xEbzB2a1RRaFhETU80Sm1MaXdkNXJiM3l1dS0yMFZwejl1LUJlYUZueVE?oc=5",
-   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBaU1gzYi0xRFhBb2JrN3paZGxBeVRpb2FjZzE5OUNYQkEwZU1vS1J6YXQzTC1Ic3FsSlQzN3ZQdFBqVXdSSVp5TW5QbGVlLUdnQUs0V3NCRVBhSzN4RDFJ?oc=5",
    "src": "rnd",
    "g": "rnd"
   }
