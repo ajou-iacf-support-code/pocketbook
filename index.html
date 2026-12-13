@@ -303,10 +303,7 @@ textarea{border-radius:18px}
 .tab[data-t=all][aria-pressed=true],.tab[data-k][aria-pressed=true],.tab[data-g][aria-pressed=true]{color:var(--navy)}
 .tilecard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px;margin:4px 0 6px}
 .tilecard h3{margin:0 0 12px;font-size:18px;letter-spacing:-.02em;color:var(--navy)}
-#chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
-#chips .chip{min-height:52px;border-radius:16px;background:var(--bg);border:1px solid var(--line);font-weight:700;color:var(--navy);font-size:13.5px;line-height:1.25;padding:4px;text-align:center;word-break:keep-all}
-#chips .chip[aria-pressed=true]{background:var(--navyb);border-color:var(--navyb);color:#fff}
-.chip[aria-pressed=true]{background:var(--navyb);border-color:var(--navyb);color:#fff}
+.chip:not(.kw *)[aria-pressed=true]{background:var(--navyb);border-color:var(--navyb);color:#fff}
 .card,.q,.news,.cbox,.udet{border-radius:20px}
 .card{box-shadow:0 2px 10px rgba(19,43,138,.04)}
 .card.open{border-color:color-mix(in srgb,var(--navy) 35%,var(--line))}
@@ -327,8 +324,6 @@ nav.bar a[aria-current=page] svg{background:var(--yel);color:#132B8A;border-radi
 nav.bar a svg{width:22px;height:28px;padding:3px 0;box-sizing:border-box}
 @media(prefers-color-scheme:dark){.hero:before{background:#22389a}}
 @media(min-width:640px){
- #chips{grid-template-columns:repeat(7,minmax(0,1fr))}
- #chips .chip{min-height:60px;border-radius:18px;font-size:15px}
  .hero h2{font-size:30px}.hero img{width:140px;height:140px}
 }
 @media(min-width:900px){
@@ -356,6 +351,49 @@ nav.bar a svg{width:22px;height:28px;padding:3px 0;box-sizing:border-box}
  .toast{left:50%}
 }
 @media(min-width:900px) and (max-width:1180px){#v-find .hero .bub{display:none}}
+
+/* 2026.12 찾기 화면 수정안 */
+main{padding:20px max(5vw,18px) 32px}
+.hero{margin-bottom:22px}
+.search{padding:0 0 4px}
+#clr{visibility:hidden}.sbox.has #clr{visibility:visible}
+.sec{margin-top:30px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 14px}
+.sh h3{margin:0;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.sh .count{margin:0;padding:0;font-size:13.5px;color:var(--mute)}
+.kwnav{display:none;gap:6px}
+.kwb{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--navy);font-size:22px;line-height:1;cursor:pointer}
+.kw{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);grid-auto-columns:calc((100% - 36px)/4.4);gap:18px 12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 2px 6px;margin:0 -2px;overscroll-behavior-x:contain}
+.kw::-webkit-scrollbar{display:none}
+.kw button{scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;letter-spacing:-.02em;word-break:keep-all;text-align:center;line-height:1.3}
+.kw .ic{width:58px;height:58px;border-radius:20px;background:light-dark(#EEF2FB,#1b2540);display:grid;place-items:center;color:var(--navy);transition:background .15s}
+.kw .ic svg{width:28px;height:28px}
+.kw button:hover .ic{background:light-dark(#E0E8FA,#24315a)}
+.kw button[aria-pressed=true] .ic{background:var(--navyb);color:var(--yel)}
+.kw button[aria-pressed=true]{color:var(--navy);font-weight:800}
+.qk{display:grid;gap:10px}
+.qc{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.qc .qi{grid-row:1/3;width:44px;height:44px;border-radius:14px;background:var(--yel);color:#132B8A;display:grid;place-items:center;font-weight:800;font-size:19px}
+.qc b{font-size:16px;letter-spacing:-.02em}.qc small{font-size:13px;color:var(--mute)}
+.qc:hover{border-color:color-mix(in srgb,var(--navy) 40%,var(--line))}
+#list{display:grid;gap:12px}
+#list .card{margin:0}
+.more{display:block;width:100%;margin-top:14px;min-height:52px;border-radius:16px;border:1px dashed color-mix(in srgb,var(--navy) 35%,var(--line));background:transparent;color:var(--navy);font-weight:700;font-size:15px;cursor:pointer}
+.more:hover{background:var(--soft)}
+@media(min-width:640px){
+ .kw{grid-template-rows:auto;grid-auto-columns:calc((100% - 84px)/8);gap:12px}
+ .qk{grid-template-columns:repeat(3,1fr);gap:14px}
+}
+@media(min-width:900px){
+ .sec{margin-top:44px}
+ .sh h3{font-size:22px}
+ .kwnav{display:flex}
+ .kw{grid-auto-columns:calc((100% - 120px)/9);gap:15px}
+ .kw .ic{width:72px;height:72px;border-radius:24px}.kw .ic svg{width:34px;height:34px}
+ .kw button{font-size:15px;gap:10px}
+ .qc{padding:22px 24px}
+ #list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}
+}
 @media(prefers-reduced-motion:no-preference){.card.open .body{animation:fd .18s ease-out}@keyframes fd{from{opacity:0;transform:translateY(-4px)}}}
 </style>
 </head>
@@ -369,7 +407,7 @@ nav.bar a svg{width:22px;height:28px;padding:3px 0;box-sizing:border-box}
 <main>
 <div id="stat" class="note" role="status" hidden style="margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--hi);color:var(--ink)"></div>
 <section class="view" id="v-find">
-  <div class="hero"><div class="ht"><span class="eb">2026.12.9. 기준</span><h2>연구비 쓰기 전에,<br>치토랑 먼저 찾아봐요</h2><p>국가R&amp;D·산업체·지자체·교내 규정을 한 번에 찾아요.</p></div><span class="bub">규정 6개, 조문 284개<br>제가 다 읽어 뒀어요!</span><img src="img/chito-laptop.png" alt="노트북을 든 치토" width="200" height="200"></div>
+  <div class="hero"><div class="ht"><span class="eb">2026.12.9. 기준</span><h2>연구비 쓰기 전에,<br>치토랑 먼저 찾아봐요</h2><p>국가R&amp;D·산업체·지자체·교내 규정을 한 번에 찾아요.</p></div><img src="img/chito-laptop.png" alt="노트북을 든 치토" width="200" height="200"></div>
   <div class="search">
     <div class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="예: 회의비 식대, 자문료, 장비 3천만원" aria-label="규정 검색" autocomplete="off">
@@ -382,13 +420,20 @@ nav.bar a svg{width:22px;height:28px;padding:3px 0;box-sizing:border-box}
       <button class="tab" data-t="ajou" aria-pressed="false">교내 규정</button>
     </div>
   </div>
-  <div class="tilecard"><h3>어떤 연구비를 쓰려고 하세요?</h3><div class="chips" id="chips" aria-label="자주 찾는 상황"></div></div>
-  <div class="count" id="cnt" aria-live="polite"></div>
-  <div id="list"></div> 
+  <div class="sec kwsec"><div class="sh"><h3>어떤 연구비를 쓰려고 하세요?</h3><div class="kwnav"><button type="button" class="kwb" data-d="-1" aria-label="이전 키워드">‹</button><button type="button" class="kwb" data-d="1" aria-label="다음 키워드">›</button></div></div>
+  <div class="kw" id="chips" aria-label="비목별 바로가기"></div></div>
+  <div class="sec" id="quick"><div class="qk">
+   <a class="qc" href="#ask"><span class="qi">?</span><b>상황을 문장으로 질문</b><small>근거 조문을 붙여 AI에게 물어봐요</small></a>
+   <a class="qc" href="#check" data-calc="1"><span class="qi">₩</span><b>금액 계산기</b><small>회의비·식대·여비를 바로 계산</small></a>
+   <a class="qc" href="#news"><span class="qi">D</span><b>IRIS 공고 마감</b><small>마감 임박 사업공고를 확인</small></a>
+  </div></div>
+  <div class="sec"><div class="sh"><h3 id="lh">자주 찾는 항목</h3><div class="count" id="cnt" aria-live="polite"></div></div>
+  <div id="list"></div>
+  <button type="button" class="more" id="more" hidden></button></div> 
 </section>
 
 <section class="view" id="v-check">
-  <div class="hero"><div class="ht"><span class="eb">점검</span><h2>집행 점검과 계산기</h2><p>헷갈리는 금액은 바로 계산하고, 집행 전 체크리스트로 한 번 더 확인하세요.</p></div><img src="img/chito-study.png" alt="공부하는 치토" width="200" height="200"></div>
+  <div class="hero"><div class="ht"><span class="eb">점검</span><h2>집행 점검과 계산기</h2><p>헷갈리는 금액은 바로 계산하고, 집행 전 체크리스트로 한 번 더 확인하세요.</p></div></div>
   <div class="tabs" role="group" aria-label="점검 구분" id="ckind">
     <button class="tab" data-k="chk" aria-pressed="true">집행 점검</button>
     <button class="tab" data-k="calc" aria-pressed="false">계산기</button>
@@ -409,7 +454,7 @@ nav.bar a svg{width:22px;height:28px;padding:3px 0;box-sizing:border-box}
 </section>
 
 <section class="view" id="v-news">
-  <div class="hero"><div class="ht"><span class="eb">소식</span><h2>연구비·R&amp;D 소식</h2><p>IRIS 사업공고, 정부 보도자료, R&amp;D 뉴스를 하루 세 번 모아 보여 드려요. 제목을 누르면 원문으로 이동합니다.</p></div><img src="img/chito-megaphone.png" alt="확성기를 든 치토" width="200" height="200"></div>
+  <div class="hero"><div class="ht"><span class="eb">소식</span><h2>연구비·R&amp;D 소식</h2><p>IRIS 사업공고, 정부 보도자료, R&amp;D 뉴스를 하루 세 번 모아 보여 드려요. 제목을 누르면 원문으로 이동합니다.</p></div></div>
   <div class="tabs" role="group" aria-label="소식 구분" id="ngrp">
     <button class="tab" data-g="iris" aria-pressed="true">IRIS 사업공고</button>
     <button class="tab" data-g="gov" aria-pressed="false">정부 보도자료</button>
@@ -421,7 +466,7 @@ nav.bar a svg{width:22px;height:28px;padding:3px 0;box-sizing:border-box}
 </section>
 
 <section class="view" id="v-ask">
-  <div class="hero"><div class="ht"><span class="eb">질문</span><h2>AI에게 묻고,<br class="mbr"> 근거 조문까지</h2><p>상황을 적으면 관련 규정을 찾아 붙여 아주LLM·Claude·ChatGPT·Gemini에 바로 물어볼 수 있어요. 아주대 구성원은 아주LLM을 권장합니다.</p></div><img src="img/chito-thumb.png" alt="엄지를 든 치토" width="200" height="200"></div>
+  <div class="hero"><div class="ht"><span class="eb">질문</span><h2>AI에게 묻고,<br class="mbr"> 근거 조문까지</h2><p>상황을 적으면 관련 규정을 찾아 붙여 아주LLM·Claude·ChatGPT·Gemini에 바로 물어볼 수 있어요. 아주대 구성원은 아주LLM을 권장합니다.</p></div></div>
   <textarea id="aq" placeholder="예: 산업체 과제에서 같은 연구실 박사후연구원에게 자문료를 줄 수 있나요?"></textarea>
   <div class="tabs" role="group" aria-label="과제 유형" id="aty">
     <button class="tab" data-t="all" aria-pressed="true">유형 모름</button>
@@ -459,7 +504,7 @@ nav.bar a svg{width:22px;height:28px;padding:3px 0;box-sizing:border-box}
 </section>
 
 <section class="view" id="v-stat">
-  <div class="hero"><div class="ht"><span class="eb">통계</span><h2>전국대학<br class="mbr"> 교외연구비 현황</h2><p id="ulead">대학알리미 공시 자료를 지도에 표시합니다. 원 크기는 연구비 규모입니다. 원이나 목록의 대학을 누르면 자세히 볼 수 있습니다.</p></div><img src="img/chito-wave.png" alt="손을 흔드는 치토" width="200" height="200"></div>
+  <div class="hero"><div class="ht"><span class="eb">통계</span><h2>전국대학<br class="mbr"> 교외연구비 현황</h2><p id="ulead">대학알리미 공시 자료를 지도에 표시합니다. 원 크기는 연구비 규모입니다. 원이나 목록의 대학을 누르면 자세히 볼 수 있습니다.</p></div></div>
   <div class="ubar">
     <div class="seg" id="uyear" role="group" aria-label="실적 연도"></div>
     <div class="seg" id="umet" role="group" aria-label="기준">
@@ -491,7 +536,7 @@ nav.bar a svg{width:22px;height:28px;padding:3px 0;box-sizing:border-box}
 </section>
 
 <section class="view" id="v-rules">
-  <div class="hero"><div class="ht"><span class="eb">규정</span><h2>수록 규정과 원문</h2><p>조문 요약을 넣은 규정에는 ‘요약 수록’ 표시가 있습니다. 나머지는 원문 링크로 연결합니다.</p></div><img src="img/chito-study.png" alt="공부하는 치토" width="200" height="200"></div>
+  <div class="hero"><div class="ht"><span class="eb">규정</span><h2>수록 규정과 원문</h2><p>조문 요약을 넣은 규정에는 ‘요약 수록’ 표시가 있습니다. 나머지는 원문 링크로 연결합니다.</p></div></div>
   <div id="rlist"></div>
   <div class="report"><img src="img/chito-megaphone.png" alt="" width="48" height="52"><div><b>연구비 부당집행 신고</b><span>산학감사팀(연암관 1107호) · 전화 031-219-1705, 1707 · 실명 제보 원칙, 제보자 신원 보호.</span></div></div>
 </section>
@@ -625,11 +670,12 @@ function bindNews(){
 async function loadAuto(){try{const r=await fetch('news.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;AUTO=await r.json()}catch(e){AUTO=false}news()}
 function markSeen(){const now=new Date();const latest=Math.max(0,...allNews().filter(x=>x.g==='iris'&&x.dt&&x.dt<=now).map(x=>+x.dt));try{localStorage.setItem('rp_seen',latest)}catch(e){}$('#ndot').classList.remove('on')}
 function status(m){const el=$('#stat');el.textContent=m;el.hidden=!m}
-const CATS=['회의비','식대','출장','자문료','학생인건비','장비 3천만원','연구혁신비','직접구매','간접비','연구수당','소프트웨어','정산','부가세','선수수익'];
+const KW=[["회의비", "회의비", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16v9H9l-5 4z\"/><path d=\"M8 10h8\"/></svg>"], ["출장", "출장", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 13l18-7-5 14-4-6z\"/><path d=\"M12 14l9-8\"/></svg>"], ["야근 식대", "야근", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 3v8a2 2 0 0 0 4 0V3M9 11v10\"/><path d=\"M16 3c-1.5 2-2 4-2 7h3V3zM17 10v11\"/></svg>"], ["자문료", "자문료", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.5 20a5.5 5.5 0 0 1 11 0\"/><path d=\"M16 9h5M16 13h4\"/></svg>"], ["학생인건비", "학생인건비", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 9l10-5 10 5-10 5z\"/><path d=\"M6 11v5c3 2.5 9 2.5 12 0v-5\"/></svg>"], ["인건비", "참여연구자 인건비", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"7.5\" r=\"3.5\"/><path d=\"M5 21a7 7 0 0 1 14 0\"/></svg>"], ["재료·구매", "직접구매", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 4h2.5l2.2 11h10.6L20.5 7H7\"/><circle cx=\"9.5\" cy=\"19\" r=\"1.4\"/><circle cx=\"17\" cy=\"19\" r=\"1.4\"/></svg>"], ["장비", "장비", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 3v6l-4 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-4-9V3\"/><path d=\"M8 3h8M7.5 15h9\"/></svg>"], ["소프트웨어", "소프트웨어", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/><path d=\"M10 8l-2 2 2 2M14 8l2 2-2 2\"/></svg>"], ["학회·교육", "학회비", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z\"/><path d=\"M20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z\"/></svg>"], ["연구수당", "연구수당", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M8 9l2 6 2-5 2 5 2-6M7.5 12h9\"/></svg>"], ["연구혁신비", "연구혁신비", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/></svg>"], ["간접비", "간접비", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V10l8-6 8 6v10z\"/><path d=\"M10 20v-6h4v6\"/></svg>"], ["위탁", "위탁", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8h12l-3-3M20 16H8l3 3\"/></svg>"], ["계획 변경", "변경", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16z\"/><path d=\"M13 7l4 4\"/></svg>"], ["증빙", "증빙", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M14 3v5h5M9 13h7M9 17h5\"/></svg>"], ["정산", "정산", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4\"/></svg>"], ["부가세", "부가가치세", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M19 5L5 19\"/><circle cx=\"7\" cy=\"7\" r=\"2.5\"/><circle cx=\"17\" cy=\"17\" r=\"2.5\"/></svg>"]];
+const FEAT=['연구비는 언제까지 쓸 수 있나','회의비와 회의 식대','출장비(국내·국외)','전문가 활용비(자문료·강사료·번역료)','연구재료비와 직접구매 한도','어느 과제든 계상할 수 없는 비용'];
 const TN={nrd:'국가R&D',ind:'산업체',loc:'지자체 용역',ajou:'교내 규정'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let st={q:'',t:'all',open:new Set()};
+let st={q:'',t:'all',open:new Set(),all:false};
 try{const v=localStorage.getItem('rp_t');if(v)st.t=v}catch(e){}
 const terms=q=>q.trim().toLowerCase().split(/\s+/).filter(Boolean);
 const hl=(s,ts)=>{let h=esc(s);for(const w of ts){const e=esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp(e,'gi'),m=>'<mark>'+m+'</mark>')}return h};
@@ -652,8 +698,13 @@ async function toggleArts(btn){const box=btn.closest('.ref').nextElementSibling;
   box.hidden=false;btn.setAttribute('aria-expanded','true');btn.textContent='조문 닫기'}
 function render(){
   const ts=terms(st.q);
-  const rows=D.filter(d=>(st.t==='all'||d.ty.includes(st.t))&&ts.every(w=>d.h.includes(w)));
-  $('#cnt').textContent=rows.length?`${rows.length}개 항목`+(st.q?` · “${st.q}”`:''):'';
+  const all=D.filter(d=>(st.t==='all'||d.ty.includes(st.t))&&ts.every(w=>d.h.includes(w)));
+  const home=!ts.length&&!st.all;let rows=all;
+  if(home){rows=FEAT.map(t=>all.find(d=>d.t===t)).filter(Boolean);for(const d of all){if(rows.length>=6)break;if(!rows.includes(d))rows.push(d)}}
+  $('#lh').textContent=home?'자주 찾는 항목':ts.length?'찾은 항목':'전체 항목';
+  $('#cnt').textContent=home?'':all.length?`${all.length}개`+(st.q?` · “${st.q}”`:''):'';
+  const mb=$('#more');mb.hidden=!(home&&all.length>rows.length)&&!(st.all&&!ts.length);mb.textContent=home?`전체 ${all.length}개 항목 보기`:'자주 찾는 항목만 보기';
+  $('.sbox').classList.toggle('has',!!st.q);
   $('#list').innerHTML=rows.length?rows.map(d=>{
     const o=st.open.has(d.i)||(ts.length&&rows.length<=3);
     return `<article class="card${o?' open':''}" data-i="${d.i}"><button type="button" aria-expanded="${o}"><div class="ct">${hl(d.t,ts)}</div><div class="cs">${hl(d.s,ts)}</div><div class="badges">${d.ty.map(t=>`<span class="b ${t}">${TN[t]}</span>`).join('')}<span class="b cat">${esc(d.c)}</span></div></button><div class="body"><ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>${d.w?`<div class="warn">확인 필요 · ${esc(d.w)}</div>`:''}<div class="refs">${d.r.map(([k,a])=>`<div class="ref"><span><b>${esc(S[k].n)}</b> ${esc(a)}</span><span class="ra">${RTC.has(k)&&/제\s*\d+\s*조|별표/.test(a)?`<button type="button" class="artbtn" data-k="${esc(k)}" data-a="${esc(a)}" aria-expanded="false">조문 보기</button>`:''}${S[k].u?`<a href="${esc(S[k].u)}" target="_blank" rel="noopener">${/etcResourceDown/.test(S[k].u)?'내려받기':'원문'}</a>`:''}</span></div><div class="artbox" hidden></div>`).join('')}</div></div></article>`}).join('')
@@ -661,7 +712,10 @@ function render(){
   document.querySelectorAll('#v-find .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===st.t));
   document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.q));
 }
-$('#chips').innerHTML=CATS.map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="false">${esc(c)}</button>`).join('');
+$('#chips').innerHTML=KW.map(([n,q,ic])=>`<button class="chip" type="button" data-c="${esc(q)}" aria-pressed="false"><span class="ic">${ic}</span>${esc(n)}</button>`).join('');
+document.querySelector('.kwnav').addEventListener('click',e=>{const b=e.target.closest('.kwb');if(!b)return;const k=$('#chips');k.scrollBy({left:+b.dataset.d*k.clientWidth*.8,behavior:'smooth'})});
+$('#more').addEventListener('click',()=>{st.all=!st.all;render()});
+document.querySelector('[data-calc]').addEventListener('click',()=>setTimeout(()=>{const t=document.querySelector('#ckind [data-k=calc]');if(t)t.click()},60));
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.q=st.q===b.dataset.c?'':b.dataset.c;$('#q').value=st.q;render()});
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
 $('#clr').addEventListener('click',()=>{st.q='';$('#q').value='';render();$('#q').focus()});
