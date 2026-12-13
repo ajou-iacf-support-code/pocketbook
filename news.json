@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-13T18:49+09:00",
+ "updated": "2026-12-14T08:59+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-13T18:49+09:00",
+   "at": "2026-12-14T08:59+09:00",
    "ok": true,
    "count": 6,
    "note": ""
@@ -14,7 +14,7 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-13T18:49+09:00",
+   "at": "2026-12-14T08:59+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -23,7 +23,7 @@
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-13T18:49+09:00",
+   "at": "2026-12-14T08:59+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -32,7 +32,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-13T18:49+09:00",
+   "at": "2026-12-14T08:59+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -41,10 +41,10 @@
    "name": "R&D 뉴스",
    "group": "rnd",
    "home": "https://news.google.com/search?q=%EC%82%B0%ED%95%99%ED%98%91%EB%A0%A5%EB%8B%A8&hl=ko&gl=KR&ceid=KR:ko",
-   "at": "2026-12-13T18:49+09:00",
+   "at": "2026-12-14T08:59+09:00",
    "ok": true,
    "count": 40,
-   "note": "R&D 관련 364/661건 통과 / 썸네일 37/40건"
+   "note": "R&D 관련 353/658건 통과 / 썸네일 37/40건"
   }
  },
  "items": [
@@ -121,6 +121,15 @@
    "g": "iris"
   },
   {
+   "t": "감염병 위험 관리, 인공지능으로 더 똑똑하게 가상 모형으로 더 안전하게!",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188087",
+   "d": "2026-12-14",
+   "pin": false,
+   "seen": "2026-12-14",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
    "t": "과기정통부, 알뜰폰 업계 정보보호 민관 합동 긴급 점검 회의 개최",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188089",
    "d": "2026-12-11",
@@ -195,15 +204,6 @@
   {
    "t": "내년 1분기, 첨단연구장비 기술개발 단계별 이행안 마련 추진",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188076",
-   "d": "2026-12-11",
-   "pin": false,
-   "seen": "2026-12-10",
-   "src": "msit",
-   "g": "gov"
-  },
-  {
-   "t": "과기정통부, 제조 인공지능 혁신의 거점이 될 ‘경남 이노베이션아카데미’ 신설",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188080",
    "d": "2026-12-11",
    "pin": false,
    "seen": "2026-12-10",
@@ -391,6 +391,30 @@
    "g": "gov"
   },
   {
+   "t": "2026 광운대학교 산학협력단 스타트업 CEO AI 청약 판단·입주 지원 플랫폼을 개발한 기업 부프로",
+   "u": "https://magazine.hankyung.com/job-joy/article/202612136974d",
+   "d": "2026-12-13",
+   "via": "한경매거진",
+   "img": "https://img.hankyung.com/photo/202612/AD.46730880.1.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB6ZldXamFBeGx0TTVlQUpRT0FaZXMxWF9sUDdRb2YzejdnREVBZFpTeWx2THRya05FdV9IcEMwNUowR1N0Y1FycWVTYnA5NmVYc1BWTERSeUwtMXF4Q0NtbjVMNFJUdWtjTEVF?oc=5",
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "2026 광운대학교 산학협력단 스타트업 CEO 건축 및 건설 소프트웨어 교육 시장을 에듀테크 플랫폼 형태로 혁신하는 기업 렉터스",
+   "u": "https://magazine.hankyung.com/job-joy/article/202612136972d",
+   "d": "2026-12-13",
+   "via": "한경매거진",
+   "img": "https://img.hankyung.com/photo/202612/AD.46730876.1.jpg",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTE90MXVhdFN4U3FwdC1ZZjlhWk1hR3FyemNSR1FNTmtkeDRvcks4QlhOZklTVXBiN3hjTTYtUHk2UHBNWUtLVWdPSHctTzFkZWVzTng5YWtpTnFUSTVUM0RJa083UlJkS3hpcG9r?oc=5",
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "벌무리 250군 지킨 명인의 월동 비결, 국가 연구개발 기술로 고도화",
    "u": "https://www.dailian.co.kr/news/view/1726640/%EB%B2%8C%EB%AC%B4%EB%A6%AC-250%EA%B5%B0-%EC%A7%80%ED%82%A8-%EB%AA%85%EC%9D%B8-%EC%9B%94%EB%8F%99-%EB%B9%84%EA%B2%B0-2026",
    "d": "2026-12-13",
@@ -427,14 +451,14 @@
    "g": "rnd"
   },
   {
-   "t": "과학기술 관련 기업이 번창할 수 있도록 구현상의 병목 현상을 제거합니다. - Vietnam.v",
-   "u": "https://www.vietnam.vn/ko/thao-go-diem-nghen-thuc-thi-de-doanh-nghiep-khoa-hoc-va-cong-nghe-but-pha",
+   "t": "창조적 파괴 가능한 R&D, 어떻게 해야 할까?",
+   "u": "https://www.unipress.co.kr/news/articleView.html?idxno=15807",
    "d": "2026-12-13",
-   "via": "Vietnam.vn",
-   "img": "https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2026/12/12/1797044611832_hdt.webp",
+   "via": "대학지성 In&Out",
+   "img": "https://www.bing.com/th?id=ONUT.p5G2fxxjb80KbFMtqEqfsg&pid=News&w=240&h=160&c=14",
    "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWTdBTzNuVlJlZ20xLS00cXZvdVBDLVBoX2dBTDVSOHRHeG9FTDRaMDRJWWZzT3hrd1dZamlRYnA1cDdybHRVQkNKX0t2MlRFWDE0ejI2akllSENLbXdoSU43MDdjWVlrX1pITlFnNWVic1BYUnFwOWQwX016UDBHZDhnVmVkaVJVbmFfcnJ1UnpoTUZZNTQtSDRha2dkZGN3?oc=5",
    "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9PTnV3bHNfdUtzNjE2TWE0cUYzZThQY3RiY0t1cXFtbGhGbElvbHpkamQxTVhnY1ZkT2lIYUVhNlNJeVU1SUxlbU81MWxCOTdPRUt0REJjamxlX29lYXp6VGVFSWRsZUFlR1ZkOA?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -446,6 +470,18 @@
    "img": "https://cdnimage.dailian.co.kr/news/202612/news_1797121329839_1726639_m_1.jpg",
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMirgJBVV95cUxQcGVtSzVsVmpWSWd0d0VPa0xvaEloRzlLMm8tcmFvYVN1LWR4RlgxRXVXU0NVSWNBN1k0ZFQ2VDVGSTlBLWd4WjVKVDNMVmEzVkdfa0pycF8yUFJNb1dvQll2T0V2T1dITDk0RU5lTUZaVHNnV2NwZE9lT2I5bnBGMUw1SS10eFMxRmZCWXF3Uk5Nd19ETTZjczA3ZzRkNzZLVEIyNXdVSHdXWGZELVJUXzkxZVFpeWVBMnhFeWVxVGVob2JIN29XclY0dkdkNmViaG51SFB5ZUxaWnl1OEgzRG1fX1IwSElwZDV5aEpERnM1b0lVYUc2TC1veThPR2ZqODlxUWNjRHpNQnA0eHlOQlpKcnY2dGhzaGpfT1ZPcjQtUnRKSERDMkkzMUg4UQ?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "과학기술 관련 기업이 번창할 수 있도록 구현상의 병목 현상을 제거합니다. - Vietnam.v",
+   "u": "https://www.vietnam.vn/ko/thao-go-diem-nghen-thuc-thi-de-doanh-nghiep-khoa-hoc-va-cong-nghe-but-pha",
+   "d": "2026-12-13",
+   "via": "Vietnam.vn",
+   "img": "https://vstatic.vietnam.vn/vietnam/resource/IMAGE/2026/12/12/1797044611832_hdt.webp",
+   "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWTdBTzNuVlJlZ20xLS00cXZvdVBDLVBoX2dBTDVSOHRHeG9FTDRaMDRJWWZzT3hrd1dZamlRYnA1cDdybHRVQkNKX0t2MlRFWDE0ejI2akllSENLbXdoSU43MDdjWVlrX1pITlFnNWVic1BYUnFwOWQwX016UDBHZDhnVmVkaVJVbmFfcnJ1UnpoTUZZNTQtSDRha2dkZGN3?oc=5",
    "imgtry": true,
    "src": "rnd",
    "g": "rnd"
@@ -469,8 +505,8 @@
    "via": "웹이코노미",
    "img": "https://cdn.webeconomy.co.kr/news/photo/202612/2400766_1212411_1814.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMickFVX3lxTFBBMlBPXzdva2E0U3VFUnVfdlFRclpITEdya1dhSDlzdUNwaWRJQl8tU3FEeU5VVE5ESjBEd3lPaGhULU40azVhQm5OSHBtOGU5dUVoLTdFOGZWUWZOMDA5UzgyT0FJMUpJZXdTVHFZU1FHdw?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -487,21 +523,21 @@
    "g": "rnd"
   },
   {
-   "t": "지니너스 내년 첫 항암제 기술이전 목표",
-   "u": "https://www.msn.com/ko-kr/%EA%B8%B0%EC%88%A0/%EC%83%9D%EB%AA%85-%EA%B3%B5%ED%95%99/%EC%A7%80%EB%8B%88%EB%84%88%EC%8A%A4-%EB%82%B4%EB%85%84-%EC%B2%AB-%ED%95%AD%EC%95%94%EC%A0%9C-%EA%B8%B0%EC%88%A0%EC%9D%B4%EC%A0%84-%EB%AA%A9%ED%91%9C/ar-AA2jr9SC",
+   "t": "[2026 광운대학교 산학협력단 스타트업 CEO] 작은 브랜드가 제품을 알리고 고객을 만날 수 있는 서비스를 만드는 기업 ‘데이크'",
+   "u": "https://magazine.hankyung.com/job-joy/article/202612136970d",
    "d": "2026-12-13",
-   "via": "한국경제 on MSN",
-   "img": "https://www.bing.com/th?id=ONUT.rveKZXyGC61qi5lRabkhvw&pid=News&w=240&h=160&c=14",
+   "via": "매거진한경",
+   "img": "https://www.bing.com/th?id=ONUT.lJMaFGCSMxuQHsOjSHg_kA&pid=News&w=240&h=160&c=14",
    "pin": false,
    "src": "rnd",
    "g": "rnd"
   },
   {
-   "t": "과기정통부, 내년 초광역 연구산업 클러스터 2곳 지정…연구산업 판 키운다",
-   "u": "https://www.msn.com/ko-kr/money/%EA%B2%BD%EC%A0%9C/%EA%B3%BC%EA%B8%B0%EC%A0%95%ED%86%B5%EB%B6%80-%EB%82%B4%EB%85%84-%EC%B4%88%EA%B4%91%EC%97%AD-%EC%97%B0%EA%B5%AC%EC%82%B0%EC%97%85-%ED%81%B4%EB%9F%AC%EC%8A%A4%ED%84%B0-2%EA%B3%B3-%EC%A7%80%EC%A0%95-%EC%97%B0%EA%B5%AC%EC%82%B0%EC%97%85-%ED%8C%90-%ED%82%A4%EC%9A%B4%EB%8B%A4/ar-AA2jrNxV",
+   "t": "[2026 광운대학교 산학협력단 스타트업 CEO] 간호사의 차트 자동화 AI 솔루션 ‘케어노트’ 개발한 기업 ‘케어마인더’",
+   "u": "https://magazine.hankyung.com/job-joy/article/202612136985d",
    "d": "2026-12-13",
-   "via": "전자신문 on MSN",
-   "img": "https://www.bing.com/th?id=ONUT.vjzQ4SdfbKC9-ZzAgH7ZbQ&pid=News&w=240&h=160&c=14",
+   "via": "매거진한경",
+   "img": "https://www.bing.com/th?id=ONUT.A5x1C7t6XjlrkY6HhEhDWQ&pid=News&w=240&h=160&c=14",
    "pin": false,
    "src": "rnd",
    "g": "rnd"
@@ -513,8 +549,8 @@
    "via": "일간제주",
    "img": "https://cdn.ilganjeju.com/news/thumbnail/202605/146430_170338_488_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTE81d01FdnU2SzRGSTZaYlhTRG1CMHBuaVlmSjFTQ21jODJBMmdYUHhicHUtUlAxTzU0RjhJaXBOejllaG9JeU04ejRnOFB5NkhiOUtxRFotVDJIdFpXVHBTdzJ0a0NGUV84d0JfYw?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -567,25 +603,49 @@
    "g": "rnd"
   },
   {
+   "t": "과기정통부, 내년 비수도권 초광역 연구산업 클러스터 2곳 지정",
+   "u": "https://dosyahaber.com/post/ko-5f787565-17537384604775",
+   "d": "2026-12-12",
+   "via": "Dosya Haber",
+   "img": "https://media1.dosyahaber.com/images/2026/12/1200/ko-19-ai-defc7f.webp",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5DWHljX3dheW9Ia2V5WXlJVHFyMlItN1BFUjhqRl9ta1JRLUpkcXR6aEYxd3l3VjZ6T3VUWDhieGRCRWxtODJXcVZMelloRUFvOHVubDJYamd3aGZwRk1sOGY5ZWc?oc=5",
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "국립목포대, 첨단 연구장비 교육 16회 운영…산학협력·실무교육 강화",
    "u": "https://www.ajunews.com/view/20261212171508972",
    "d": "2026-12-12",
    "via": "아주경제",
    "img": "https://image.ajunews.com/content/image/2026/12/12/20261212171640950896.jpg",
    "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5vOGhrRmJqRDd3U2FMZTZ6Um9LdTlXaW1oaEU2WW9PcXptV3lydGpzZVdpbmRmcjJUQkhjQkRzRTVqZU4yM3hFZDU2MURoNlhRV2RzQVZLZXZ0QdIBWEFVX3lxTFBsTHpXZjY2TjFNcWRHbS05VGdiNFFGQUNHMkZvSU9aMHIwdUZTY3MzTVpaaElZQU5FZjBjRE90cnJrRFl3SGwzM0x4c1dwdmU4ak15MUlMbkk?oc=5",
    "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5vOGhrRmJqRDd3U2FMZTZ6Um9LdTlXaW1oaEU2WW9PcXptV3lydGpzZVdpbmRmcjJUQkhjQkRzRTVqZU4yM3hFZDU2MURoNlhRV2RzQVZLZXZ0QQ?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
   {
-   "t": "부산대학교-성우하이텍, 산학협력 업무협약 체결",
-   "u": "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261211.99099003828",
+   "t": "부산대-성우하이텍, 산학협력 업무협약… 공동연구·인재양성 협력체계 구축",
+   "u": "https://www.viva100.com/article/20261211500653",
    "d": "2026-12-11",
-   "via": "국제신문",
-   "img": "https://db.kookje.co.kr/news2000/photo/2026/1211/L20261211.99099003828i1.jpg?48",
+   "via": "브릿지경제",
+   "img": "https://stqnq5ux4599.edge.naverncp.com/data2//content/image/2026/12/11/.cache/512/20261211500647.jpg?v=20261214085935",
    "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdS1GR3pWelk2X2lIejFqYW8yTWVzbXlndUEyekhJRFgtVUNRVzZHcmc4Vk5qZVlYQThsRXNGWUhibXVKY1ZtekZkV2xNMmdiM2dFaW9jeF85U1NrdGlCN0REQzZJLWloT2R1dF9vWVFHUjB4NjhKMzJZQW03M1VBQXd0dWUtTEhJRGJUR053?oc=5",
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAwbXpVbzB3RlVwRGRhS1d4bTBYdVBXS054WnI1RFJaVHppUTJkTV9EakVVc1YtOER3aHVSTmg0MXdYTjJERUFxOXJJcG0yUXltc0JIMDhTRXBEUQ?oc=5",
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "화순군, 조선대학교 산학협력단과 산업단지 입주협약 체결",
+   "u": "http://www.snakorea.com/news/articleView.html?idxno=1071262",
+   "d": "2026-12-11",
+   "via": "서울뉴스통신",
+   "img": "https://www.bing.com/th?id=ONUT.-nSALlKnJASm4FhP0ifErg&pid=News&w=240&h=160&c=14",
+   "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1CRWl6SEVUd01hRjhHaTNER0l4SjNEMmlob21yNGQ4UHdPSFNka3pXRWlSRHNTc1I5bmNHTC1oNUx2T3doUWJsa2IxWnhVUEctX3BEV2VRQlU1clZBcHRSNjdOOXF3cjV3bG9r?oc=5",
    "imgtry": true,
    "src": "rnd",
    "g": "rnd"
@@ -637,18 +697,6 @@
    "g": "rnd"
   },
   {
-   "t": "화순군, 조선대학교 산학협력단과 산업단지 입주협약 체결",
-   "u": "http://www.snakorea.com/news/articleView.html?idxno=1071262",
-   "d": "2026-12-11",
-   "via": "서울뉴스통신",
-   "img": "https://www.bing.com/th?id=ONUT.-nSALlKnJASm4FhP0ifErg&pid=News&w=240&h=160&c=14",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1CRWl6SEVUd01hRjhHaTNER0l4SjNEMmlob21yNGQ4UHdPSFNka3pXRWlSRHNTc1I5bmNHTC1oNUx2T3doUWJsa2IxWnhVUEctX3BEV2VRQlU1clZBcHRSNjdOOXF3cjV3bG9r?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "서울시립대, 화학공학과 두 연구실 기술 결합해 기술이전 계약 체결",
    "u": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE41dkFoUXJxUVdMNnRueFI1eTlqc0twdThndHJQbHJVYlBQRy1rZkhNS18tWFJxTmQtVm12cjNpMWRKVUNZUGl5UVBzdmdhMnVhQU96ajNlMnBNM1d3X3h2RVdJcFpYd3c?oc=5",
    "d": "2026-12-11",
@@ -683,6 +731,18 @@
    "g": "rnd"
   },
   {
+   "t": "R&D 40조원 시대, 연구자 하루 4시간도 연구 못해\"연구지원 체계도 퍼스트 무버로\"",
+   "u": "https://www.hellodd.com/news/articleView.html?idxno=114180",
+   "d": "2026-12-11",
+   "via": "헬로디디",
+   "img": "",
+   "pin": false,
+   "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0zYXozNXBfSUVHV09Yc3YwZEVLOVp5c0RtYkxreTVrMXViMFJrZzdYc2VweVdUS1BELVdOZHVEaEx4N3BpdEVjd011Yy1KUlNrNHU2aW5iUFEzbHl1NTVXOTJhV2t6dHhtY1E?oc=5",
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "“AI와 특허전략의 결합, 기술패권 선점한다”... 지식재산처, 넥스트 IP-R&D 전략 제시",
    "u": "http://www.e-patentnews.com/16111",
    "d": "2026-12-11",
@@ -707,14 +767,14 @@
    "g": "rnd"
   },
   {
-   "t": "한국인터넷진흥원, 과기정통부 공공기관 브랜드평판 1위…연구재단 2위",
-   "u": "https://www.pinpointnews.co.kr/news/articleViewAmp.html?idxno=513182",
+   "t": "[P9권총 추적] 민군 R&D에서 혁신제품·수의계약으로…10년 만에 113억 원 조달 여정",
+   "u": "https://www.jodaleconomy.com/news/articleView.html?idxno=3758",
    "d": "2026-12-11",
-   "via": "핀포인트뉴스",
-   "img": "https://www.bing.com/th?id=ONUT.omGytp1_ZXMqMc3og9hjwg&pid=News&w=240&h=160&c=14",
+   "via": "조달경제신문",
+   "img": "https://cdn.jodaleconomy.com/news/photo/202612/3758_4474_333.jpg",
    "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBVd0tQRi1XcHVxSXdzdU55RlA2YktHdWdtMUZlWlJUSTM2UmNwZFRYdldfNTZWaWxfSXNGWkhuQ2lRU2s1YkhXQUFDdjJUeWFnQTQ4WEx4cmlsa0hmMjdfZWlTQjlLX1ZuOWNydU5FRF9sdFluWU0w0gF3QVVfeXFMUFV3S1BGLVdwdXFJd3N1TnlGUDZiS0d1Z20xRmVaUlRJMzZSY3BkVFh2V181NlZpbF9Jc0ZaSG5DaVFTazViSFdBQUN2MlR5YWdBNDhYTHhyaWxrSGYyN19laVNCOUtfVm45Y3J1TkVEX2x0WW5ZTTA?oc=5",
    "imgtry": true,
+   "orig": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9MdVJQR3pqUnBSb2xVSGEtbko2WUgxSEc2WTllYmVOOXE4d2xuUWd3QXQ5Y0tHRnVWZWwySldKUVJoVDVUTUdHMnpLNzJ1dG1KZ21WRHR6Q05yaEZORDFuM2Z2RU1WbTExYXQ3azBB?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -779,54 +839,6 @@
    "g": "rnd"
   },
   {
-   "t": "KAIST 연구진, 국제 햅틱스 학술대회서 7개 상 수상",
-   "u": "https://www.chungnamilbo.co.kr/news/articleView.html?idxno=926235",
-   "d": "2026-12-11",
-   "via": "충남일보",
-   "img": "https://cdn.chungnamilbo.co.kr/news/thumbnail/202612/926235_504202_1117_v150.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4zdU1ZMVNZeVMyNFBMN1lTV0IxSWdoLXU2b1R0bThwRjJIS21qaG1tNnRvNERzWS12QU8tU2phVW9temVyeHNTbnB1UWZLclM0TjZJWko2T0Zwb0EtbTFIa0VEVWZndEJsaXhnWEFrM3BlQzg?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "KAIST 연구진, 아시아햅틱스 2026서 총 7개 상 석권…촉각 기술 경쟁력 입증",
-   "u": "https://cc.newdaily.co.kr/site/data/html/2026/12/11/2026121150106.amp.html",
-   "d": "2026-12-11",
-   "via": "뉴데일리 충청세종",
-   "img": "https://image.newdaily.co.kr/site/data/img/2026/12/11/2026121150106_0.jpg?u=20261211104422",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1ORFQyZ1NOYklqX2M2MEJpZWhpN1N2eHdQN0UwWTBEbGw0Vk5GWWJhNDJHcWN4Y1FVMlk5ZFJrRU9RV1dyVFFZcmpObG1lTlFiUlVqc3JUNkpFLVM1aVhvYnNxdWVIQUZBUWlNQmZ5MlhWSVFPX3NOQlpCSjFIS1XSAX9BVV95cUxNTkRUMmdTTmJJal9jNjBCaWVoaTdTdnh3UDdFMFkwRGxsNFZORlliYTQyR3FjeGNRVTJZOWRSa0VPUVdXclRRWXJqTmxtZU5RYlJVanNyVDZKRS1TNWlYb2JzcXVlSEFGQVFpTUJmeTJYVklRT19zTkJaQkoxSEtV?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "인천시교육청, ‘민주평화 100길’ 프로그램 개발 연구성과 공유",
-   "u": "https://www.mediaic.co.kr/news/articleView.html?idxno=86277",
-   "d": "2026-12-11",
-   "via": "미디어인천신문",
-   "img": "https://www.mediaic.co.kr/news/thumbnail/202612/86277_85837_5751_v150.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9YY3I1eTRZUEtpcl84R0J4ZlhTMTRIaHJkYkZDbHlXUk1QeXZXSTJSSjJyUWFDNXlDclJ4eVNKWXJKZllXVUZzckFsVzVSTThZVWhVakpPMHB4UHRXU0ZMaHhHRFFwMTVtSWtF?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "숙명여대 여성건강연구원, 베트남 대학과 공동연구 추진",
-   "u": "https://www.pinpointnews.co.kr/news/articleViewAmp.html?idxno=513434",
-   "d": "2026-12-11",
-   "via": "핀포인트뉴스",
-   "img": "",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1Lc0d3VHRSMGFiY0xRajIwNzdXNng1SUVOZmdEYUN5WWtrNVFlM3F1Z2U5VThmZ1A0ejlqTFI2aFE1cEJ4TDJWdlFkSmZ5Q0VJeVlTM2tZUlVXcjdpN0Q4cTdqeGI1OVBsTGRxa0F5Z05LNmF0N1VR0gF3QVVfeXFMTUtzR3dUdFIwYWJjTFFqMjA3N1c2eDVJRU5mZ0RhQ3lZa2s1UWUzcXVnZTlVOGZnUDR6OWpMUjZoUTVwQnhMMlZ2UWRKZnlDRUl5WVMza1lSVVdyN2k3RDhxN2p4YjU5UGxMZHFrQXlnTks2YXQ3VVE?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
    "t": "서울대 하민수 교수, AI 활용 학생 역량 평가와 맞춤형 피드백 제시…울산교육정책연구소 연구 성과 공유",
    "u": "https://www.lecturernews.com/news/articleView.html?idxno=215236",
    "d": "2026-12-11",
@@ -839,25 +851,13 @@
    "g": "rnd"
   },
   {
-   "t": "국립창원대 이종근 교수팀 폐슬러지 바이오가스 생산 효율 향상 기작 규명.. 중국 연구진과 국제학술지 게재",
-   "u": "https://www.veritas-a.com/news/articleView.html?idxno=642492",
+   "t": "인천시교육청, ‘민주평화 100길’ 프로그램 개발 연구성과 공유",
+   "u": "https://www.mediaic.co.kr/news/articleView.html?idxno=86277",
    "d": "2026-12-11",
-   "via": "베리타스알파",
-   "img": "https://cdn.veritas-a.com/news/thumbnail/202612/642492_556759_2428_v150.jpg",
+   "via": "미디어인천신문",
+   "img": "https://www.mediaic.co.kr/news/thumbnail/202612/86277_85837_5751_v150.jpg",
    "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA1VVdCLXV5c05ya1M0S210Rk8ycjdPMXEzZVk1SVRhR1BvbkpyNXlYVThRakpWNk9Ta1hmdkNyZlVBWVk4aS1pM2plWWN0Y1ZfeWdrWUxhVTA5NlBYcUFDanBybS1IVlc3WHRTOQ?oc=5",
-   "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "한양대 김두리 교수 연구팀, 세계 최초 엑소좀 활용한 피부 세포 역노화 가능성 규명",
-   "u": "https://www.newshyu.com/news/articleView.html?idxno=1027325",
-   "d": "2026-12-11",
-   "via": "뉴스H",
-   "img": "https://cdn.newshyu.com/news/thumbnail/202612/1027325_262454_1927_v150.jpg",
-   "pin": false,
-   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBZdG1SZEtiV2FmSWFRVzhqbUV4OHN4YjktN05LVlFITi1OQURzLWNXODE3ZWdMNkc5WmNMNXFRaGMzV1JkaTlMVUxoLUlGeTdKa012d2dmQkhBM0taeUx0bjJxTkgtOWp1aFhF?oc=5",
+   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9YY3I1eTRZUEtpcl84R0J4ZlhTMTRIaHJkYkZDbHlXUk1QeXZXSTJSSjJyUWFDNXlDclJ4eVNKWXJKZllXVUZzckFsVzVSTThZVWhVakpPMHB4UHRXU0ZMaHhHRFFwMTVtSWtF?oc=5",
    "imgtry": true,
    "src": "rnd",
    "g": "rnd"
