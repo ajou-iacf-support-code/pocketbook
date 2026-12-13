@@ -1,6 +1,6 @@
 /* 포켓북 서비스 워커: 오프라인에서도 마지막으로 본 화면을 열 수 있게 함.
    같은 주소(github.io)의 파일만 다루고, 구글 시트·지도 등 외부 요청은 건드리지 않음. */
-const V='pocketbook-2026-12-13';
+const V='pocketbook-2026-12-13c';
 const SHELL=['./','./index.html','./manifest.webmanifest','./logo.png','./icons/icon-192.png',
  './img/ajou-wordmark.png','./img/chito-megaphone.png','./img/chito-stop.png','./img/chito-study.png','./img/chito-thumb.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))).then(()=>self.skipWaiting()))});
