@@ -1,0 +1,16 @@
+{
+  "name": "교외연구비 집행 규정 포켓북",
+  "short_name": "포켓북",
+  "description": "아주대학교 산학협력단 교외연구비 집행 규정 검색",
+  "lang": "ko",
+  "start_url": "./#find",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F7FB",
+  "theme_color": "#ffffff",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
