@@ -532,7 +532,7 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
   <div class="sec" id="quick"><div class="qk">
    <a class="qc" href="#ask"><span class="qi">?</span><b><span class="lg">상황을 문장으로 질문</span><span class="sm">AI에게 질문</span></b><small>근거 조문을 붙여 AI에게 물어봐요</small></a>
    <a class="qc" href="#check" data-calc="1"><span class="qi">₩</span><b>금액 계산기</b><small>회의비·식대·여비를 바로 계산</small></a>
-   <a class="qc" href="#news"><span class="qi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><b><span class="lg">연구비·R&amp;D 소식</span><span class="sm">R&amp;D 소식</span></b><small>IRIS 공고·보도자료·뉴스를 한곳에서</small></a>
+   <a class="qc" href="#news"><span class="qi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><b><span class="lg">연구비·R&amp;D 소식</span><span class="sm">R&amp;D 소식</span></b><small>IRIS 공고·보도자료를 한곳에서</small></a>
   </div></div>
   <div class="sec"><div class="sh"><h3 id="lh">자주 찾는 항목</h3><div class="count" id="cnt" aria-live="polite"></div></div>
   <div id="list"></div>
@@ -562,11 +562,10 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
 </section>
 
 <section class="view" id="v-news">
-  <div class="hero"><div class="ht"><span class="eb">소식</span><h2>연구비·R&amp;D 소식</h2><p>IRIS 사업공고, 정부 보도자료, R&amp;D 뉴스를 하루 세 번 모아 보여 드려요. 제목을 누르면 원문으로 이동합니다.</p></div></div>
+  <div class="hero"><div class="ht"><span class="eb">소식</span><h2>연구비·R&amp;D 소식</h2><p>IRIS 사업공고와 정부 보도자료를 하루 세 번 모아 보여 드려요. 제목을 누르면 원문으로 이동합니다.</p></div></div>
   <div class="tabs" role="group" aria-label="소식 구분" id="ngrp">
     <button class="tab" data-g="iris" aria-pressed="true">IRIS 사업공고</button>
     <button class="tab" data-g="gov" aria-pressed="false">정부 보도자료</button>
-    <button class="tab" data-g="rnd" aria-pressed="false">R&amp;D 뉴스</button>
   </div>
   <div class="chips" id="nchips" aria-label="출처"></div>
   <div id="nlist"></div>
@@ -715,7 +714,7 @@ function pd(v){v=String(v||'').trim();let m=v.match(/(\d{4})[.\-\/년\s]+(\d{1,2
   m=v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return new Date(+m[3],m[1]-1,+m[2]);m=v.match(/Date\((\d+),(\d+),(\d+)/);if(m)return new Date(+m[1],+m[2],+m[3]);return null}
 const fd=d=>d?`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}.`:'';
 const okU=u=>/^https:\/\//.test(u||'');
-const GRP={iris:'IRIS 사업공고',gov:'정부 보도자료',rnd:'R&D 뉴스'};
+const GRP={iris:'IRIS 사업공고',gov:'정부 보도자료'};
 const IRIS_HOME='https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do';
 function allNews(){
   const SRC=(AUTO&&AUTO.sources)||{};
