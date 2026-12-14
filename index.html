@@ -415,6 +415,7 @@ nav.bar{z-index:1101}
 .kw .chip{-webkit-tap-highlight-color:transparent}
 .kv b{white-space:nowrap}
 .cres[hidden]{display:none!important}
+.search{top:var(--hh,0px)}
 @media(prefers-color-scheme:dark){.copy img{background:#fff;padding:6px 10px;border-radius:10px;box-sizing:content-box}}
 .inst{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 8px;margin-top:22px}
 .inst[hidden]{display:none}
@@ -819,6 +820,8 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
 $('#list').addEventListener('click',async e=>{const ab=e.target.closest('.artbtn');if(ab){await toggleArts(ab);return}const b=e.target.closest('.card>button');if(!b)return;const c=b.parentElement,i=+c.dataset.i;c.classList.toggle('open');const o=c.classList.contains('open');b.setAttribute('aria-expanded',o);o?st.open.add(i):st.open.delete(i)});
 
 
+/* 고정 제목줄 높이만큼 검색창을 아래에 붙임 */
+(()=>{const h=document.querySelector('header');if(!h)return;const set=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');set();try{new ResizeObserver(set).observe(h)}catch(e){addEventListener('resize',set)}})();
 /* 홈 화면 설치(PWA) */
 (()=>{const box=$('#inst');if(!box)return;
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
