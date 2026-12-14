@@ -58,7 +58,8 @@ SOURCES = [
      "kind": "board", "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
      "link": r"/kor/article/ATCL3f49a5a8c/\d+/view", "list_date": True, "clean_query": True,
      "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c"},
-    {"key": "rnd", "group": "rnd", "name": "R&D 뉴스",
+    # 2026-12-15 R&D 뉴스 메뉴 삭제로 수집 중단 ("off": True). 다시 쓰려면 이 줄만 지우면 됨
+    {"key": "rnd", "group": "rnd", "name": "R&D 뉴스", "off": True,
      # 여러 주제로 넓게 모은 뒤, 제목·요약에 R&D 관련 낱말이 있는 기사만 남긴다(RND_KW, RND_NO)
      "kind": "news", "filter": True, "keep": 40,
      "queries": [("산학협력단 when:7d", "산학협력단"),
@@ -667,6 +668,8 @@ def main(argv):
     ran = ok = 0
     for src in SOURCES:
         k = src["key"]
+        if src.get("off"):
+            continue   # 수집 중단한 출처: 지난번 글도 news.json에서 뺀다
         prev = [i for i in old_items if i.get("src") == k]
         if (only and k not in only) or k in skip:
             result["items"] += prev
