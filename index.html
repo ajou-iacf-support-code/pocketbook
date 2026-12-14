@@ -832,14 +832,14 @@ $('#list').addEventListener('click',async e=>{const ab=e.target.closest('.artbtn
 /* 홈 화면 설치(PWA) */
 (()=>{const box=$('#inst');if(!box)return;
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
- let closed=false;try{closed=localStorage.getItem('rp_inst_x')==='1'}catch(e){}
+ let closed=false;try{localStorage.removeItem('rp_inst_x');closed=sessionStorage.getItem('rp_inst_x')==='1'}catch(e){}
  if(standalone||closed)return;
  const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  let ev=null;
- addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(matchMedia('(min-width:900px)').matches){$('#inst-msg').innerHTML='<b>포켓북</b>을 PC 앱으로 설치';document.body.appendChild(box)}box.hidden=false});
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(closed)return;if(matchMedia('(min-width:900px)').matches){$('#inst-msg').innerHTML='<b>포켓북</b>을 PC 앱으로 설치';document.body.appendChild(box)}box.hidden=false});
  if(ios){$('#inst-msg').innerHTML='<b>공유</b> <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-label="공유 버튼" style="vertical-align:-2px"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg> → <b>홈 화면에 추가</b>';$('#inst-go').hidden=true;box.hidden=false}
  $('#inst-go').addEventListener('click',async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;box.hidden=true});
- $('#inst-x').addEventListener('click',()=>{box.hidden=true;try{localStorage.setItem('rp_inst_x','1')}catch(e){}});
+ $('#inst-x').addEventListener('click',()=>{box.hidden=true;closed=true;try{sessionStorage.setItem('rp_inst_x','1')}catch(e){}});
  addEventListener('appinstalled',()=>{box.hidden=true});
 })();
 if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
