@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-14T13:36+09:00",
+ "updated": "2026-12-14T13:50+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-14T13:36+09:00",
+   "at": "2026-12-14T13:50+09:00",
    "ok": true,
    "count": 6,
    "note": ""
@@ -14,7 +14,7 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-14T13:36+09:00",
+   "at": "2026-12-14T13:50+09:00",
    "ok": true,
    "count": 10,
    "note": "",
@@ -24,7 +24,7 @@
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-14T13:36+09:00",
+   "at": "2026-12-14T13:50+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -33,7 +33,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-14T13:36+09:00",
+   "at": "2026-12-14T13:50+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -42,10 +42,10 @@
    "name": "R&D 뉴스",
    "group": "rnd",
    "home": "https://news.google.com/search?q=%EC%82%B0%ED%95%99%ED%98%91%EB%A0%A5%EB%8B%A8&hl=ko&gl=KR&ceid=KR:ko",
-   "at": "2026-12-14T13:36+09:00",
+   "at": "2026-12-14T13:50+09:00",
    "ok": true,
    "count": 40,
-   "note": "R&D 관련 321/661건 통과 / 썸네일 35/40건"
+   "note": "R&D 관련 321/660건 통과 / 썸네일 34/40건"
   }
  },
  "items": [
@@ -124,18 +124,20 @@
   {
    "t": "'26년 12월 ‘대한민국 엔지니어 상’ 수상자 선정",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188093",
-   "d": "",
+   "d": "2026-12-14",
    "pin": false,
    "seen": "2026-12-14",
+   "est": true,
    "src": "msit",
    "g": "gov"
   },
   {
    "t": "2026년 11월 정보통신산업(ICT) 수출입 동향",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188095",
-   "d": "",
+   "d": "2026-12-14",
    "pin": false,
    "seen": "2026-12-14",
+   "est": true,
    "src": "msit",
    "g": "gov"
   },
@@ -392,12 +394,14 @@
    "g": "gov"
   },
   {
-   "t": "선린대 산학협력단,14년 연속 청년 예비창업가 육성…포항 창업의 산실",
-   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1KYnFqT3lVTFdHR0o5QUxqVHhKaENhU3JWWG9FcmlsQjQ2aTcyeTNwMDZ1RHc2NFBIeHN6WHY0NXJkYVVYdGctSVZzbVZQSUM3TW95SQ?oc=5",
+   "t": "호서대 산학협력단, 초등돌봄교육 운영 공로…교육부장관 기관표창",
+   "u": "http://www.asandesk.co.kr/news/articleView.html?idxno=39008",
    "d": "2026-12-14",
-   "via": "이투데이",
-   "img": "https://www.bing.com/th?id=ONUT.3MSPTURAE9JVERlHD5hQkQ&pid=News&w=240&h=160&c=14",
+   "via": "아산데스크",
+   "img": "https://www.asandesk.co.kr/news/thumbnail/202612/39008_46511_572_v150.jpg",
    "pin": false,
+   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBfQkcxQlJtOElnWlZfSHBVZ1A0X0szZWpGNTE1ZGFjcjc0WER2aE9JNU5LRzBMaG1kVkd3djBjVmY2WXE1X3dNc0tGeHhwVDRYT0prUHRXSVZObFcxcHFnUU0zMXhMdlhBR1Qw?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -408,20 +412,8 @@
    "via": "아산포커스",
    "img": "https://cdn.asanfocus.co.kr/news/thumbnail/202612/55990_69226_3723_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ITW9BNjJpZW9DdjVjYmhyajFNZjFvYnR1U0U4Q1Q0RXNNMzExMk1FZkhJTDJjaTd4U1Y2QVpsVDRYYzZCU2RXRDNiaUZpeWVxajl5YzE5RHlVc2ZYWVRURXJWbHQteWl2cVZZTW5R?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "호서대 산학협력단, 초등돌봄교육 운영 공로…교육부장관 기관표창",
-   "u": "http://www.asandesk.co.kr/news/articleView.html?idxno=39008",
-   "d": "2026-12-14",
-   "via": "아산데스크",
-   "img": "https://www.asandesk.co.kr/news/thumbnail/202612/39008_46511_572_v150.jpg",
-   "pin": false,
    "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBfQkcxQlJtOElnWlZfSHBVZ1A0X0szZWpGNTE1ZGFjcjc0WER2aE9JNU5LRzBMaG1kVkd3djBjVmY2WXE1X3dNc0tGeHhwVDRYT0prUHRXSVZObFcxcHFnUU0zMXhMdlhBR1Qw?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -432,8 +424,18 @@
    "via": "베리타스알파",
    "img": "https://cdn.veritas-a.com/news/thumbnail/202612/642878_557134_3358_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBEbVdQY1pxVmhDR2xLNWpqVmprSno1cnhPV1ZBWmlsSUhmZDVaQXp0UzB5ZFRjN0lyWk55ZkEwVFVDWlFiYVJiTmQyWmFOMUxQZ0RtdDRtOERUdkpSUWl1UUtDSVpFeFZIRnptOQ?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "선린대 산학협력단,14년 연속 청년 예비창업가 육성…포항 창업의 산실",
+   "u": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1KYnFqT3lVTFdHR0o5QUxqVHhKaENhU3JWWG9FcmlsQjQ2aTcyeTNwMDZ1RHc2NFBIeHN6WHY0NXJkYVVYdGctSVZzbVZQSUM3TW95SQ?oc=5",
+   "d": "2026-12-14",
+   "via": "이투데이",
+   "img": "https://www.bing.com/th?id=ONUT.3MSPTURAE9JVERlHD5hQkQ&pid=News&w=240&h=160&c=14",
+   "pin": false,
    "src": "rnd",
    "g": "rnd"
   },
@@ -444,8 +446,8 @@
    "via": "현대경제",
    "img": "https://cdn.hdnews.co.kr/news/thumbnail/202612/365518_363378_3050_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9mMS1neHRsdVhONXZaSkhNQUR3bUFMZTc2QjFNSTlpbXZrZm5FX3N1TW10U3I3cGFYcjYzZHJDUGQzRi03VGtnWC01YndQbUZHSmo4a0VSWVk4RHdqa2hMRldVWV9ScV95TE80?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -456,8 +458,8 @@
    "via": "바이오타임즈",
    "img": "https://cdn.biotimes.co.kr/news/photo/202612/36925_48459_5110.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBFUWVNQ2ZWMGxKYTVMbnZoWVV6d25kVDltb0czRkxydk1TMFdNT1laNmRRdGpUdFVVZTA4NVlZaHNqQ2ZUdnRvWXRZUHplY20ta2FEbTVaeVI4TkxOa3NMMm45MWhnYi01aEdqag?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -468,8 +470,8 @@
    "via": "한국대학신문",
    "img": "https://cdn.news.unn.net/news/thumbnail/202612/602420_431039_1811_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1pUWdLU2pRQjVUTTR6Z0VFeDUzYkVaNXZzNGgwYW9rY0lBXy1wU3N0b0hITURJdVZ6WGg4N21Od3o1ZVZ4anF2RF8zWWVhbGpsSVJ3RlUyblRJLTJJeUlkUWstZi1oQQ?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -480,8 +482,8 @@
    "via": "스포트라이트유",
    "img": "https://www.spotlightuniv.com/wp-content/uploads/2026/12/20261214_101.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiygJBVV95cUxPR1VOUzlLcWhwNFpIV3dzWDRncW1BNnlQUzRNWDZXa3ktQWFCeVlmS29rMGNWTnZTNEdzMVdKM0g4VWJNcFJNRjBfUUc4QUVNNmR4dU9IZXJ3UEt0MFZORVJ4ejI4ZEY2b2JfN2VDZG5fQTFCM1pSRXkyMTRiMUtQZ2FudEFROGNFdU1lTzRaWk1DY1o5T3JIX3dUVnNMT3o5M1JaMDY5eWUyQjNic0pPVnZBazlqbWlfeV9EWkhwMVZzdTFZZldHUjh0YUhMQ0RXUXZ0eTZVWi05VUpEOXZnVTV0RGhpOEFIa09pb3ZWSUs4OW1Yd0dNWEVIZ2NKS2hyYzA2dWxGeXYzUm43bklfZlNLRm9uaTJaRlJzRzJXdG9KWXc2eDBGNHdUWXotcEhIWFlGTHpRTnpXb2RBZU1xZTBlOEUxVEVXYnc?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -492,8 +494,8 @@
    "via": "팝콘뉴스",
    "img": "",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMickFVX3lxTE1pSU9vcktwN3ZVN1B4T1NlWTdhcTh0X29tTkdLYXNSNGRhbG5QUnBZQ0E5bmRxOTQ1R0NFRnRuTXNNUXpXbVpTb0NTTzVtZGU3VGVfN25Ja3pFOTZwWDc1YUVFaXBYUTZra2sxaEpENjdOUdIBckFVX3lxTE1pSU9vcktwN3ZVN1B4T1NlWTdhcTh0X29tTkdLYXNSNGRhbG5QUnBZQ0E5bmRxOTQ1R0NFRnRuTXNNUXpXbVpTb0NTTzVtZGU3VGVfN25Ja3pFOTZwWDc1YUVFaXBYUTZra2sxaEpENjdOUQ?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -504,8 +506,19 @@
    "via": "푸드아이콘",
    "img": "",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5VR3RGbzNDaEJJMm9GT0Ytb0VYRXRuZlpRYm8yVmcyM0h4SjdTajdvcE1fbDQ1eUMxalFsbjFQRWxyVTBxNktaVUdCa21LNDBFaVJsdWtlajNlb1Q1OWNMOHBlemxzak0?oc=5",
+   "imgtry": true,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
+   "t": "제주 미래산업 도약, 과학기술혁신과 초광역 협력에서 길 찾는다",
+   "u": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE52MmJPUjU5dEtVVGtpSzI3SnNNcnVIY3lQeVZadGpINWhFbmRDMFJBMFlkaGJ1MmVIOVdnTll4Rlpta3Z6S1Y1MVhWdTNjeEdp?oc=5",
+   "d": "2026-12-14",
+   "via": "경남포스트",
+   "img": "",
+   "pin": false,
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -516,8 +529,8 @@
    "via": "이즈보험",
    "img": "https://dazabi.com/insurance_magazine/uploads/images/policy-local/2026/12/korea-policy-local-5ee3fa38842c687fde7fac9ebd6c0ea35268282e6dfd8e4ac1b1742a01365afd.png",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBEWVRrM01rYmIwalgwdW5nNUtCME9vRERnTmdxMHZDZUxWY2xHMGhyRHFyYmEwVkM3bWVLWVo0TW5KbGlEemY4VTY1Ni00MDVnY2pEY2tVYWJJaU1aVFdzODNOZktsWWM4MUE?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -538,18 +551,8 @@
    "via": "뉴스프리존",
    "img": "https://cdn.newsfreezone.co.kr/news/thumbnail/202612/724323_774487_3013_v150.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBRS3FPTzExbHVtb3pMSkIwLXNmQjFzYUJkN195amc4cmRvWmNCb2pJUEgxRHN3SWpaS1gycm1PUlNTM2lScUFUcGJ1eTBPNW5PVFRjT0ZHYkZ5YTFheDFJeUdYY29iS1V6T2c5UEg4YXNDeGvSAXdBVV95cUxObzNEbkJOYlFtaVI5eDA4VnN5YW1Qc0xBam9BbVYzUUVFV09ONXFSTnVYVmwyUEs4cWNsRVprT1BkTzBtODc1OHF0bmpYeGprWWd2RUw5MXpNdndueDFoQlFxMlY2dFdjX19HT1JGWlR1QXlmTmlmUQ?oc=5",
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "[2026 광운대학교 산학협력단 스타트업 CEO] 디자인과 마케팅을 바탕으로 고객의 사업 성장을 돕는 기업 ‘헤이달리’",
-   "u": "https://magazine.hankyung.com/job-joy/article/202612137000d",
-   "d": "2026-12-14",
-   "via": "매거진한경",
-   "img": "https://www.bing.com/th?id=ONUT.dt4M2_A4j-g_FYmWiZls2Q&pid=News&w=240&h=160&c=14",
-   "pin": false,
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -596,8 +599,8 @@
    "via": "서울매일신문",
    "img": "",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1scERTZUZMRk5qbFB3T3lCQTdkaHZfR0s5SkNUYlU1SGRxUlVUWm1vOWFCc1JPRVJEOURJOVBaUFZlRjM1VHpZd2t1c1FCRXZ1RW1Nb252NnlLVExqTVNIZFJIY0tnRnROd1E40gFrQVVfeXFMTWxwRFNlRkxGTmpsUHdPeUJBN2Rodl9HSzlKQ1RiVTVIZHFSVVRabW85YUJzUk9FUkQ5REk5UFpQVmVGMzVUell3a3VzUUJFdnVFbU1vbnY2eUtUTGpNU0hkUkhjS2dGdE53UTg?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -620,8 +623,8 @@
    "via": "사이언스모니터",
    "img": "",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQbWlZN1BkSjhvUjBoYTI0Y1ZsWVpZd0tKbHgyY1FLdW43UTZZM0w0YVAyVVl3cUd5a3VCSmpwNF9xNHVnb1RBNktMRmpWTGptbDN5MzdrU2h2dHZsdXNNckxaQkVJS2hTLUNQZFVlM3NNUnhrcHllUEtxM3B1Q0p5eHR3?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -634,18 +637,6 @@
    "pin": false,
    "orig": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5MeF9ndDRrTnVrX3hnWnJuS2RzemtHWkZxUk4tdzd2R0dha05zSkVTU3VuVWYwc0k0Rm95eUxkdE5mOGJDZVdSLVpYVi1GNGsyTnZ5TjN4YVBVUUHSAWBBVV95cUxPUG1neGVwSFR3RGhQaUlhWW5XMUU1UGgwV0ZQcU9raTBfTk1tdlcwLURCSWJ5d3ROTGNfbk5tU1k4VWJhWTJzR3JLUnBkOWZXZlZJYW9HemJiQUZPelBiOFY?oc=5",
    "imgtry": true,
-   "src": "rnd",
-   "g": "rnd"
-  },
-  {
-   "t": "경남도, 연구개발장비 공동활용으로 올해 중기 51개사 지원",
-   "u": "https://stock.mk.co.kr/news/view/1216266",
-   "d": "2026-12-13",
-   "via": "매일경제 마켓",
-   "img": "https://stock.mk.co.kr/photos/20261213/PCM20261028000053052_P4.jpg",
-   "pin": false,
-   "imgtry": true,
-   "orig": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBpTF9GQno4YVlQSVZBbnFoa05uYjJUQ0hNYnhBRVBQUExIeVFMa0xiZHRYSGVjWDdrV3h1cmJBWk1pWGgtMFRMWk1DWlk4d3JORHc?oc=5",
    "src": "rnd",
    "g": "rnd"
   },
@@ -718,6 +709,16 @@
    "g": "rnd"
   },
   {
+   "t": "[2026 광운대학교 산학협력단 스타트업 CEO] 간호사의 차트 자동화 AI 솔루션 ‘케어노트’ 개발한 기업 ‘케어마인더’",
+   "u": "https://magazine.hankyung.com/job-joy/article/202612136985d",
+   "d": "2026-12-13",
+   "via": "매거진한경",
+   "img": "https://www.bing.com/th?id=ONUT.A5x1C7t6XjlrkY6HhEhDWQ&pid=News&w=240&h=160&c=14",
+   "pin": false,
+   "src": "rnd",
+   "g": "rnd"
+  },
+  {
    "t": "대법, 국가연구개발사업 연구수당 “임금으로 보기 어려워”",
    "u": "https://www.etaxnews.com/news/articleView.html?idxno=11196",
    "d": "2026-12-13",
@@ -758,8 +759,8 @@
    "via": "충청리뷰",
    "img": "https://cdn.ccreview.co.kr/news/photo/202612/365080_199348_458.jpg",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMickFVX3lxTFB3ZVBCdE1pVUxCZkpoZXdSb2JoczNkOWswLWdXSkVrREhEaS02c1FWMXpWSXRKYUVONWF2eG96UGRaNVlWZ3NCTWFnX1dUZUQwZ1pJWjZONFpKb2lBZVJVaGNydjk2MVR2TFREWHpxRGxld9IBckFVX3lxTFB3ZVBCdE1pVUxCZkpoZXdSb2JoczNkOWswLWdXSkVrREhEaS02c1FWMXpWSXRKYUVONWF2eG96UGRaNVlWZ3NCTWFnX1dUZUQwZ1pJWjZONFpKb2lBZVJVaGNydjk2MVR2TFREWHpxRGxldw?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
@@ -782,8 +783,8 @@
    "via": "국제신문",
    "img": "https://db.kookje.co.kr/news2000/photo/2026/1211/L20261211.99099003828i1.jpg?20",
    "pin": false,
-   "imgtry": true,
    "orig": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdS1GR3pWelk2X2lIejFqYW8yTWVzbXlndUEyekhJRFgtVUNRVzZHcmc4Vk5qZVlYQThsRXNGWUhibXVKY1ZtekZkV2xNMmdiM2dFaW9jeF85U1NrdGlCN0REQzZJLWloT2R1dF9vWVFHUjB4NjhKMzJZQW03M1VBQXd0dWUtTEhJRGJUR053?oc=5",
+   "imgtry": true,
    "src": "rnd",
    "g": "rnd"
   },
