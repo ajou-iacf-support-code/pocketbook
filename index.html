@@ -416,7 +416,9 @@ nav.bar{z-index:1101}
 .kv b{white-space:nowrap}
 .cres[hidden]{display:none!important}
 .search{top:var(--hh,0px)}
-@media(prefers-color-scheme:dark){.copy img{background:#fff;padding:6px 10px;border-radius:10px;box-sizing:content-box}}
+.copy .wm-d{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .copy .wm-l{display:none}:root:not([data-theme=light]) .copy .wm-d{display:block}}
+:root[data-theme=dark] .copy .wm-l{display:none}:root[data-theme=dark] .copy .wm-d{display:block}
 .inst{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 8px;margin-top:22px}
 .inst[hidden]{display:none}
 .inst img{width:36px;height:36px;border-radius:11px;flex:none}
@@ -651,7 +653,7 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
   </details>
 </details></footer>
 </main>
-<div class="copy"><div class="in"><img src="img/ajou-wordmark.png" alt="아주대학교" width="403" height="85"><p>16499 경기도 수원시 영통구 월드컵로 206 아주대학교 산학협력단<br>Copyright © 2026 Ajou University. All Rights Reserved.</p></div></div>
+<div class="copy"><div class="in"><img class="wm-l" src="img/ajou-wordmark.png" alt="아주대학교" width="403" height="85"><img class="wm-d" src="img/ajou-wordmark-white.png" alt="아주대학교" width="403" height="85"><p>16499 경기도 수원시 영통구 월드컵로 206 아주대학교 산학협력단<br>Copyright © 2026 Ajou University. All Rights Reserved.</p></div></div>
 
 <nav class="bar" aria-label="화면">
   <a href="#find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>찾기</a>
