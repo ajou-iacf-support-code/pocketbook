@@ -87,11 +87,34 @@ PEOPLE = re.compile(r"(학회장|회장에|회장으로|선임|선출|취임|위
 RND_NO = re.compile(r"(\[포토\]|\[사진\]|포토뉴스|화보|\[영상\]|입시|수시|정시|입학|모집요강|신입생|경쟁률|합격|논술|면접|등록금|장학생|졸업식|입학식|축제|특징주|주가|증시|코스닥|코스피|목표주가|공모주|상장|분양|아파트|부고|부음|별세|\[인사\]|인사\s*발령|"
                     r"운세|날씨|로또|맛집|여행|연예|드라마|야구|축구|골프|오늘의)")
 
+# 해외 매체 거르기: 베트남 정부 포털처럼 외국 사이트가 한국어로 기계번역해 올린 기사, 국내 기사를 옮겨 올린 해외 모음 사이트
+FOREIGN_VIA = re.compile(r"(vietnam|việt|vnexpress|vietnamplus|nhân dân|nhandan|baochinhphu|\bvov\b|vtv|tuoi ?tre|thanh ?nien|"
+                         r"dosya ?haber|xinhua|신화망|인민망|people'?s daily|china ?daily|cgtn|sputnik|tass|kcna|rodong|uriminzokkiri)", re.I)
+FOREIGN_HOST = re.compile(r"(\.(vn|cn|jp|tw|hk|tr|ru|id|th|my|ph|in|kp|uz|kz|mn|la|kh|mm)$|"
+                          r"(^|\.)(vietnam\.vn|vietnamplus\.vn|dosyahaber\.com|people\.com\.cn|xinhuanet\.com|news\.cn|cgtn\.com|chinadaily\.com\.cn)$)", re.I)
+VIET_CHARS = re.compile(r"[ăâđêôơưĂÂĐÊÔƠƯạ-ỹ]")
+
+
+def is_foreign(it):
+    """해외 매체 기사면 True. 구글 뉴스 주소는 수집 단계에서 아직 원래 주소가 아니므로 매체 이름도 함께 본다."""
+    if FOREIGN_VIA.search(it.get("via") or "") or VIET_CHARS.search(it.get("t", "")):
+        return True
+    u = urlparse(it.get("u") or "")
+    host = (u.hostname or "").lower()
+    if not host or host.endswith("news.google.com"):
+        return False
+    if FOREIGN_HOST.search(host):
+        return True
+    # 여러 나라 말로 자동 번역해 올리는 해외 사이트: 주소에 /ko/ 나 ko- 가 들어가고 .kr 주소가 아님
+    return not host.endswith(".kr") and bool(re.search(r"(^|/)(ko|kr|ko-kr)(/|-)", u.path, re.I))
+
 
 def rnd_ok(it):
     """제목에 R&D 낱말이 있거나, 기사 요약에 R&D 낱말이 2가지 이상 나오면 R&D 기사로 본다."""
     if RND_NO.search(it["t"]):
         return False
+    if is_foreign(it):
+        return False   # 해외 매체 기사
     if CAPTION.search(it["t"]):
         return False   # 사진 설명·동정 기사
     if "아주대" in it["t"]:
@@ -537,6 +560,11 @@ def collect_news(src, old_items=()):
         it["pin"] = False
         it.pop("desc", None)
     enrich_images(merged, old_items)
+    if src.get("filter"):
+        before = len(merged)
+        merged = [i for i in merged if not is_foreign(i)]
+        if before != len(merged):
+            notes.append(f"해외 매체 {before - len(merged)}건 제외")
     n = sum(1 for i in merged if i["img"])
     return merged, " / ".join(notes[-4:] + [f"썸네일 {n}/{len(merged)}건"])
 
