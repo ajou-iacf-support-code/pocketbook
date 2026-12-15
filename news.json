@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-15T13:36+09:00",
+ "updated": "2026-12-15T19:02+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-15T13:36+09:00",
+   "at": "2026-12-15T19:02+09:00",
    "ok": true,
    "count": 6,
    "note": ""
@@ -14,17 +14,17 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-15T13:36+09:00",
+   "at": "2026-12-15T19:02+09:00",
    "ok": true,
    "count": 10,
    "note": "",
-   "debug": "<main id=\"skiphome\" tabindex=\"-1\"> <!-- <form name=\"actionForm\" id=\"search-form\" method=\"post\" action=\"/bbs/list.do\" enctype=\"multipart/form-data\"> --> <form action=\"/bbs/list.do\" enctype=\"multipart/form-data\" id=\"search-form\" method=\"get\" name=\"actionForm\"> <input name=\"sCode\" type=\"hidden\" value=\"user\"/> <input name=\"mId\" type=\"hidden\" value=\"307\"/> <input name=\"mPid\" type=\"hidden\" value=\"208\"/> <input name=\"pageIndex\" type=\"hidden\"/> <input id=\"bbsSeqNo\" name=\"bbsSeqNo\" type=\"hidden\" value=\"94\"/> <input id=\"nttSeqNo\" name=\"nttSeqNo\" type=\"hidden\" value=\"\"/> <!-- 검색영역 s --> <div class=\"board_head\"> <div class=\"board_search\"> <div aria-label=\"게시글 수\" class=\"bd_total\">총 <span class=\"navy\"> 17,844</span>건</div> <div class=\"form\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --> <!-- (2025-08 품질개선) 검색영역 label 추가 (end) --> <span class=\"input_select\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --"
+   "debug": "<main id=\"skiphome\" tabindex=\"-1\"> <!-- <form name=\"actionForm\" id=\"search-form\" method=\"post\" action=\"/bbs/list.do\" enctype=\"multipart/form-data\"> --> <form action=\"/bbs/list.do\" enctype=\"multipart/form-data\" id=\"search-form\" method=\"get\" name=\"actionForm\"> <input name=\"sCode\" type=\"hidden\" value=\"user\"/> <input name=\"mId\" type=\"hidden\" value=\"307\"/> <input name=\"mPid\" type=\"hidden\" value=\"208\"/> <input name=\"pageIndex\" type=\"hidden\"/> <input id=\"bbsSeqNo\" name=\"bbsSeqNo\" type=\"hidden\" value=\"94\"/> <input id=\"nttSeqNo\" name=\"nttSeqNo\" type=\"hidden\" value=\"\"/> <!-- 검색영역 s --> <div class=\"board_head\"> <div class=\"board_search\"> <div aria-label=\"게시글 수\" class=\"bd_total\">총 <span class=\"navy\"> 17,845</span>건</div> <div class=\"form\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --> <!-- (2025-08 품질개선) 검색영역 label 추가 (end) --> <span class=\"input_select\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --"
   },
   "moe": {
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-15T13:36+09:00",
+   "at": "2026-12-15T19:02+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -33,7 +33,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-15T13:36+09:00",
+   "at": "2026-12-15T19:02+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -113,11 +113,21 @@
    "g": "iris"
   },
   {
-   "t": "‘열린 연구, 안전한 협력: 연구 안보를 연구의 일상으로’, 과기정통부, 「2026년 연구 안보 포럼」 개최",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188098",
+   "t": "과기정통부, 유럽연합과 과학기술 협력 강화",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188101",
    "d": "",
    "pin": false,
    "seen": "2026-12-15",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
+   "t": "‘열린 연구, 안전한 협력: 연구 안보를 연구의 일상으로’, 과기정통부, 「2026년 연구 안보 포럼」 개최",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188098",
+   "d": "2026-12-15",
+   "pin": false,
+   "seen": "2026-12-15",
+   "est": true,
    "src": "msit",
    "g": "gov"
   },
@@ -187,15 +197,6 @@
   {
    "t": "오늘 밤, 한겨울 밤하늘 수놓을 별똥별 향연 쌍둥이 유성우",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188090",
-   "d": "2026-12-14",
-   "pin": false,
-   "seen": "2026-12-14",
-   "src": "msit",
-   "g": "gov"
-  },
-  {
-   "t": "감염병 위험 관리, 인공지능으로 더 똑똑하게 가상 모형으로 더 안전하게!",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188087",
    "d": "2026-12-14",
    "pin": false,
    "seen": "2026-12-14",
@@ -293,6 +294,33 @@
    "g": "gov"
   },
   {
+   "t": "(참고자료)EU 산업가속화법 이사회·의회 논의 막바지, 3자협의 대비 민관 원팀 대응 강화",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172546/view",
+   "d": "2026-12-15",
+   "pin": false,
+   "seen": "2026-12-15",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "(참고자료)연말·동절기 맞아 민생안정을 위한 불법석유 유통 특별점검 실시",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172545/view",
+   "d": "2026-12-15",
+   "pin": false,
+   "seen": "2026-12-15",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "FTA 활용공로를 기리고, EU 신규 통상규제에 대비한다!",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172544/view",
+   "d": "2026-12-15",
+   "pin": false,
+   "seen": "2026-12-15",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
    "t": "혁신과 상생, 신뢰로 유통산업 이끈 주역들 한자리에",
    "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172543/view",
    "d": "2026-12-15",
@@ -352,33 +380,6 @@
    "d": "2026-12-14",
    "pin": false,
    "seen": "2026-12-14",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "제1차 한일 산업통상정책대화 개최",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172536/view",
-   "d": "2026-12-14",
-   "pin": false,
-   "seen": "2026-12-14",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "중견기업 성장을 이끌 초격차 기술, 산･학･연 집중 토론을 통해 발굴한다",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172535/view",
-   "d": "2026-12-14",
-   "pin": false,
-   "seen": "2026-12-14",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "(참고자료)산업부, AI 해킹부터 AI 안경까지... 기술유출 신종 위협에 민·관 공동 대응",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172534/view",
-   "d": "2026-12-11",
-   "pin": false,
-   "seen": "2026-12-11",
    "src": "motir",
    "g": "gov"
   }
