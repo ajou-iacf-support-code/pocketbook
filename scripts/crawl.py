@@ -1,6 +1,6 @@
 """연구비 규정 포켓북 - 소식 자동 수집기
 
-GitHub Actions가 하루 3번 실행합니다. 각 사이트에서 '제목·날짜·링크(신문기사는 썸네일 주소)'만
+GitHub Actions가 하루 2번(08시·14시) 실행합니다. 각 사이트에서 '제목·날짜·링크(신문기사는 썸네일 주소)'만
 모아 저장소 맨 위의 news.json 파일로 저장합니다(본문은 가져오지 않습니다).
 
 소식 메뉴 구성(그룹)
@@ -632,7 +632,7 @@ def collect_board(src, old_items):
         it["seen"] = first_seen.get(it["u"]) or today
         if not it["d"]:
             missing += 1
-            # 날짜를 끝내 못 찾으면 처음 수집한 날로 표시(하루 3번 수집하므로 대개 게시일과 같음)
+            # 날짜를 끝내 못 찾으면 처음 수집한 날로 표시(하루 2번 수집하므로 대개 게시일과 같음)
             if it["u"] in first_seen and first_seen[it["u"]]:
                 it["d"] = first_seen[it["u"]]
                 it["est"] = True
