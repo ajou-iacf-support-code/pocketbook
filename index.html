@@ -829,13 +829,19 @@ function hay(d){return (d.t+' '+d.s+' '+d.p.join(' ')+' '+d.k+' '+d.c+' '+d.r.ma
 function prep(){D.forEach((d,i)=>{d.i=i;d.ty=[...new Set(d.ty)];d.r=d.r.filter(x=>S[x[0]]);d.h=hay(d)})}
 prep();
 /* 찾기 카드의 '근거' → 조문 원문 바로 보기 (data/rules_text.json 재사용) */
-const RTC=new Set(['aj1','aj2','aj3','acc','std','trv']);
-function findArts(k,ref){if(!RT)return [];const C=RT.filter(c=>c.s===k),out=[];const add=c=>{if(!out.includes(c))out.push(c)};
-  for(const m of ref.matchAll(/제\s*(\d+)\s*조(?:\s*의\s*(\d+))?/g)){const key='제'+m[1]+'조'+(m[2]?'의'+m[2]:'')+'(';C.filter(c=>c.a.startsWith(key)).forEach(add)}
+const RTC=new Set(['aj1','aj2','aj3','acc','std','trv','law','dec','eqg','sh','lc','vat','lsb','ajbud','ajbuy','ajeq','ajsec','ajdel']);
+/* 조문 번호 읽기: '제12·19·24조', '제3·5조', '제31조, 제32조', '제10조의2' 모두 낱개 조문으로 */
+function artNums(ref){const out=[];for(const m of ref.matchAll(/제\s*(\d+(?:\s*[·ㆍ,~]\s*\d+)*)\s*조(?:\s*의\s*(\d+))?/g)){const g=m[1];
+  if(/~/.test(g)&&!/[·ㆍ,]/.test(g)){const [a,b]=g.split('~').map(Number);for(let i=a;i<=b&&i-a<20;i++)out.push('제'+i+'조(')}
+  else{const ns=g.split(/\s*[·ㆍ,]\s*/);ns.forEach((n,i)=>out.push('제'+n.trim()+'조'+(i===ns.length-1&&m[2]?'의'+m[2]:'')+'('))}}return out}
+const ARTREF=a=>/제\s*\d+(?:\s*[·ㆍ,~]\s*\d+)*\s*조|별표|^\s*\d+(?:\.\d+)+\s*[가-힣]/.test(a);
+function findArts(k,ref){if(!RT)return [];if(k==='lc'&&/시행령/.test(ref))k='lcd';const C=RT.filter(c=>c.s===k),out=[];const add=c=>{if(!out.includes(c))out.push(c)};
+  for(const key of artNums(ref))C.filter(c=>c.a.startsWith(key)).forEach(add);
   for(const m of ref.matchAll(/별표\s*(\d+)(?:\s*(\d-\d))?\s*([가-힣·ㆍ]{2,})?/g)){let L=C.filter(c=>c.a.startsWith('별표'+m[1]+' ')||c.a==='별표'+m[1]);
     if(m[2])L=L.filter(c=>c.a.includes(' '+m[2]+' '));const kw=(m[3]||'').replace(/[·ㆍ]/g,'');
     if(kw){const L2=L.filter(c=>c.a.replace(/[·ㆍ⋅\s]/g,'').includes(kw));if(L2.length)L=L2}
     L.slice(0,4).forEach(add)}
+  if(!out.length){const ws=(ref.match(/[가-힣]{2,}/g)||[]).filter(w=>!/^(조|항|호|별표|시행령|법)$/.test(w));for(const w of ws)C.filter(c=>c.a.replace(/[\s·ㆍ]/g,'').includes(w)).slice(0,3).forEach(add)}
   return out.slice(0,6)}
 let HLT=[];
 async function toggleArts(btn){const box=btn.closest('.ref').nextElementSibling;const open=btn.getAttribute('aria-expanded')==='true';
@@ -849,7 +855,7 @@ let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem('rp_fav')||'[]
 const saveFav=()=>{try{localStorage.setItem('rp_fav',JSON.stringify([...FAV]))}catch(e){}};
 function cardHTML(d,ts,n){
     const o=st.open.has(d.i)||(ts.length&&n<=3);
-    const f=FAV.has(d.t);return `<article class="card${o?' open':''}" data-i="${d.i}"><button type="button" class="fav" data-ft="${esc(d.t)}" aria-pressed="${f}" aria-label="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}" title="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></button><button type="button" class="ch" aria-expanded="${o}"><div class="ct">${hl(d.t,ts)}</div><div class="cs${XX(d)?' hasx':''}">${hl(d.s,ts)}</div>${d.x&&d.x.kn&&d.x.kn.length?`<div class="kn">${d.x.kn.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<div class="badges">${d.ty.map(t=>`<span class="b ${t}">${TN[t]}</span>`).join('')}<span class="b cat">${esc(d.c)}</span></div></button><div class="body">${XX(d)?`<div class="x3">${[['ok','되는 것'],['no','안 되는 것'],['ev','챙길 서류']].filter(([k])=>XX(d)[k].length).map(([k,n])=>`<div class="xg x${k}"><h4>${n}</h4><ul>${XX(d)[k].map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul></div>`).join('')}</div><details class="more2"><summary>자세히 보기 · 근거 조문</summary><ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`:`<ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`}${d.w?`<div class="warn">확인 필요 · ${esc(d.w)}</div>`:''}<div class="refs">${d.r.map(([k,a])=>`<div class="ref"><span><b>${esc(S[k].n)}</b> ${esc(a)}</span><span class="ra">${RTC.has(k)&&/제\s*\d+\s*조|별표/.test(a)?`<button type="button" class="artbtn" data-k="${esc(k)}" data-a="${esc(a)}" aria-expanded="false">조문 보기</button>`:''}${S[k].u?`<a href="${esc(S[k].u)}" target="_blank" rel="noopener">${/etcResourceDown/.test(S[k].u)?'내려받기':'원문'}</a>`:''}</span></div><div class="artbox" hidden></div>`).join('')}</div>${XX(d)?'</details>':''}</div></article>`}
+    const f=FAV.has(d.t);return `<article class="card${o?' open':''}" data-i="${d.i}"><button type="button" class="fav" data-ft="${esc(d.t)}" aria-pressed="${f}" aria-label="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}" title="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></button><button type="button" class="ch" aria-expanded="${o}"><div class="ct">${hl(d.t,ts)}</div><div class="cs${XX(d)?' hasx':''}">${hl(d.s,ts)}</div>${d.x&&d.x.kn&&d.x.kn.length?`<div class="kn">${d.x.kn.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<div class="badges">${d.ty.map(t=>`<span class="b ${t}">${TN[t]}</span>`).join('')}<span class="b cat">${esc(d.c)}</span></div></button><div class="body">${XX(d)?`<div class="x3">${[['ok','되는 것'],['no','안 되는 것'],['ev','챙길 서류']].filter(([k])=>XX(d)[k].length).map(([k,n])=>`<div class="xg x${k}"><h4>${n}</h4><ul>${XX(d)[k].map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul></div>`).join('')}</div><details class="more2"><summary>자세히 보기 · 근거 조문</summary><ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`:`<ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`}${d.w?`<div class="warn">확인 필요 · ${esc(d.w)}</div>`:''}<div class="refs">${d.r.map(([k,a])=>`<div class="ref"><span><b>${esc(S[k].n)}</b> ${esc(a)}</span><span class="ra">${RTC.has(k)&&ARTREF(a)?`<button type="button" class="artbtn" data-k="${esc(k)}" data-a="${esc(a)}" aria-expanded="false">조문 보기</button>`:''}${S[k].u?`<a href="${esc(S[k].u)}" target="_blank" rel="noopener">${/etcResourceDown/.test(S[k].u)?'내려받기':'원문'}</a>`:''}</span></div><div class="artbox" hidden></div>`).join('')}</div>${XX(d)?'</details>':''}</div></article>`}
 function render(){
   FIX=[];let ts=terms(st.q);const pool=D.filter(d=>st.t==='all'||d.ty.includes(st.t));
   let all=pool.filter(d=>ts.every(w=>d.h.includes(w)));let nl=false;
@@ -995,7 +1001,7 @@ function fixWord(w){if(!/[가-힣]/.test(w)||w.length<2)return null;const jw=jam
 /* 규정 원문(조문) 검색: data/rules_text.json */
 let RT=null,RTP=null;
 function loadRT(){if(RTP)return RTP;RTP=fetch('data/rules_text.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{RT=d.chunks.map(c=>({...c,al:c.a.toLowerCase(),xl:c.x.toLowerCase()}));return RT}).catch(()=>{RT=[];return RT});return RTP}
-const SN=k=>(S[k]&&S[k].n)||({aj1:'아주대 교외연구비 관리기준',aj2:'아주대 산학협력단 학생연구자 지원규정',aj3:'아주대 연구시설·장비비 통합관리 기준',acc:'산학협력단회계처리규칙',std:'국가연구개발사업 연구개발비 사용 기준',trv:'공무원 여비 규정'})[k]||k;
+const SN=k=>(S[k]&&S[k].n)||({lcd:'지방자치단체를 당사자로 하는 계약에 관한 법률 시행령',aj1:'아주대 교외연구비 관리기준',aj2:'아주대 산학협력단 학생연구자 지원규정',aj3:'아주대 연구시설·장비비 통합관리 기준',acc:'산학협력단회계처리규칙',std:'국가연구개발사업 연구개발비 사용 기준',trv:'공무원 여비 규정',law:'국가연구개발혁신법',dec:'국가연구개발혁신법 시행령',eqg:'국가연구개발 시설·장비의 관리 등에 관한 표준지침',sh:'산업교육진흥 및 산학연협력촉진에 관한 법률',lc:'지방자치단체를 당사자로 하는 계약에 관한 법률',vat:'부가가치세법',lsb:'지방자치단체 보조금 관리에 관한 법률',ajbud:'아주대학교 산학협력단 예산 및 회계규정',ajbuy:'아주대학교 산학협력단 구매관재규칙',ajeq:'아주대학교 연구장비심의위원회 규칙',ajsec:'아주대학교 연구보안 관리기준',ajdel:'아주대학교 산학협력단 위임전결규칙'})[k]||k;
 function rankArts(q,refs){if(!RT||!RT.length)return [];const ts=qterms(q);if(!ts.length)return [];
   const fav=new Set(refs.flatMap(d=>d.r.map(r=>r[0])));
   const out=RT.map(c=>{let sc=0,hit=0;for(const w of ts){const ws=[w,w.length>3?w.slice(0,-1):null].filter(Boolean);let got=false;
