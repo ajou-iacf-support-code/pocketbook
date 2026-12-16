@@ -187,6 +187,7 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
 .artbtn{font:inherit;font-size:13px;font-weight:600;color:var(--nrd);background:transparent;border:1px solid var(--line);border-radius:999px;padding:3px 10px;cursor:pointer}
 .artbtn[aria-expanded=true]{background:var(--nrd);color:#fff;border-color:var(--nrd)}
 .artbox{display:grid;gap:6px;margin:-2px 0 4px}
+.artbox[hidden]{display:none}
 .artbox details{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 .artbox summary{cursor:pointer;font-weight:600;font-size:13.5px}
 .artbox pre{white-space:pre-wrap;font:inherit;font-size:13.5px;line-height:1.6;margin:8px 0 2px}
@@ -415,6 +416,18 @@ nav.bar{z-index:1101}
 .kw .chip{-webkit-tap-highlight-color:transparent}
 .kv b{white-space:nowrap}
 .cres[hidden]{display:none!important}
+.hero h2{white-space:nowrap}
+.kwsec{position:relative;margin-top:20px}
+@media(max-width:899px){.kwsh{display:none}}
+@media(min-width:900px){
+ .kwsec{margin-top:30px}
+ .kwsh{position:absolute;left:0;right:0;top:2px;height:72px;margin:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none;z-index:1}
+ .kwsh .kwnav{display:contents}
+ .kwsh .kwb{pointer-events:auto;box-shadow:0 2px 8px rgba(19,43,138,.12)}
+ .kwsh .kwb[data-d="-1"]{margin-left:-6px}.kwsh .kwb[data-d="1"]{margin-right:-6px}
+ .kwsec .kw{padding-left:40px;padding-right:40px;scroll-padding-inline:40px}
+}
+.sh{flex-wrap:wrap;row-gap:4px}.sh h3{white-space:nowrap}
 .card{position:relative}
 .card>button.ch{padding-right:54px}
 .card>button.fav{position:absolute;top:8px;right:8px;width:40px;height:40px;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;z-index:1;-webkit-tap-highlight-color:transparent}
@@ -529,7 +542,7 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
 <main>
 <div id="stat" class="note" role="status" hidden style="margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--hi);color:var(--ink)"></div>
 <section class="view" id="v-find">
-  <div class="hero"><div class="ht"><span class="eb">2026.12.9. 기준</span><h2>연구비 쓰기 전에,<br class="mbr"> 규정부터 찾아보세요</h2><p>국연사·산업체·지자체·교내 규정을 한 번에 찾습니다.</p></div></div>
+  <div class="hero"><div class="ht"><span class="eb">2026.12.9. 기준</span><h2>연구비 사용 전, 궁금한 규정을 찾아보세요</h2><p>국연사·산업체·지자체·교내 규정을 한 번에 찾습니다.</p></div></div>
   <div class="search">
     <div class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="예: 회의비 식대, 자문료, 장비 3천만원" aria-label="규정 검색" autocomplete="off">
@@ -542,7 +555,7 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
       <button class="tab" data-t="ajou" aria-pressed="false">교내<span class="lgt"> 규정</span></button>
     </div>
   </div>
-  <div class="sec kwsec"><div class="sh"><h3>어떤 연구비를 쓰려고 하세요?</h3><div class="kwnav"><button type="button" class="kwb" data-d="-1" aria-label="이전 키워드">‹</button><button type="button" class="kwb" data-d="1" aria-label="다음 키워드">›</button></div></div>
+  <div class="sec kwsec"><div class="sh kwsh"><div class="kwnav"><button type="button" class="kwb" data-d="-1" aria-label="이전 키워드">‹</button><button type="button" class="kwb" data-d="1" aria-label="다음 키워드">›</button></div></div>
   <div class="kw" id="chips" aria-label="비목별 바로가기"></div></div>
   <div class="sec" id="quick"><div class="qk">
    <a class="qc" href="#ask"><span class="qi">?</span><b><span class="lg">상황을 문장으로 질문</span><span class="sm">AI에게 질문</span></b><small>근거 조문을 붙여 AI에게 물어봐요</small></a>
@@ -589,7 +602,7 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
 </section>
 
 <section class="view" id="v-ask">
-  <div class="hero"><div class="ht"><span class="eb">질문</span><h2>AI에게 묻고,<br class="mbr"> 근거 조문까지</h2><p>상황을 적으면 관련 규정을 찾아 붙여 아주LLM·Claude·ChatGPT·Gemini에 바로 물어볼 수 있어요. 아주대 구성원은 아주LLM을 권장합니다.</p></div></div>
+  <div class="hero"><div class="ht"><span class="eb">질문</span><h2>AI에게 묻고, 근거 조문까지</h2><p>상황을 적으면 관련 규정을 찾아 붙여 아주LLM·Claude·ChatGPT·Gemini에 바로 물어볼 수 있어요. 아주대 구성원은 아주LLM을 권장합니다.</p></div></div>
   <textarea id="aq" placeholder="예: 산업체 과제에서 같은 연구실 박사후연구원에게 자문료를 줄 수 있나요?"></textarea>
   <div class="tabs" role="group" aria-label="과제 유형" id="aty">
     <button class="tab" data-t="all" aria-pressed="true">유형 모름</button>
@@ -627,7 +640,7 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
 </section>
 
 <section class="view" id="v-stat">
-  <div class="hero"><div class="ht"><span class="eb">통계</span><h2>전국대학<br class="mbr"> 교외연구비 현황</h2><p id="ulead">대학알리미 공시 자료를 지도에 표시합니다. 원 크기는 연구비 규모입니다. 원이나 목록의 대학을 누르면 자세히 볼 수 있습니다.</p></div></div>
+  <div class="hero"><div class="ht"><span class="eb">통계</span><h2>전국대학 교외연구비 현황</h2><p id="ulead">대학알리미 공시 자료를 지도에 표시합니다. 원 크기는 연구비 규모입니다. 원이나 목록의 대학을 누르면 자세히 볼 수 있습니다.</p></div></div>
   <div class="ubar">
     <div class="seg" id="uyear" role="group" aria-label="실적 연도"></div>
     <div class="seg" id="umet" role="group" aria-label="기준">
@@ -828,12 +841,14 @@ function cardHTML(d,ts,n){
     const o=st.open.has(d.i)||(ts.length&&n<=3);
     const f=FAV.has(d.t);return `<article class="card${o?' open':''}" data-i="${d.i}"><button type="button" class="fav" data-ft="${esc(d.t)}" aria-pressed="${f}" aria-label="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}" title="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></button><button type="button" class="ch" aria-expanded="${o}"><div class="ct">${hl(d.t,ts)}</div><div class="cs${XX(d)?' hasx':''}">${hl(d.s,ts)}</div>${d.x&&d.x.kn&&d.x.kn.length?`<div class="kn">${d.x.kn.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<div class="badges">${d.ty.map(t=>`<span class="b ${t}">${TN[t]}</span>`).join('')}<span class="b cat">${esc(d.c)}</span></div></button><div class="body">${XX(d)?`<div class="x3">${[['ok','되는 것'],['no','안 되는 것'],['ev','챙길 서류']].filter(([k])=>XX(d)[k].length).map(([k,n])=>`<div class="xg x${k}"><h4>${n}</h4><ul>${XX(d)[k].map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul></div>`).join('')}</div><details class="more2"><summary>자세히 보기 · 근거 조문</summary><ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`:`<ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`}${d.w?`<div class="warn">확인 필요 · ${esc(d.w)}</div>`:''}<div class="refs">${d.r.map(([k,a])=>`<div class="ref"><span><b>${esc(S[k].n)}</b> ${esc(a)}</span><span class="ra">${RTC.has(k)&&/제\s*\d+\s*조|별표/.test(a)?`<button type="button" class="artbtn" data-k="${esc(k)}" data-a="${esc(a)}" aria-expanded="false">조문 보기</button>`:''}${S[k].u?`<a href="${esc(S[k].u)}" target="_blank" rel="noopener">${/etcResourceDown/.test(S[k].u)?'내려받기':'원문'}</a>`:''}</span></div><div class="artbox" hidden></div>`).join('')}</div>${XX(d)?'</details>':''}</div></article>`}
 function render(){
-  const ts=terms(st.q);
-  const all=D.filter(d=>(st.t==='all'||d.ty.includes(st.t))&&ts.every(w=>d.h.includes(w)));
+  FIX=[];let ts=terms(st.q);const pool=D.filter(d=>st.t==='all'||d.ty.includes(st.t));
+  let all=pool.filter(d=>ts.every(w=>d.h.includes(w)));let nl=false;
+  if(ts.length)all=all.map((d,i)=>({d,i,t:ts.reduce((n,w)=>{const tl=(d.t+' '+d.c).toLowerCase();return n+(hasW(tl,w)?2:tl.includes(w)?1:0)},0)})).sort((a,b)=>b.t-a.t||a.i-b.i).map(x=>x.d);
+  if(ts.length>=2||(ts.length===1&&!all.length)){const r=nlSearch(st.q,pool);if(ts.length>=2||r.rows.length){nl=true;all=r.rows;if(r.hits.length)ts=r.hits}}
   const home=!ts.length&&!st.all;let rows=all;
   if(home){rows=FEAT.map(t=>all.find(d=>d.t===t)).filter(Boolean);for(const d of all){if(rows.length>=6)break;if(!rows.includes(d))rows.push(d)}}
   $('#lh').textContent=home?'자주 찾는 항목':ts.length?'찾은 항목':'전체 항목';
-  $('#cnt').textContent=home?'':all.length?`${all.length}개`+(st.q?` · “${st.q}”`:''):'';
+  $('#cnt').innerHTML=home?'':(all.length?`${all.length}개`+(FIX.length?` · 오타 보정: ${FIX.map(([a,b])=>`${esc(a)} → ${esc(b)}`).join(', ')}`:nl?' · 문장 속 낱말로 찾음':''):'');
   const mb=$('#more');mb.hidden=!(home&&all.length>rows.length)&&!(st.all&&!ts.length);mb.textContent=home?`전체 ${all.length}개 항목 보기`:'자주 찾는 항목만 보기';
   $('.sbox').classList.toggle('has',!!st.q);
   const favAll=D.filter(d=>FAV.has(d.t)&&(st.t==='all'||d.ty.includes(st.t)));
@@ -861,6 +876,9 @@ $('#list').addEventListener('click',onList);$('#flist').addEventListener('click'
 /* 고정 제목줄 높이만큼 검색창을 아래에 붙임 */
 (()=>{const h=document.querySelector('header');if(!h)return;const set=()=>document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');set();try{new ResizeObserver(set).observe(h)}catch(e){addEventListener('resize',set)}})();
 (()=>{const n=document.querySelector('nav.bar');if(!n)return;const set=()=>document.documentElement.style.setProperty('--nh',(matchMedia('(min-width:900px)').matches?0:n.offsetHeight)+'px');set();try{new ResizeObserver(set).observe(n)}catch(e){addEventListener('resize',set)}})();
+/* 화면 제목은 한 줄: 폭이 모자라면 글자 크기를 줄여 맞춤 */
+function fitHero(){document.querySelectorAll('.hero h2').forEach(h=>{h.style.fontSize='';if(!h.offsetParent)return;const w=h.clientWidth,sw=h.scrollWidth;if(sw>w+1){const f=parseFloat(getComputedStyle(h).fontSize);h.style.fontSize=Math.max(13,Math.floor(f*w/sw*10)/10)+'px'}})}
+addEventListener('resize',fitHero);addEventListener('hashchange',()=>setTimeout(fitHero,30));setTimeout(fitHero,0);document.fonts&&document.fonts.ready.then(fitHero);
 /* 홈 화면 설치(PWA) */
 (()=>{const box=$('#inst');if(!box)return;if(matchMedia('(min-width:900px)').matches)document.body.appendChild(box);
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -911,6 +929,53 @@ function rank(q){const ts=qterms(q);if(!ts.length)return [];
   return D.map(d=>{let sc=0;const tl=(d.t+' '+d.c).toLowerCase();for(const w of ts){const ws=[w,w.length>3?w.slice(0,-1):null].filter(Boolean);for(const v of ws){if(hasW(tl,v)){sc+=3;break}if(hasW(d.h,v)){sc+=1;break}}}
     if(aty!=='all'&&d.ty.includes(aty))sc+=1.5;if(aty!=='all'&&!d.ty.includes(aty)&&!d.ty.includes('ajou'))sc-=2;return {d,sc}})
    .filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).filter((x,i,arr)=>x.sc>=Math.max(1.5,arr[0].sc*0.4)).slice(0,4).map(x=>x.d)}
+
+/* 찾기: 일반 문장 검색 — 문장에서 낱말을 뽑고(조사·어미 떼기) 비슷한 말을 붙여 관련 항목을 점수순으로 보여 줌 */
+const SYN=[
+ [['밥','밥값','식사','식비','식대','점심','저녁','회식','커피','다과','간식'],['식대','식비','식사']],
+ [['야근','야식','밤늦게','특근'],['야근','특근']],
+ [['교통비','기차','ktx','비행기','항공','숙박','호텔','택시','출장비','여비'],['출장','여비','운임','숙박비']],
+ [['해외','외국','국외'],['국외']],
+ [['노트북','컴퓨터','pc','모니터','태블릿','아이패드','프린터'],['전산','연구재료비','직접구매','장비']],
+ [['프로그램','라이선스','라이센스','구독','클라우드','챗gpt','gpt','sw'],['소프트웨어','클라우드']],
+ [['강의','강사','강연','특강','통역','번역','원고','자문','심사','전문가'],['전문가 활용비','자문료','강사료','번역료']],
+ [['학생','대학원생','석사','박사과정','학부생','연구생'],['학생인건비','학생연구자']],
+ [['월급','급여','인건비','임금','박사후','포닥','연구원'],['인건비','참여연구자']],
+ [['수당','인센티브','성과급'],['연구수당']],
+ [['학회','세미나','컨퍼런스','등록비','연회비','교육','워크숍'],['학회비','교육훈련비']],
+ [['장비','기계','기기','설비'],['장비','연구시설']],
+ [['시약','재료','소모품','부품','실험'],['연구재료비','재료']],
+ [['사무용품','문구','복사','인쇄','택배','우편','도서','책','논문게재'],['연구실운영비','문헌','논문게재료']],
+ [['변경','바꾸','바꿔','연장','추가','증액','이월'],['변경','사전승인']],
+ [['정산','반납','회수','남은','잔액'],['정산','회수']],
+ [['영수증','증빙','서류','회의록'],['증빙','영수증']],
+ [['카드','현금','결제','개인카드','법인카드'],['결제','연구비카드']],
+ [['언제까지','기간','종료','마감','끝나'],['사용기간','종료일','연구기간']],
+ [['부가세','세금','부가가치세','면세'],['부가가치세']],
+ [['간접비','오버헤드'],['간접비']],
+ [['위탁','외주','용역업체'],['위탁','외주제작']],
+ [['혁신비'],['연구혁신비']],
+ [['술','주류','유흥'],['주류','유흥']],
+ [['지자체','시청','도청','군청'],['지자체']],
+ [['기업','산업체','회사'],['산업체']]
+];
+function synOf(w){for(const [ks,vs] of SYN)if(ks.some(k=>w===k||(k.length>=2&&w.startsWith(k))))return vs;return []}
+function qgroups(q){q=(' '+q+' ').replace(/(\s)술(?=[\s을이은값도]|$)/g,'$1주류 ').replace(/(\s)밥(?=[\s을이은값도]|$)/g,'$1식대 ').replace(/(\s)돈(?=[\s을이은도]|$)/g,'$1잔액 ');return qterms(q).map(w=>{const v=[w];if(w.length>3)v.push(w.slice(0,-1));for(const x of synOf(w))if(!v.includes(x))v.push(x);if(!v.some(x=>D.some(d=>d.h.includes(x)))){const f=fixWord(w)||(w.length>3?fixWord(w.slice(0,-1)):null);if(f){FIX.push([w,f]);v.push(f);for(const x of synOf(f))if(!v.includes(x))v.push(x)}}return v})}
+function nlSearch(q,pool){const G=qgroups(q);if(!G.length)return {rows:[],hits:[]};const hits=new Set();
+  const sc=pool.map(d=>{let m=0,s=0;const tl=(d.t+' '+d.c+' '+(d.k||'')).toLowerCase();
+    for(const g of G){let got=0;for(const v of g){if(hasW(tl,v)){got=3;hits.add(v);break}if(hasW(d.h,v)){got=Math.max(got,1);hits.add(v)}}if(got){m++;s+=got}}
+    return {d,m,s}}).filter(x=>x.m>0);
+  if(!sc.length)return {rows:[],hits:[]};
+  const top=Math.max(...sc.map(x=>x.m));const need=G.length>=2?Math.max(1,top-1):top;
+  const rows=sc.filter(x=>x.m>=need).sort((a,b)=>b.s-a.s||b.m-a.m).map(x=>x.d);
+  return {rows,hits:[...hits].filter(h=>h.length>=2)}}
+
+/* 오타 보정: 자모 단위로 가장 가까운 낱말을 찾음 (예: 회이비 → 회의비) */
+let FIX=[],VOC=null;
+function jamo(w){const o=[];for(const ch of w){const c=ch.charCodeAt(0)-0xAC00;if(c>=0&&c<11172){o.push('c'+Math.floor(c/588),'v'+Math.floor(c%588/28));if(c%28)o.push('t'+c%28)}else o.push(ch)}return o}
+function jdist(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];let mn=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(c[j]<mn)mn=c[j]}if(mn>max)return max+1;p=c}return p[b.length]}
+function vocab(){if(VOC)return VOC;const set=new Set();for(const d of D)for(const w of (d.t+' '+d.c+' '+(d.k||'')+' '+d.s+' '+d.p.join(' ')).toLowerCase().split(/[^0-9a-z가-힣]+/))if(w.length>=2&&w.length<=8)set.add(w);for(const [ks,vs] of SYN)for(const w of [...ks,...vs])if(w.length>=2&&!w.includes(' '))set.add(w);VOC=[...set].map(w=>[w,jamo(w)]);return VOC}
+function fixWord(w){if(!/[가-힣]/.test(w)||w.length<2)return null;const jw=jamo(w),max=w.length<=3?1:2;let best=null,bd=max+1;for(const [v,jv] of vocab()){if(v===w)return null;const d=jdist(jw,jv,max);if(d<bd||(d===bd&&best&&v.length===w.length&&best.length!==w.length)){bd=d;best=v}}return bd<=max?best:null}
 /* 규정 원문(조문) 검색: data/rules_text.json */
 let RT=null,RTP=null;
 function loadRT(){if(RTP)return RTP;RTP=fetch('data/rules_text.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{RT=d.chunks.map(c=>({...c,al:c.a.toLowerCase(),xl:c.x.toLowerCase()}));return RT}).catch(()=>{RT=[];return RT});return RTP}
