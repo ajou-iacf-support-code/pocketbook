@@ -417,6 +417,7 @@ nav.bar{z-index:1101}
 .kw .chip{-webkit-tap-highlight-color:transparent}
 .kv b{white-space:nowrap}
 .cres[hidden]{display:none!important}
+.sec.onlymore>.sh,.sec.onlymore>#list{display:none}.sec.onlymore{margin-top:16px}.sec.onlymore #more{margin-top:0}
 .hero h2{white-space:nowrap}
 .kwsec{position:relative;margin-top:20px}
 @media(max-width:899px){.kwsh{display:none}}
@@ -439,7 +440,7 @@ nav.bar{z-index:1101}
 .card .fav:focus-visible{outline:3px solid var(--nrd);outline-offset:1px}
 .fstar{color:#F5B800}
 .fhint{font-size:13px;color:var(--mute)}
-#flist{display:grid;gap:12px}
+#flist{display:grid;gap:12px}#flist .card{margin:0}
 @media(min-width:900px){#flist{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px}}
 .search{top:var(--hh,0px)}
 .copy .wm-d{display:none}
@@ -850,15 +851,16 @@ function render(){
   if(ts.length>=2||(ts.length===1&&!all.length)){const r=nlSearch(st.q,pool);if(ts.length>=2||r.rows.length){nl=true;all=r.rows;if(r.hits.length)ts=r.hits}}
   HLT=ts;
   const home=!ts.length&&!st.all;let rows=all;
-  if(home){rows=FEAT.map(t=>all.find(d=>d.t===t)).filter(Boolean);for(const d of all){if(rows.length>=6)break;if(!rows.includes(d))rows.push(d)}}
+  if(home){rows=FEAT.map(t=>all.find(d=>d.t===t)).filter(Boolean).slice(0,4);for(const d of all){if(rows.length>=4)break;if(!rows.includes(d))rows.push(d)}}
   $('#lh').textContent=home?'자주 찾는 항목':ts.length?'찾은 항목':'전체 항목';
   $('#cnt').innerHTML=home?'':(all.length?`${all.length}개`+(FIX.length?` · 오타 보정: ${FIX.map(([a,b])=>`${esc(a)} → ${esc(b)}`).join(', ')}`:nl?' · 문장 속 낱말로 찾음':''):'');
-  const mb=$('#more');mb.hidden=!(home&&all.length>rows.length)&&!(st.all&&!ts.length);mb.textContent=home?`전체 ${all.length}개 항목 보기`:'자주 찾는 항목만 보기';
+  const mb=$('#more');mb.hidden=!(home&&all.length>rows.length)&&!(st.all&&!ts.length);mb.textContent=home?`전체 ${all.length}개 항목 보기`:(D.some(d=>FAV.has(d.t)&&(st.t==='all'||d.ty.includes(st.t)))?'즐겨찾기만 보기':'자주 찾는 항목만 보기');
   $('.sbox').classList.toggle('has',!!st.q);
   const favAll=D.filter(d=>FAV.has(d.t)&&(st.t==='all'||d.ty.includes(st.t)));
   const showFav=home&&favAll.length>0;
   $('#favsec').hidden=!showFav;
-  if(showFav){$('#fcnt').textContent=`${favAll.length}개`;$('#flist').innerHTML=favAll.map(d=>cardHTML(d,ts,favAll.length)).join('');rows=rows.filter(d=>!FAV.has(d.t));for(const d of all){if(rows.length>=6)break;if(!rows.includes(d)&&!FAV.has(d.t))rows.push(d)}}
+  if(showFav){$('#fcnt').textContent=`${favAll.length}개`;$('#flist').innerHTML=favAll.map(d=>cardHTML(d,ts,favAll.length)).join('');rows=[]}
+  $('#lh').closest('.sec').classList.toggle('onlymore',showFav);
   if(home&&!FAV.size)$('#cnt').innerHTML='<span class="fhint">☆를 누르면 즐겨찾기에 담겨요</span>';
   $('#list').innerHTML=rows.length?rows.map(d=>cardHTML(d,ts,rows.length)).join('')
   :`<div class="report tip empty"><img src="img/chito-study.png" alt="" width="48" height="52"><div><b>찾는 항목이 없습니다</b><span>단어를 줄이거나 ‘전체’ 탭에서 다시 찾아보세요. 상황을 문장으로 <a href="#ask">질문</a>할 수도 있습니다.</span></div></div>`;
@@ -869,9 +871,10 @@ $('#chips').innerHTML=KW.map(([n,q,ic])=>`<button class="chip" type="button" dat
 document.querySelector('.kwnav').addEventListener('click',e=>{const b=e.target.closest('.kwb');if(!b)return;const k=$('#chips');k.scrollBy({left:+b.dataset.d*k.clientWidth*.8,behavior:'smooth'})});
 $('#more').addEventListener('click',()=>{st.all=!st.all;render()});
 document.querySelector('[data-calc]').addEventListener('click',()=>setTimeout(()=>{const t=document.querySelector('#ckind [data-k=calc]');if(t)t.click()},60));
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.q=st.q===b.dataset.c?'':b.dataset.c;$('#q').value=st.q;render()});
-$('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
-$('#clr').addEventListener('click',()=>{st.q='';$('#q').value='';render();$('#q').focus()});
+const homeReset=()=>{if(!st.q.trim()){st.all=false;st.open.clear()}};
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.q=st.q===b.dataset.c?'':b.dataset.c;$('#q').value=st.q;homeReset();render()});
+$('#q').addEventListener('input',e=>{const was=st.q.trim();st.q=e.target.value;if(was||!st.q.trim())homeReset();render()});
+$('#clr').addEventListener('click',()=>{st.q='';$('#q').value='';homeReset();render();$('#q').focus()});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;st.t=b.dataset.t;try{localStorage.setItem('rp_t',st.t)}catch(x){}render()});
 const onList=async e=>{const fb=e.target.closest('.fav');if(fb){const t=fb.dataset.ft;FAV.has(t)?FAV.delete(t):FAV.add(t);saveFav();render();return}const ab=e.target.closest('.artbtn');if(ab){await toggleArts(ab);return}const b=e.target.closest('.card>button.ch');if(!b)return;const c=b.parentElement,i=+c.dataset.i;c.classList.toggle('open');const o=c.classList.contains('open');b.setAttribute('aria-expanded',o);o?st.open.add(i):st.open.delete(i)};
 $('#list').addEventListener('click',onList);$('#flist').addEventListener('click',onList);
