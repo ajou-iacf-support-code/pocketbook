@@ -854,7 +854,7 @@ function render(){
   if(home){const byF=all.filter(d=>d.f>0).sort((a,b)=>a.f-b.f);rows=(D.some(d=>d.f>0)?byF:FEAT.map(t=>all.find(d=>d.t===t)).filter(Boolean)).slice(0,4);for(const d of all){if(rows.length>=4)break;if(!rows.includes(d))rows.push(d)}}
   $('#lh').textContent=home?'자주 찾는 항목':ts.length?'찾은 항목':'전체 항목';
   $('#cnt').innerHTML=home?'':(all.length?`${all.length}개`+(FIX.length?` · 오타 보정: ${FIX.map(([a,b])=>`${esc(a)} → ${esc(b)}`).join(', ')}`:nl?' · 문장 속 낱말로 찾음':''):'');
-  const mb=$('#more');mb.hidden=!(home&&all.length>rows.length)&&!(st.all&&!ts.length);mb.textContent=home?`전체 ${all.length}개 항목 보기`:(D.some(d=>FAV.has(d.t)&&(st.t==='all'||d.ty.includes(st.t)))?'즐겨찾기만 보기':'자주 찾는 항목만 보기');
+  const mb=$('#more');mb.hidden=home&&!(all.length>rows.length)&&!D.some(d=>FAV.has(d.t));mb.textContent=home?`전체 ${all.length}개 항목 보기`:(D.some(d=>FAV.has(d.t)&&(st.t==='all'||d.ty.includes(st.t)))?'즐겨찾기만 보기':'자주 찾는 항목만 보기');
   $('.sbox').classList.toggle('has',!!st.q);
   const favAll=D.filter(d=>FAV.has(d.t)&&(st.t==='all'||d.ty.includes(st.t)));
   const showFav=home&&favAll.length>0;
@@ -869,7 +869,7 @@ function render(){
 }
 $('#chips').innerHTML=KW.map(([n,q,ic])=>`<button class="chip" type="button" data-c="${esc(q)}" aria-pressed="false"><span class="ic">${ic}</span>${esc(n)}</button>`).join('');
 document.querySelector('.kwnav').addEventListener('click',e=>{const b=e.target.closest('.kwb');if(!b)return;const k=$('#chips');k.scrollBy({left:+b.dataset.d*k.clientWidth*.8,behavior:'smooth'})});
-$('#more').addEventListener('click',()=>{st.all=!st.all;render()});
+$('#more').addEventListener('click',()=>{const searching=!!st.q.trim();st.q='';$('#q').value='';st.all=searching?false:!st.all;if(!st.all)st.open.clear();render()});
 document.querySelector('[data-calc]').addEventListener('click',()=>setTimeout(()=>{const t=document.querySelector('#ckind [data-k=calc]');if(t)t.click()},60));
 const homeReset=()=>{if(!st.q.trim()){st.all=false;st.open.clear()}};
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;st.q=st.q===b.dataset.c?'':b.dataset.c;$('#q').value=st.q;homeReset();render()});
