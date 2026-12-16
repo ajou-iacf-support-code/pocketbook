@@ -733,7 +733,7 @@ async function load(){
     const nS={};for(const r of regs){if(r['코드'])nS[r['코드']]={n:r['규정명'],d:r['설명'],u:/^https:\/\//.test(r['원문링크'])?r['원문링크']:'',st:r['수록상태']||'링크'}}
     const nD=items.filter(r=>(r['사용']||'Y').toUpperCase()!=='N'&&r['제목']).sort((a,b)=>(+a['번호']||999)-(+b['번호']||999)).map(r=>({
       t:r['제목'],ty:(r['과제유형']||'').split(/[,，\/]/).map(x=>CODE[x.trim().toLowerCase()]||CODE[x.trim()]).filter(Boolean),c:r['분류'],s:r['요약'],
-      p:lines(r['세부내용']),r:lines(r['근거']).map(x=>{const [k,...a]=x.split('|');return [k.trim(),a.join('|').trim()]}).filter(x=>x[0]),w:r['확인필요'],k:r['검색어'],x:{kn:lines(r['핵심수치']),ok:lines(r['되는것']),no:lines(r['안되는것']),ev:lines(r['챙길서류'])}}));
+      p:lines(r['세부내용']),r:lines(r['근거']).map(x=>{const [k,...a]=x.split('|');return [k.trim(),a.join('|').trim()]}).filter(x=>x[0]),w:r['확인필요'],k:r['검색어'],f:parseInt(String(r['자주찾는']||'').replace(/[^0-9]/g,''))||0,x:{kn:lines(r['핵심수치']),ok:lines(r['되는것']),no:lines(r['안되는것']),ev:lines(r['챙길서류'])}}));
     if(!nD.length)throw new Error('항목 없음');
     S=nS;D=nD;prep();render();rules();status('');
     try{const R=await sheet('소식');if(R.length&&!('날짜' in R[0]))throw 0;N=R.map(r=>({d:r['날짜'],c:r['분류'],t:r['제목'],b:r['내용'],u:r['링크'],g:r['게시'],p:r['고정']}));news()}catch(e){}
@@ -851,7 +851,7 @@ function render(){
   if(ts.length>=2||(ts.length===1&&!all.length)){const r=nlSearch(st.q,pool);if(ts.length>=2||r.rows.length){nl=true;all=r.rows;if(r.hits.length)ts=r.hits}}
   HLT=ts;
   const home=!ts.length&&!st.all;let rows=all;
-  if(home){rows=FEAT.map(t=>all.find(d=>d.t===t)).filter(Boolean).slice(0,4);for(const d of all){if(rows.length>=4)break;if(!rows.includes(d))rows.push(d)}}
+  if(home){const byF=all.filter(d=>d.f>0).sort((a,b)=>a.f-b.f);rows=(D.some(d=>d.f>0)?byF:FEAT.map(t=>all.find(d=>d.t===t)).filter(Boolean)).slice(0,4);for(const d of all){if(rows.length>=4)break;if(!rows.includes(d))rows.push(d)}}
   $('#lh').textContent=home?'자주 찾는 항목':ts.length?'찾은 항목':'전체 항목';
   $('#cnt').innerHTML=home?'':(all.length?`${all.length}개`+(FIX.length?` · 오타 보정: ${FIX.map(([a,b])=>`${esc(a)} → ${esc(b)}`).join(', ')}`:nl?' · 문장 속 낱말로 찾음':''):'');
   const mb=$('#more');mb.hidden=!(home&&all.length>rows.length)&&!(st.all&&!ts.length);mb.textContent=home?`전체 ${all.length}개 항목 보기`:(D.some(d=>FAV.has(d.t)&&(st.t==='all'||d.ty.includes(st.t)))?'즐겨찾기만 보기':'자주 찾는 항목만 보기');
