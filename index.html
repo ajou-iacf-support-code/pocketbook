@@ -188,6 +188,7 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
 .artbtn[aria-expanded=true]{background:var(--nrd);color:#fff;border-color:var(--nrd)}
 .artbox{display:grid;gap:6px;margin:-2px 0 4px}
 .artbox[hidden]{display:none}
+.artbox mark{background:var(--hi);color:inherit;border-radius:3px;padding:0 1px}
 .artbox details{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
 .artbox summary{cursor:pointer;font-weight:600;font-size:13.5px}
 .artbox pre{white-space:pre-wrap;font:inherit;font-size:13.5px;line-height:1.6;margin:8px 0 2px}
@@ -829,10 +830,12 @@ function findArts(k,ref){if(!RT)return [];const C=RT.filter(c=>c.s===k),out=[];c
     if(kw){const L2=L.filter(c=>c.a.replace(/[·ㆍ⋅\s]/g,'').includes(kw));if(L2.length)L=L2}
     L.slice(0,4).forEach(add)}
   return out.slice(0,6)}
+let HLT=[];
 async function toggleArts(btn){const box=btn.closest('.ref').nextElementSibling;const open=btn.getAttribute('aria-expanded')==='true';
   if(open){box.hidden=true;btn.setAttribute('aria-expanded','false');btn.textContent='조문 보기';return}
   btn.textContent='불러오는 중…';await loadRT();const L=findArts(btn.dataset.k,btn.dataset.a);
-  box.innerHTML=L.length?L.map((c,i)=>`<details${i===0?' open':''}><summary>${esc(c.a)}</summary><pre>${esc(c.x)}</pre></details>`).join(''):'<div class="mini"><b>조문을 찾지 못했습니다.</b><span>오른쪽 원문 링크에서 확인하세요.</span></div>';
+  const T=HLT.filter(w=>w&&w.length>=2),has=c=>T.some(w=>(c.a+' '+c.x).toLowerCase().includes(w.toLowerCase()));const any=L.some(has);
+  box.innerHTML=L.length?L.map((c,i)=>`<details${(any?has(c):i===0)?' open':''}><summary>${hl(c.a,T)}</summary><pre>${hl(c.x,T)}</pre></details>`).join(''):'<div class="mini"><b>조문을 찾지 못했습니다.</b><span>오른쪽 원문 링크에서 확인하세요.</span></div>';
   box.hidden=false;btn.setAttribute('aria-expanded','true');btn.textContent='조문 닫기'}
 const XX=d=>{const x=d.x;return x&&(x.ok.length||x.no.length||x.ev.length)?x:null};
 let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem('rp_fav')||'[]'))}catch(e){}
@@ -845,6 +848,7 @@ function render(){
   let all=pool.filter(d=>ts.every(w=>d.h.includes(w)));let nl=false;
   if(ts.length)all=all.map((d,i)=>({d,i,t:ts.reduce((n,w)=>{const tl=(d.t+' '+d.c).toLowerCase();return n+(hasW(tl,w)?2:tl.includes(w)?1:0)},0)})).sort((a,b)=>b.t-a.t||a.i-b.i).map(x=>x.d);
   if(ts.length>=2||(ts.length===1&&!all.length)){const r=nlSearch(st.q,pool);if(ts.length>=2||r.rows.length){nl=true;all=r.rows;if(r.hits.length)ts=r.hits}}
+  HLT=ts;
   const home=!ts.length&&!st.all;let rows=all;
   if(home){rows=FEAT.map(t=>all.find(d=>d.t===t)).filter(Boolean);for(const d of all){if(rows.length>=6)break;if(!rows.includes(d))rows.push(d)}}
   $('#lh').textContent=home?'자주 찾는 항목':ts.length?'찾은 항목':'전체 항목';
