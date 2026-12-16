@@ -417,6 +417,12 @@ nav.bar{z-index:1101}
 .kw .chip{-webkit-tap-highlight-color:transparent}
 .kv b{white-space:nowrap}
 .cres[hidden]{display:none!important}
+/* 줄바꿈: 낱말(띄어쓰기) 단위로만 나누고, 화면 제목 설명은 한 줄 우선 */
+body{word-break:keep-all;overflow-wrap:break-word}
+p,li,small,.cs,.ct,.d,.n{text-wrap:pretty}
+.hero p{max-width:none}
+.nw{white-space:nowrap}
+#qs h3,.q h3,.qt,.card .ct{text-wrap:balance}
 .sec.onlymore>.sh,.sec.onlymore>#list{display:none}.sec.onlymore{margin-top:16px}.sec.onlymore #more{margin-top:0}
 .hero h2{white-space:nowrap}
 .kwsec{position:relative;margin-top:20px}
@@ -676,7 +682,7 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
 <section class="view" id="v-rules">
   <div class="hero"><div class="ht"><span class="eb">규정</span><h2>수록 규정과 원문</h2><p>조문 요약을 넣은 규정에는 ‘요약 수록’ 표시가 있습니다. 나머지는 원문 링크로 연결합니다.</p></div></div>
   <div id="rlist"></div>
-  <div class="report"><img src="img/chito-megaphone.png" alt="" width="48" height="52"><div><b>연구비 부당집행 신고</b><span>산학감사팀(연암관 1107호) · 전화 031-219-1705, 1707 · 실명 제보 원칙, 제보자 신원 보호.</span></div></div>
+  <div class="report"><img src="img/chito-megaphone.png" alt="" width="48" height="52"><div><b>연구비 부당집행 신고</b><span><span class="nw">산학감사팀(연암관 1107호)</span> · <span class="nw">전화 031-219-1705, 1707</span> · 실명 제보 원칙, 제보자 신원 보호.</span></div></div>
 </section>
 <footer class="legal"><details class="ld" id="ld"><summary>이용 안내 · 책임 범위 · 문의</summary>
   <p><b>비공식 업무 참고 도구</b> · 수록 내용은 요약이며 규정 원문을 쉽게 풀어 쓴 참고용입니다. 교외연구비 집행이 적절한지는 지원기관(전문기관)의 해석을 최종 확인하세요.</p>
@@ -886,6 +892,9 @@ $('#list').addEventListener('click',onList);$('#flist').addEventListener('click'
 /* 화면 제목은 한 줄: 폭이 모자라면 글자 크기를 줄여 맞춤 */
 function fitHero(){document.querySelectorAll('.hero h2').forEach(h=>{h.style.fontSize='';if(!h.offsetParent)return;const w=h.clientWidth,sw=h.scrollWidth;if(sw>w+1){const f=parseFloat(getComputedStyle(h).fontSize);h.style.fontSize=Math.max(13,Math.floor(f*w/sw*10)/10)+'px'}})}
 addEventListener('resize',fitHero);addEventListener('hashchange',()=>setTimeout(fitHero,30));setTimeout(fitHero,0);document.fonts&&document.fonts.ready.then(fitHero);
+/* 가운뎃점(·)에서 줄이 끊겨 '·항목'처럼 줄 첫머리에 오지 않게 함 */
+const WJ='⁠';function glue(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes('·')&&!n.parentElement.closest('script,style,textarea,input,pre')?1:3});const L=[];while(w.nextNode())L.push(w.currentNode);for(const n of L){const v=n.nodeValue.replace(/([^\s⁠])·(?=[^\s⁠])/g,'$1'+WJ+'·'+WJ);if(v!==n.nodeValue)n.nodeValue=v}}
+glue(document.body);try{new MutationObserver(ms=>{for(const m of ms)for(const a of m.addedNodes)if(a.nodeType===1)glue(a);else if(a.nodeType===3&&a.parentElement)glue(a.parentElement)}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 /* 홈 화면 설치(PWA) */
 (()=>{const box=$('#inst');if(!box)return;if(matchMedia('(min-width:900px)').matches)document.body.appendChild(box);
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -923,7 +932,7 @@ $('#reset').addEventListener('click',()=>{ans={};rq();scrollTo(0,0)});
 
 /* 규정 목록 */
 function rules(){const ord={'요약 수록':0,'일부 수록':1,'링크':2};
-  $('#rlist').innerHTML=Object.values(S).sort((a,b)=>(ord[a.st]??3)-(ord[b.st]??3)).map(v=>`<div class="rl"><div><div class="n">${esc(v.n)}</div><div class="d">${esc(v.d||'')}${v.st&&v.st!=='링크'?` · <span class="ok">${esc(v.st)}</span>`:''}</div></div>${v.u?`<a class="btn" href="${esc(v.u)}" target="_blank" rel="noopener">${/etcResourceDown/.test(v.u)?'내려받기':'원문'}</a>`:''}</div>`).join('')}
+  $('#rlist').innerHTML=Object.values(S).sort((a,b)=>(ord[a.st]??3)-(ord[b.st]??3)).map(v=>`<div class="rl"><div><div class="n">${esc(v.n)}</div><div class="d">${esc(v.d||'')}${v.st&&v.st!=='링크'?` <span class="nw">· <span class="ok">${esc(v.st)}</span></span>`:''}</div></div>${v.u?`<a class="btn" href="${esc(v.u)}" target="_blank" rel="noopener">${/etcResourceDown/.test(v.u)?'내려받기':'원문'}</a>`:''}</div>`).join('')}
 rules();
 
 /* 화면 전환 */
