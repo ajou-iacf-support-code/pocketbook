@@ -1,30 +1,29 @@
 {
- "updated": "2026-12-18T14:29+09:00",
+ "updated": "2026-12-19T08:20+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-18T14:29+09:00",
+   "at": "2026-12-19T08:20+09:00",
    "ok": true,
-   "count": 7,
+   "count": 8,
    "note": ""
   },
   "msit": {
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-18T14:29+09:00",
+   "at": "2026-12-19T08:20+09:00",
    "ok": true,
    "count": 10,
-   "note": "",
-   "debug": "<main id=\"skiphome\" tabindex=\"-1\"> <!-- <form name=\"actionForm\" id=\"search-form\" method=\"post\" action=\"/bbs/list.do\" enctype=\"multipart/form-data\"> --> <form action=\"/bbs/list.do\" enctype=\"multipart/form-data\" id=\"search-form\" method=\"get\" name=\"actionForm\"> <input name=\"sCode\" type=\"hidden\" value=\"user\"/> <input name=\"mId\" type=\"hidden\" value=\"307\"/> <input name=\"mPid\" type=\"hidden\" value=\"208\"/> <input name=\"pageIndex\" type=\"hidden\"/> <input id=\"bbsSeqNo\" name=\"bbsSeqNo\" type=\"hidden\" value=\"94\"/> <input id=\"nttSeqNo\" name=\"nttSeqNo\" type=\"hidden\" value=\"\"/> <!-- 검색영역 s --> <div class=\"board_head\"> <div class=\"board_search\"> <div aria-label=\"게시글 수\" class=\"bd_total\">총 <span class=\"navy\"> 17,867</span>건</div> <div class=\"form\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --> <!-- (2025-08 품질개선) 검색영역 label 추가 (end) --> <span class=\"input_select\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --"
+   "note": ""
   },
   "moe": {
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-18T14:29+09:00",
+   "at": "2026-12-19T08:20+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -33,7 +32,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-18T14:29+09:00",
+   "at": "2026-12-19T08:20+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -49,6 +48,18 @@
    "start": "2026-12-18",
    "end": "2027-02-26",
    "seen": "2026-12-18",
+   "src": "iris",
+   "g": "iris"
+  },
+  {
+   "t": "2027년 CVC대중견중소기업협력(R&D) 2단계 사업 공고",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=024957&ancmPrg=",
+   "d": "2026-12-18",
+   "pin": false,
+   "via": "산업통상부 > 한국산업기술진흥원",
+   "start": "2026-12-18",
+   "end": "2027-01-11",
+   "seen": "2026-12-19",
    "src": "iris",
    "g": "iris"
   },
@@ -125,9 +136,18 @@
    "g": "iris"
   },
   {
+   "t": "「모두의 AI」, 국민적 관심과 참여 속에 첫걸음",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188122",
+   "d": "2026-12-18",
+   "pin": false,
+   "seen": "2026-12-19",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
    "t": "인공지능 기본법 제도개선 방안 공청회 개최",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188116",
-   "d": "",
+   "d": "2026-12-19",
    "pin": false,
    "seen": "2026-12-18",
    "src": "msit",
@@ -136,7 +156,7 @@
   {
    "t": "인공지능으로 국민의 일상을 편리하게, 「공공 인공지능 전환·인공지능 민생 10대 사업 성과공유회」 개최",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188120",
-   "d": "",
+   "d": "2026-12-19",
    "pin": false,
    "seen": "2026-12-18",
    "src": "msit",
@@ -145,7 +165,7 @@
   {
    "t": "과기정통부, 「에이전틱 AI 커넥트 2026」 개최",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188117",
-   "d": "",
+   "d": "2026-12-19",
    "pin": false,
    "seen": "2026-12-18",
    "src": "msit",
@@ -154,7 +174,7 @@
   {
    "t": "인공지능 학습을 통해 지자체의 재난‧안전 역량을 높이고, 도시정비사업 등 주민총회에 온라인으로 참여한다.",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188121",
-   "d": "",
+   "d": "2026-12-19",
    "pin": false,
    "seen": "2026-12-18",
    "src": "msit",
@@ -200,15 +220,6 @@
    "t": "세상을 바꾸는 연구 미래를 여는 기술 2026년 국가연구개발 우수성과 100선 선정",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188115",
    "d": "2026-12-18",
-   "pin": false,
-   "seen": "2026-12-17",
-   "src": "msit",
-   "g": "gov"
-  },
-  {
-   "t": "2026 「Brain to Korea」 성과공유회 개최, 유치부터 정착까지, 과학기술의 미래를 함께 연다",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188112",
-   "d": "2026-12-17",
    "pin": false,
    "seen": "2026-12-17",
    "src": "msit",
@@ -305,6 +316,51 @@
    "g": "gov"
   },
   {
+   "t": "(참고자료)철강산업 위기 확산 방지를 위해 인천 제물포구를 ‘산업위기 선제대응지역’으로 신규 지정",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172565/view",
+   "d": "2026-12-18",
+   "pin": false,
+   "seen": "2026-12-19",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "(참고자료)한일 간 자원안보·공급망 강화 협력 본격화",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172564/view",
+   "d": "2026-12-18",
+   "pin": false,
+   "seen": "2026-12-19",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "첨단산업 지원부터 소비자 보호까지, 계량제도 새롭게 정비",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172563/view",
+   "d": "2026-12-18",
+   "pin": false,
+   "seen": "2026-12-19",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "불확실한 통상환경 속, 통상협정으로 우리 기업 안전망 넓힌다",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172562/view",
+   "d": "2026-12-18",
+   "pin": false,
+   "seen": "2026-12-19",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "연구실 기술을 시장으로 잇는 전문가, 첫 ｢기술거래인의 날｣ 열렸다",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172561/view",
+   "d": "2026-12-18",
+   "pin": false,
+   "seen": "2026-12-19",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
    "t": "(참고자료)산업부, 기후재해 대비 산업지원시설 현장 안전점검반(TF) 가동",
    "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172560/view",
    "d": "2026-12-18",
@@ -346,51 +402,6 @@
    "d": "2026-12-18",
    "pin": false,
    "seen": "2026-12-18",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "무역위, 중국산 초산에틸 덤핑조사 예비판정",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172555/view",
-   "d": "2026-12-17",
-   "pin": false,
-   "seen": "2026-12-18",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "상생금융 해외로 뻗는다 자동차 협력사 현지자금 4,000억원 지원",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172554/view",
-   "d": "2026-12-17",
-   "pin": false,
-   "seen": "2026-12-18",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "산업용 양자컴퓨팅 플랫폼 ‘큐브릿지’, 기업 대상 서비스 최초 공개",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172553/view",
-   "d": "2026-12-17",
-   "pin": false,
-   "seen": "2026-12-18",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "2026년 11월 자동차산업 동향",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172552/view",
-   "d": "2026-12-17",
-   "pin": false,
-   "seen": "2026-12-18",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "한-중앙아 정상회의 성과, 실질협력으로 이어간다",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172551/view",
-   "d": "2026-12-17",
-   "pin": false,
-   "seen": "2026-12-17",
    "src": "motir",
    "g": "gov"
   }
