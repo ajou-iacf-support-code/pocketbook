@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-19T08:20+09:00",
+ "updated": "2026-12-19T14:24+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-19T08:20+09:00",
+   "at": "2026-12-19T14:24+09:00",
    "ok": true,
    "count": 8,
    "note": ""
@@ -14,28 +14,28 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-19T08:20+09:00",
-   "ok": true,
+   "at": "2026-12-19T14:24+09:00",
+   "ok": false,
    "count": 10,
-   "note": ""
+   "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
   },
   "moe": {
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-19T08:20+09:00",
-   "ok": true,
+   "at": "2026-12-19T14:24+09:00",
+   "ok": false,
    "count": 10,
-   "note": ""
+   "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
   },
   "motir": {
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-19T08:20+09:00",
-   "ok": true,
+   "at": "2026-12-19T14:24+09:00",
+   "ok": false,
    "count": 10,
-   "note": ""
+   "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
   }
  },
  "items": [
