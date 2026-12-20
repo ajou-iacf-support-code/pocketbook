@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-20T14:25+09:00",
+ "updated": "2026-12-21T08:29+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-20T14:25+09:00",
+   "at": "2026-12-21T08:29+09:00",
    "ok": true,
    "count": 8,
    "note": ""
@@ -14,7 +14,7 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-20T14:25+09:00",
+   "at": "2026-12-21T08:29+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -23,7 +23,7 @@
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-20T14:25+09:00",
+   "at": "2026-12-21T08:29+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -32,7 +32,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-20T14:25+09:00",
+   "at": "2026-12-21T08:29+09:00",
    "ok": true,
    "count": 10,
    "note": ""
