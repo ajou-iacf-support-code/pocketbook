@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-21T14:50+09:00",
+ "updated": "2026-12-22T08:26+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-21T14:50+09:00",
+   "at": "2026-12-22T08:26+09:00",
    "ok": true,
    "count": 8,
    "note": ""
@@ -14,28 +14,28 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-21T14:50+09:00",
-   "ok": false,
+   "at": "2026-12-22T08:26+09:00",
+   "ok": true,
    "count": 10,
-   "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
+   "note": ""
   },
   "moe": {
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-21T14:50+09:00",
-   "ok": false,
+   "at": "2026-12-22T08:26+09:00",
+   "ok": true,
    "count": 10,
-   "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
+   "note": ""
   },
   "motir": {
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-21T14:50+09:00",
-   "ok": false,
+   "at": "2026-12-22T08:26+09:00",
+   "ok": true,
    "count": 10,
-   "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
+   "note": ""
   }
  },
  "items": [
@@ -136,6 +136,42 @@
    "g": "iris"
   },
   {
+   "t": "대한민국을 넘어 세계를 빛낸 우수과학자 포상",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188124",
+   "d": "2026-12-22",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
+   "t": "2027년 공공 소프트웨어·정보통신기술 장비 사업 수요 7.3조 원 전망",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188126",
+   "d": "2026-12-22",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
+   "t": "국가연구소, 미래연구센터, 기초연구실 등 미래에 도전하는 기초 연구거점을 강화한다",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188125",
+   "d": "2026-12-22",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
+   "t": "피지컬 AI 얼라이언스, 민관 협력의 결실을 넘어 산업 현장 혁신 본격화",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188123",
+   "d": "2026-12-21",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
    "t": "「모두의 AI」, 국민적 관심과 참여 속에 첫걸음",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188122",
    "d": "2026-12-18",
@@ -190,39 +226,57 @@
    "g": "gov"
   },
   {
-   "t": "[관계부처 합동] 특허검색의 새로운 시대, 이제 인공지능에게 물어보세요",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188119",
-   "d": "2026-12-18",
+   "t": "교육부 2030청년자문단 성과공유회 개최",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108144&lev=0&m=020402&s=moe",
+   "d": "2026-12-22",
    "pin": false,
-   "seen": "2026-12-18",
-   "src": "msit",
+   "seen": "2026-12-22",
+   "src": "moe",
    "g": "gov"
   },
   {
-   "t": "‘26년 디지털플랫폼 정책 포럼 및 자율기구 최종보고회 개최",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188114",
-   "d": "2026-12-18",
+   "t": "대한민국의 미래를 이끌 청년 인재, 2026년 대한민국 인재상 수여",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108143&lev=0&m=020402&s=moe",
+   "d": "2026-12-22",
    "pin": false,
-   "seen": "2026-12-17",
-   "src": "msit",
+   "seen": "2026-12-22",
+   "src": "moe",
    "g": "gov"
   },
   {
-   "t": "국민의 안전, 국산 인공지능 반도체가 24시간 지킨다 「국산 신경망 처리 장치 기반 인공지능 폐쇄회로 텔레비전 전환 성과보고회」 개최",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188113",
-   "d": "2026-12-18",
+   "t": "전공의 경계를 넘어 인공지능을 배우다, 2026년 대학 인공지능 기본교육 성과공유회 개최",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108141&lev=0&m=020402&s=moe",
+   "d": "2026-12-21",
    "pin": false,
-   "seen": "2026-12-17",
-   "src": "msit",
+   "seen": "2026-12-22",
+   "src": "moe",
    "g": "gov"
   },
   {
-   "t": "세상을 바꾸는 연구 미래를 여는 기술 2026년 국가연구개발 우수성과 100선 선정",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188115",
-   "d": "2026-12-18",
+   "t": "대학생 6만 명의 첫 경력을 지원합니다",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108140&lev=0&m=020402&s=moe",
+   "d": "2026-12-21",
    "pin": false,
-   "seen": "2026-12-17",
-   "src": "msit",
+   "seen": "2026-12-22",
+   "src": "moe",
+   "g": "gov"
+  },
+  {
+   "t": "경미한 갈등은 교육적으로 회복하고, 중대한 학교폭력은 더 엄정하게",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108139&lev=0&m=020402&s=moe",
+   "d": "2026-12-21",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "moe",
+   "g": "gov"
+  },
+  {
+   "t": "햇빛이음학교 사업 전국으로 확산, 학교 에너지 자립 본격화",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108137&lev=0&m=020402&s=moe",
+   "d": "2026-12-20",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "moe",
    "g": "gov"
   },
   {
@@ -262,57 +316,66 @@
    "g": "gov"
   },
   {
-   "t": "‘교육분야 인공지능 윤리원칙’ 개정안 시안 발표",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108103&lev=0&m=020402&s=moe",
-   "d": "2026-12-16",
+   "t": "5극3특 중부권 성장엔진의 거점 충남 경제자유구역 신규지정",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172572/view",
+   "d": "2026-12-21",
    "pin": false,
-   "seen": "2026-12-16",
-   "src": "moe",
+   "seen": "2026-12-22",
+   "src": "motir",
    "g": "gov"
   },
   {
-   "t": "학생의 목소리로 교육정책을 함께 만들어 간다",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108102&lev=0&m=020402&s=moe",
-   "d": "2026-12-16",
+   "t": "산업부·국표원, K-굿즈 수출 영토 넓힌다",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172571/view",
+   "d": "2026-12-21",
    "pin": false,
-   "seen": "2026-12-16",
-   "src": "moe",
+   "seen": "2026-12-22",
+   "src": "motir",
    "g": "gov"
   },
   {
-   "t": "삼국유사 최초 영문 주석 완역부터 뇌 기억 원리 규명까지, 2026년 교육부 학술연구지원사업 우수성과 50선 선정",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108098&lev=0&m=020402&s=moe",
-   "d": "2026-12-15",
+   "t": "공주 밤 농가 방문, FTA 추진 관련 의견 청취한다",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172570/view",
+   "d": "2026-12-21",
    "pin": false,
-   "seen": "2026-12-15",
-   "src": "moe",
+   "seen": "2026-12-22",
+   "src": "motir",
    "g": "gov"
   },
   {
-   "t": "다양성을 존중하고 함께 성장하는 학교, 다문화교육의 성과를 나누다",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108097&lev=0&m=020402&s=moe",
-   "d": "2026-12-15",
+   "t": "사이버 위협으로부터 기업의 핵심기술을 지킨다",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172569/view",
+   "d": "2026-12-21",
    "pin": false,
-   "seen": "2026-12-15",
-   "src": "moe",
+   "seen": "2026-12-22",
+   "src": "motir",
    "g": "gov"
   },
   {
-   "t": "「지방교육재정교부금법 시행령 및 시행규칙」 일부개정령 공포",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108096&lev=0&m=020402&s=moe",
-   "d": "2026-12-15",
+   "t": "전 세계 화상(華商) 3,000여 명 한국 다시 찾는다",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172568/view",
+   "d": "2026-12-21",
    "pin": false,
-   "seen": "2026-12-15",
-   "src": "moe",
+   "seen": "2026-12-22",
+   "src": "motir",
    "g": "gov"
   },
   {
-   "t": "2026 정부 초청 외국인 장학생 송년의 밤 개최",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108092&lev=0&m=020402&s=moe",
-   "d": "2026-12-15",
+   "t": "“더 크게, 더 빠르게 지원” 949억원 규모 2027년 수출바우처 지원",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172567/view",
+   "d": "2026-12-21",
    "pin": false,
-   "seen": "2026-12-15",
-   "src": "moe",
+   "seen": "2026-12-22",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "“韓美 자율차 표준화 공동 로드맵” 발간",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172566/view",
+   "d": "2026-12-21",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "motir",
    "g": "gov"
   },
   {
@@ -339,69 +402,6 @@
    "d": "2026-12-18",
    "pin": false,
    "seen": "2026-12-19",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "불확실한 통상환경 속, 통상협정으로 우리 기업 안전망 넓힌다",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172562/view",
-   "d": "2026-12-18",
-   "pin": false,
-   "seen": "2026-12-19",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "연구실 기술을 시장으로 잇는 전문가, 첫 ｢기술거래인의 날｣ 열렸다",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172561/view",
-   "d": "2026-12-18",
-   "pin": false,
-   "seen": "2026-12-19",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "(참고자료)산업부, 기후재해 대비 산업지원시설 현장 안전점검반(TF) 가동",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172560/view",
-   "d": "2026-12-18",
-   "pin": false,
-   "seen": "2026-12-18",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "(참고자료)「제9차 한미전략투자 운영위원회」 개최, 텍사스 가스복합화력발전 프로젝트 2차 투자금 76억불 집행 의결",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172559/view",
-   "d": "2026-12-18",
-   "pin": false,
-   "seen": "2026-12-18",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "(참고자료)중남미 5대 핵심시장, 한-페루 경제협력 2.0 본격 가동",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172558/view",
-   "d": "2026-12-18",
-   "pin": false,
-   "seen": "2026-12-18",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "광주·인천 잇는 AI 반도체 패키징·테스트 역량 확충",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172557/view",
-   "d": "2026-12-18",
-   "pin": false,
-   "seen": "2026-12-18",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "기술개발 넘어 양산까지, 기술혁신 인프라 지원범위 넓힌다",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172556/view",
-   "d": "2026-12-18",
-   "pin": false,
-   "seen": "2026-12-18",
    "src": "motir",
    "g": "gov"
   }
