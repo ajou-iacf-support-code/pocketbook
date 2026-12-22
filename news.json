@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-22T08:26+09:00",
+ "updated": "2026-12-22T14:38+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-22T08:26+09:00",
+   "at": "2026-12-22T14:38+09:00",
    "ok": true,
    "count": 8,
    "note": ""
@@ -14,16 +14,17 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-22T08:26+09:00",
+   "at": "2026-12-22T14:38+09:00",
    "ok": true,
    "count": 10,
-   "note": ""
+   "note": "",
+   "debug": "<main id=\"skiphome\" tabindex=\"-1\"> <!-- <form name=\"actionForm\" id=\"search-form\" method=\"post\" action=\"/bbs/list.do\" enctype=\"multipart/form-data\"> --> <form action=\"/bbs/list.do\" enctype=\"multipart/form-data\" id=\"search-form\" method=\"get\" name=\"actionForm\"> <input name=\"sCode\" type=\"hidden\" value=\"user\"/> <input name=\"mId\" type=\"hidden\" value=\"307\"/> <input name=\"mPid\" type=\"hidden\" value=\"208\"/> <input name=\"pageIndex\" type=\"hidden\"/> <input id=\"bbsSeqNo\" name=\"bbsSeqNo\" type=\"hidden\" value=\"94\"/> <input id=\"nttSeqNo\" name=\"nttSeqNo\" type=\"hidden\" value=\"\"/> <!-- 검색영역 s --> <div class=\"board_head\"> <div class=\"board_search\"> <div aria-label=\"게시글 수\" class=\"bd_total\">총 <span class=\"navy\"> 17,879</span>건</div> <div class=\"form\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --> <!-- (2025-08 품질개선) 검색영역 label 추가 (end) --> <span class=\"input_select\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --"
   },
   "moe": {
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-22T08:26+09:00",
+   "at": "2026-12-22T14:38+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -32,7 +33,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-22T08:26+09:00",
+   "at": "2026-12-22T14:38+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -136,6 +137,69 @@
    "g": "iris"
   },
   {
+   "t": "과기정통부, 연구개발특구진흥재단자회사 기능 전문관리기관으로 통폐합 추진",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188133",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
+   "t": "지역 주도 연구 산업 성장 기반 확대, 초광역 산학협력 지구 신규 지정 추진",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188132",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
+   "t": "인공지능 시대, 디지털포용의 길을 함께 묻다",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188131",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
+   "t": "구혁채 1차관, 「7대 시드(SEED) 민관합작 기반 상용화 정책 포럼」 개최",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188129",
+   "d": "",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
+   "t": "제1회 ｢인공지능 안전 주간｣ 개최",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188128",
+   "d": "2026-12-22",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
+   "t": "국립중앙과학관, 양의 해 맞아 「양에 대한 심화 탐구, 양심 특별전」 개최",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188134",
+   "d": "2026-12-22",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
+   "t": "국산 인공지능 반도체와 기기로 우리 산업과 일상을 혁신한다",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188127",
+   "d": "2026-12-22",
+   "pin": false,
+   "seen": "2026-12-22",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
    "t": "대한민국을 넘어 세계를 빛낸 우수과학자 포상",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188124",
    "d": "2026-12-22",
@@ -163,66 +227,30 @@
    "g": "gov"
   },
   {
-   "t": "피지컬 AI 얼라이언스, 민관 협력의 결실을 넘어 산업 현장 혁신 본격화",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188123",
-   "d": "2026-12-21",
+   "t": "2027학년도 정시 원서접수 안정적 운영 방안 발표",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108148&lev=0&m=020402&s=moe",
+   "d": "2026-12-22",
    "pin": false,
    "seen": "2026-12-22",
-   "src": "msit",
+   "src": "moe",
    "g": "gov"
   },
   {
-   "t": "「모두의 AI」, 국민적 관심과 참여 속에 첫걸음",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188122",
-   "d": "2026-12-18",
+   "t": "누구나 쉽고 편리하게 한국어를 배워요! 「모두의 한국어」 전면 개방",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108147&lev=0&m=020402&s=moe",
+   "d": "2026-12-22",
    "pin": false,
-   "seen": "2026-12-19",
-   "src": "msit",
+   "seen": "2026-12-22",
+   "src": "moe",
    "g": "gov"
   },
   {
-   "t": "인공지능 기본법 제도개선 방안 공청회 개최",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188116",
-   "d": "2026-12-19",
+   "t": "교육부, 총 1조 1,584억 원 규모 「2027년 학술연구지원사업 종합계획」 발표",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108146&lev=0&m=020402&s=moe",
+   "d": "2026-12-22",
    "pin": false,
-   "seen": "2026-12-18",
-   "src": "msit",
-   "g": "gov"
-  },
-  {
-   "t": "인공지능으로 국민의 일상을 편리하게, 「공공 인공지능 전환·인공지능 민생 10대 사업 성과공유회」 개최",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188120",
-   "d": "2026-12-19",
-   "pin": false,
-   "seen": "2026-12-18",
-   "src": "msit",
-   "g": "gov"
-  },
-  {
-   "t": "과기정통부, 「에이전틱 AI 커넥트 2026」 개최",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188117",
-   "d": "2026-12-19",
-   "pin": false,
-   "seen": "2026-12-18",
-   "src": "msit",
-   "g": "gov"
-  },
-  {
-   "t": "인공지능 학습을 통해 지자체의 재난‧안전 역량을 높이고, 도시정비사업 등 주민총회에 온라인으로 참여한다.",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188121",
-   "d": "2026-12-19",
-   "pin": false,
-   "seen": "2026-12-18",
-   "src": "msit",
-   "g": "gov"
-  },
-  {
-   "t": "[관계부처 합동] 인공지능 시대에 맞춰 국가 사이버보안·개인정보 보호체계를 상시 예방, 능동 방어 중심으로 전환",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188118",
-   "d": "2026-12-18",
-   "pin": false,
-   "seen": "2026-12-18",
-   "src": "msit",
+   "seen": "2026-12-22",
+   "src": "moe",
    "g": "gov"
   },
   {
@@ -285,33 +313,6 @@
    "d": "2026-12-17",
    "pin": false,
    "seen": "2026-12-17",
-   "src": "moe",
-   "g": "gov"
-  },
-  {
-   "t": "개정 「고등교육법」에 따른 2027학년도 대학수학능력시험 부정행위 심의위원회 심의 결과 통보",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108116&lev=0&m=020402&s=moe",
-   "d": "2026-12-17",
-   "pin": false,
-   "seen": "2026-12-17",
-   "src": "moe",
-   "g": "gov"
-  },
-  {
-   "t": "모두를 위한 진로교육, 미래를 여는 희망",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108105&lev=0&m=020402&s=moe",
-   "d": "2026-12-16",
-   "pin": false,
-   "seen": "2026-12-16",
-   "src": "moe",
-   "g": "gov"
-  },
-  {
-   "t": "2027년 대학 인공지능(AI) 기본교육과정 개발 지원사업 공고 안내",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108104&lev=0&m=020402&s=moe",
-   "d": "2026-12-16",
-   "pin": false,
-   "seen": "2026-12-16",
    "src": "moe",
    "g": "gov"
   },
