@@ -417,6 +417,39 @@ nav.bar{z-index:1101}
 .kw .chip{-webkit-tap-highlight-color:transparent}
 .kv b{white-space:nowrap}
 .cres[hidden]{display:none!important}
+
+/* CLIP 홍보 배너: 오른쪽에 고정되어 스크롤·화면 이동에도 따라다님, X 누르면 다시 안 뜸 */
+.clipb{position:fixed;z-index:1040;right:16px;top:calc(var(--hh,64px) + 28px);width:164px;box-sizing:border-box;padding:14px 12px 12px;border-radius:20px;background:#fff;border:1.5px solid #D5DAF5;box-shadow:0 12px 30px rgba(46,58,140,.18),0 2px 6px rgba(0,0,0,.05);text-align:center;color:#141B4D;font-family:inherit;animation:clipIn .5s ease-out both}
+.clipb[hidden]{display:none}
+.clipb a{display:block;color:inherit;text-decoration:none}
+.clipb .cx{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:50%;background:transparent;color:#8890B8;font-size:18px;line-height:26px;padding:0;cursor:pointer}
+.clipb .cx:hover{background:#EEF1FF;color:#2E3A8C}
+.clipb svg{width:78px;height:auto;display:block;margin:2px auto 0;overflow:visible}
+.clipb .ceyes{transform-box:fill-box;transform-origin:center;animation:clipBlink 4.2s infinite}
+.clipb .ck{display:block;margin-top:6px;font-size:12px;font-weight:600;color:#4A5390;letter-spacing:-.01em;word-break:keep-all}
+.clipb .cn{display:block;font-size:30px;font-weight:900;letter-spacing:.06em;line-height:1.05;color:#2E3A8C;font-family:Archivo,Montserrat,"Noto Sans KR",sans-serif}
+.clipb .cn i{font-style:normal;color:#D81B60}
+.clipb .cs{display:block;margin-top:4px;font-size:11.5px;line-height:1.45;color:#5A639A;word-break:keep-all}
+.clipb .cr{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed #D5DAF5;font-size:10.5px;color:#8890B8;word-break:keep-all}
+.clipb .cg{display:block;margin-top:10px;padding:8px 0;border-radius:999px;background:#2E3A8C;color:#fff;font-size:12.5px;font-weight:700}
+.clipb a:hover .cg{background:#D81B60}
+@keyframes clipBlink{0%,44%,48%,92%,96%,100%{transform:scaleY(1)}46%,94%{transform:scaleY(.08)}}
+@keyframes clipIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes clipBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.clipb svg .cbody{animation:clipBob 3.2s ease-in-out infinite}
+/* 화면 옆 여백이 좁을 때(노트북·휴대폰): 오른쪽 가장자리에 붙는 작은 탭 */
+@media (max-width:1559px){
+ .clipb{width:auto;right:0;padding:8px 10px 8px 8px;border-radius:16px 0 0 16px;border-right:0;top:auto;bottom:calc(var(--nh,0px) + 96px)}
+ .clipb a{display:flex;align-items:center;gap:6px}
+ .clipb svg{width:38px;margin:0}
+ .clipb .ck,.clipb .cs,.clipb .cr,.clipb .cg{display:none}
+ .clipb .cn{font-size:17px}
+ .clipb .cx{position:absolute;top:-9px;left:-9px;right:auto;width:22px;height:22px;line-height:20px;font-size:14px;background:#fff;border:1px solid #D5DAF5;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+}
+@media (min-width:900px) and (max-width:1559px){.clipb{bottom:auto;top:calc(var(--hh,64px) + 28px)}}
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) .clipb{background:#171C42;border-color:#2D3468;color:#E8EBFF}html:not([data-theme=light]) .clipb .cn{color:#A9B4FF}html:not([data-theme=light]) .clipb .ck,html:not([data-theme=light]) .clipb .cs{color:#A8B0E0}html:not([data-theme=light]) .clipb .cx{background:#171C42}html:not([data-theme=light]) .clipb .cr{border-color:#2D3468;color:#8E98D6}}
+html[data-theme=dark] .clipb{background:#171C42;border-color:#2D3468;color:#E8EBFF}html[data-theme=dark] .clipb .cn{color:#A9B4FF}html[data-theme=dark] .clipb .ck,html[data-theme=dark] .clipb .cs{color:#A8B0E0}html[data-theme=dark] .clipb .cx{background:#171C42}html[data-theme=dark] .clipb .cr{border-color:#2D3468;color:#8E98D6}
+@media print{.clipb{display:none}}
 /* 줄바꿈: 낱말(띄어쓰기) 단위로만 나누고, 화면 제목 설명은 한 줄 우선 */
 body{word-break:keep-all;overflow-wrap:break-word}
 p,li,small,.cs,.ct,.d,.n{text-wrap:pretty}
@@ -1284,5 +1317,16 @@ bindNews();bindAsk();bindAex();bindCalc();render();rq();news();route();load();lo
 }
 </script>
 <div class="toast" id="toast" role="status"></div>
+<aside class="clipb" id="clipb" aria-label="업무지원 플랫폼 CLIP 안내" hidden>
+ <button type="button" class="cx" id="clipx" aria-label="CLIP 배너 닫기(다시 표시 안 함)">×</button>
+ <a href="https://ajou-clip.vercel.app" target="_blank" rel="noopener">
+  <svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="208" rx="52" ry="8" fill="#141B4D" opacity=".10"/><g class="cbody"><rect x="32" y="52" width="136" height="138" rx="38" fill="#FFFFFF" stroke="#2E3A8C" stroke-width="7"/><path d="M78 74 V32 a17 17 0 0 1 34 0 V84 a10 10 0 0 1 -20 0 V44" fill="none" stroke="#5B6CF0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g class="ceyes"><circle cx="76" cy="120" r="9" fill="#141B4D"/><circle cx="124" cy="120" r="9" fill="#141B4D"/><circle cx="79" cy="117" r="3" fill="#FFFFFF"/><circle cx="127" cy="117" r="3" fill="#FFFFFF"/></g><ellipse cx="58" cy="141" rx="9" ry="6" fill="#FFB3C7"/><ellipse cx="142" cy="141" rx="9" ry="6" fill="#FFB3C7"/><path d="M88 140 Q100 156 112 140" fill="none" stroke="#141B4D" stroke-width="5" stroke-linecap="round"/></g></svg>
+  <span class="ck">업무지원 플랫폼</span><span class="cn">CLI<i>P</i></span>
+  <span class="cs">법령·교내외 규정·<br>업무팁을 한 곳에서 찾아요</span>
+  <span class="cg">CLIP 바로가기 →</span>
+ </a>
+</aside>
+<script>(()=>{const b=document.getElementById('clipb');let x=false;try{x=localStorage.getItem('rp_clip_x')==='1'}catch(e){}if(!x)b.hidden=false;
+document.getElementById('clipx').addEventListener('click',e=>{e.preventDefault();b.hidden=true;try{localStorage.setItem('rp_clip_x','1')}catch(e){}})})();</script>
 </body>
 </html>
