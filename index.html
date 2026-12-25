@@ -1318,7 +1318,7 @@ bindNews();bindAsk();bindAex();bindCalc();render();rq();news();route();load();lo
 </script>
 <div class="toast" id="toast" role="status"></div>
 <aside class="clipb" id="clipb" aria-label="업무지원 플랫폼 CLIP 안내" hidden>
- <button type="button" class="cx" id="clipx" aria-label="CLIP 배너 닫기(다시 표시 안 함)">×</button>
+ <button type="button" class="cx" id="clipx" aria-label="CLIP 배너 닫기">×</button>
  <a href="https://ajou-clip.vercel.app" target="_blank" rel="noopener">
   <svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="208" rx="52" ry="8" fill="#141B4D" opacity=".10"/><g class="cbody"><rect x="32" y="52" width="136" height="138" rx="38" fill="#FFFFFF" stroke="#2E3A8C" stroke-width="7"/><path d="M78 74 V32 a17 17 0 0 1 34 0 V84 a10 10 0 0 1 -20 0 V44" fill="none" stroke="#5B6CF0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g class="ceyes"><circle cx="76" cy="120" r="9" fill="#141B4D"/><circle cx="124" cy="120" r="9" fill="#141B4D"/><circle cx="79" cy="117" r="3" fill="#FFFFFF"/><circle cx="127" cy="117" r="3" fill="#FFFFFF"/></g><ellipse cx="58" cy="141" rx="9" ry="6" fill="#FFB3C7"/><ellipse cx="142" cy="141" rx="9" ry="6" fill="#FFB3C7"/><path d="M88 140 Q100 156 112 140" fill="none" stroke="#141B4D" stroke-width="5" stroke-linecap="round"/></g></svg>
   <span class="ck">업무지원 플랫폼</span><span class="cn">CLI<i>P</i></span>
@@ -1326,7 +1326,8 @@ bindNews();bindAsk();bindAex();bindCalc();render();rq();news();route();load();lo
   <span class="cg">CLIP 바로가기 →</span>
  </a>
 </aside>
-<script>(()=>{const b=document.getElementById('clipb');let x=false;try{x=localStorage.getItem('rp_clip_x')==='1'}catch(e){}if(!x)b.hidden=false;
-document.getElementById('clipx').addEventListener('click',e=>{e.preventDefault();b.hidden=true;try{localStorage.setItem('rp_clip_x','1')}catch(e){}})})();</script>
+<script>(()=>{const b=document.getElementById('clipb');try{localStorage.removeItem('rp_clip_x')}catch(e){}b.hidden=false;
+/* X: 지금 보고 있는 화면에서만 숨김. 새로고침하거나 사이트를 다시 열면 다시 보임 */
+document.getElementById('clipx').addEventListener('click',e=>{e.preventDefault();b.hidden=true})})();</script>
 </body>
 </html>
