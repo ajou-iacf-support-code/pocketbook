@@ -66,6 +66,7 @@ main{max-width:none;margin:0;padding:18px max(4vw,14px)}
 .ref{font-size:13.5px;padding:8px 10px;border-radius:8px;background:var(--bg);display:flex;justify-content:space-between;gap:8px;align-items:center}
 .ref a{color:var(--nrd);white-space:nowrap;font-weight:600}
 .warn{font-size:13.5px;color:var(--warn);margin-top:8px}
+.svn{font-size:13.5px;line-height:1.55;color:var(--mute);margin:8px 0 0}
 mark{background:var(--hi);color:inherit;border-radius:3px}
 h2{font-size:22px;line-height:1.2;margin:8px 0 6px}
 .lead{color:var(--mute);font-size:15px;margin:0 0 14px}
@@ -839,9 +840,15 @@ async function toggleArts(btn){const box=btn.closest('.ref').nextElementSibling;
 const XX=d=>{const x=d.x;return x&&(x.ok.length||x.no.length||x.ev.length)?x:null};
 let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem('rp_fav')||'[]'))}catch(e){}
 const saveFav=()=>{try{localStorage.setItem('rp_fav',JSON.stringify([...FAV]))}catch(e){}};
+/* '교내 규정'을 고르면 항목에서 교내 규정에서 온 줄과 근거만 보여 줌. 교내 근거가 없는 항목은 뺌 (클립의 lib/pocketfind.js schoolView와 같은 규칙) */
+const isSchool=k=>/^aj/.test(k),NAT=/^(국가R&D(?!가 아닌| 규정을 적용하지)|사용 ?기준의|세부지침|공무원|지방자치단체)|참여연구자만의 회의/,SV=new Map();
+function schoolView(d){const r=d.r.filter(([k])=>isSchool(k));if(!r.length)return null;if(r.length===d.r.length)return d;const base=isSchool(d.r[0][0]);let on=base;
+  const p=d.p.filter(x=>{if(/교내|아주대/.test(x)){on=true;return true}if(NAT.test(x)){on=base;return false}return on});return {...d,r,p,s:p[0]||'교내 규정의 근거 조문을 볼 수 있습니다.',x:null,sv:true}}
+const viewOf=d=>{if(st.t!=='ajou')return d;if(!SV.has(d))SV.set(d,schoolView(d));return SV.get(d)};
+const inTab=()=>D.filter(d=>st.t==='all'||d.ty.includes(st.t)).map(viewOf).filter(Boolean);
 function cardHTML(d,ts,n,line=''){
     const o=st.open.has(d.i)||(ts.length&&n<=3);
-    const f=FAV.has(d.t);return `<article class="card${o?' open':''}" data-i="${d.i}"><button type="button" class="fav" data-ft="${esc(d.t)}" aria-pressed="${f}" aria-label="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}" title="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></button><button type="button" class="ch" aria-expanded="${o}"><div class="ct">${hl(d.t,ts)}</div><div class="cs${XX(d)?' hasx':''}">${hl(d.s,ts)}</div>${line?`<span class="hitl"><b>질문과 맞는 내용</b>${esc(line)}</span>`:''}${d.x&&d.x.kn&&d.x.kn.length?`<div class="kn">${d.x.kn.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<div class="badges">${d.ty.map(t=>`<span class="b ${t}">${TN[t]}</span>`).join('')}<span class="b cat">${esc(d.c)}</span></div></button><div class="body">${XX(d)?`<div class="x3">${[['ok','되는 것'],['no','안 되는 것'],['ev','챙길 서류']].filter(([k])=>XX(d)[k].length).map(([k,n])=>`<div class="xg x${k}"><h4>${n}</h4><ul>${XX(d)[k].map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul></div>`).join('')}</div><details class="more2"><summary>자세히 보기 · 근거 조문</summary><ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`:`<ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`}${d.w?`<div class="warn">확인 필요 · ${esc(d.w)}</div>`:''}<div class="refs">${d.r.map(([k,a])=>`<div class="ref"><span><b>${esc(S[k].n)}</b> ${esc(a)}</span><span class="ra">${RTC.has(k)&&ARTREF(a)?`<button type="button" class="artbtn" data-k="${esc(k)}" data-a="${esc(a)}" aria-expanded="false">조문 보기</button>`:''}${S[k].u?`<a href="${esc(S[k].u)}" target="_blank" rel="noopener">${/etcResourceDown/.test(S[k].u)?'내려받기':'원문'}</a>`:''}</span></div><div class="artbox" hidden></div>`).join('')}</div>${XX(d)?'</details>':''}</div></article>`}
+    const f=FAV.has(d.t);return `<article class="card${o?' open':''}" data-i="${d.i}"><button type="button" class="fav" data-ft="${esc(d.t)}" aria-pressed="${f}" aria-label="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}" title="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></button><button type="button" class="ch" aria-expanded="${o}"><div class="ct">${hl(d.t,ts)}</div><div class="cs${XX(d)?' hasx':''}">${hl(d.s,ts)}</div>${line?`<span class="hitl"><b>질문과 맞는 내용</b>${esc(line)}</span>`:''}${d.x&&d.x.kn&&d.x.kn.length?`<div class="kn">${d.x.kn.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<div class="badges">${d.ty.map(t=>`<span class="b ${t}">${TN[t]}</span>`).join('')}<span class="b cat">${esc(d.c)}</span></div></button><div class="body">${XX(d)?`<div class="x3">${[['ok','되는 것'],['no','안 되는 것'],['ev','챙길 서류']].filter(([k])=>XX(d)[k].length).map(([k,n])=>`<div class="xg x${k}"><h4>${n}</h4><ul>${XX(d)[k].map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul></div>`).join('')}</div><details class="more2"><summary>자세히 보기 · 근거 조문</summary><ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`:`<ul>${(d.sv?d.p.slice(1):d.p).map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`}${d.sv?'<p class="svn">교내 규정의 내용만 보여 드립니다. 국가R&amp;D 기준은 ‘전체’에서 볼 수 있습니다.</p>':''}${d.w?`<div class="warn">확인 필요 · ${esc(d.w)}</div>`:''}<div class="refs">${d.r.map(([k,a])=>`<div class="ref"><span><b>${esc(S[k].n)}</b> ${esc(a)}</span><span class="ra">${RTC.has(k)&&ARTREF(a)?`<button type="button" class="artbtn" data-k="${esc(k)}" data-a="${esc(a)}" aria-expanded="false">조문 보기</button>`:''}${S[k].u?`<a href="${esc(S[k].u)}" target="_blank" rel="noopener">${/etcResourceDown/.test(S[k].u)?'내려받기':'원문'}</a>`:''}</span></div><div class="artbox" hidden></div>`).join('')}</div>${XX(d)?'</details>':''}</div></article>`}
 /* CLIP과 검색 기록 주고받기: 검색어와 열어 본 근거 조문만 보냄(누가 찾았는지는 보내지 않음). CLIP이 안 열려도 포켓북은 그대로 동작 */
 const CLIP='https://ajou-clip.vercel.app';let LASTN=0,qT=0;const SENT=new Set();
 function sig(o){const k=JSON.stringify(o);if(SENT.has(k))return;SENT.add(k);try{navigator.sendBeacon(CLIP+'/api/signal',k)}catch(e){}}
@@ -862,11 +869,11 @@ async function semGo(k,q){clearTimeout(semT);SEM={k,s:'wait'};const c=semC=new A
   setTimeout(()=>{if(SEM.k===k&&SEM.s==='wait')render()},0);
   try{const r=await fetch(CLIP+'/api/signal',{method:'POST',body:JSON.stringify({t:'find',q:q.slice(0,500),ty:st.t,tops:TOPS,book:1}),signal:c.signal});
     if(r.status===200){up=true;const j=await r.json();if(j.state==='ok'&&Array.isArray(j.picks)&&Array.isArray(j.arts)&&Array.isArray(j.answer)){await loadRT();s='ok';
-      const A=j.arts.filter(a=>a&&typeof a.t==='string'&&typeof a.s==='string').map(a=>({...okArt(a),n0:a.n,ok:a.ok===true}));
-      o={p:j.picks,a:j.answer.map(x=>({s:String(x.s||''),r:(x.r||[]).map(n=>A.findIndex(y=>y.n0===n)+1).filter(Boolean)})),r:A};SEMS.set(k,o)}}}catch(e){}
+      const A=j.arts.filter(a=>a&&typeof a.t==='string'&&typeof a.s==='string'&&(!k.startsWith('ajou|')||isSchool(a.s))).map(a=>({...okArt(a),n0:a.n,ok:a.ok===true}));
+      o={p:j.picks,a:j.answer.map(x=>({s:String(x.s||''),r:(x.r||[]).map(n=>A.findIndex(y=>y.n0===n)+1).filter(Boolean)})),r:A};if(k.startsWith('ajou|')&&A.length<j.arts.length)o.a=[];SEMS.set(k,o)}}}catch(e){}
   clearTimeout(t);if(SEM.k!==k||semC!==c)return;
   /* 클립 AI를 못 쓰면 담당자가 확인한 조문과 포켓북이 찾은 조문을 붙여 다른 AI로 이어 묻게 함. 클립이 아예 응답하지 않으면(up=false) 다시 부르지 않음 */
-  if(s==='off'){const ty=st.t,no=x=>(ty==='ind'||ty==='loc')&&['std','law','dec'].includes(x.s),was=aty;aty=['nrd','ind','loc'].includes(ty)?ty:'all';const g=gist(q),refs=rank(g);aty=was;const L=(up?await clipArts(q):[]).filter(o=>!no(o.c)).map(o=>({...o,ok:true}));await loadRT();
+  if(s==='off'){const ty=st.t,no=x=>ty==='ajou'?!isSchool(x.s):(ty==='ind'||ty==='loc')&&['std','law','dec'].includes(x.s),was=aty;aty=['nrd','ind','loc','ajou'].includes(ty)?ty:'all';const g=gist(q),refs=rank(g);aty=was;const L=(up?await clipArts(q):[]).filter(o=>!no(o.c)).map(o=>({...o,ok:true}));await loadRT();
     if(SEM.k!==k||semC!==c)return;const add=rankArts(g,refs).filter(x=>!no(x)&&!L.some(o=>o.c===x)).slice(0,Math.max(0,3-L.length)).map(x=>({c:x,n:x.a,t:x.x.replace(x.a.replace(/ \(\d+\/\d+\)$/,''),'').trim(),m:''}));o={p:[],a:[],r:[...L,...add]}}
   semC=null;
   /* 기다리는 동안 카드를 펼쳐 읽고 있으면 화면을 바꾸지 않고, 답이 나왔다고만 알림 */
@@ -883,11 +890,12 @@ function ansHTML(sem){
    <a class="btn pri pgo" data-ai="ajou" href="${esc(aiLinks(sem).ajou)}" target="_blank" rel="noopener">아주LLM에서 묻기</a>${pvHTML(sem)}</section>`;
   if(sem.s!=='ok'&&sem.s!=='off'||!sem.r)return '';
   const A=sem.r,yes=sem.a.length>0,off=sem.s==='off',L=aiLinks(sem);
-  return `<section class="aic"><h3>${off?'지금은 클립 AI의 답을 볼 수 없어요':yes?'클립 AI가 찾은 답':A.length?A.every(o=>o.c.s==='case')?'클립 AI가 찾은 사례':'클립 AI가 찾은 조문':'규정에서 답을 찾지 못했어요'}${!off&&(yes||A.length)?`<span class="aib">${yes?'AI 답':'AI가 고름'} · 담당자 확인 전</span>`:''}</h3>`+
+  return `<section class="aic"><h3>${off?'지금은 클립 AI의 답을 볼 수 없어요':yes?'클립 AI가 찾은 답':A.length?A.every(o=>o.c.s==='case')?'클립 AI가 찾은 사례':'클립 AI가 찾은 조문':st.t==='ajou'?'교내 규정에서 답을 찾지 못했어요':'규정에서 답을 찾지 못했어요'}${!off&&(yes||A.length)?`<span class="aib">${yes?'AI 답':'AI가 고름'} · 담당자 확인 전</span>`:''}</h3>`+
    (yes?`<p class="aia">${sem.a.map(x=>esc(x.s)+x.r.map(n=>`<button type="button" class="rf" data-rf="${n}" aria-label="근거 ${n} 보기">${n}</button>`).join('')).join(' ')}</p>`
      
      :off?`<p class="an">${A.length?'대신 포켓북이 관련 조문을 찾았습니다. 아래 AI를 누르면 질문에 조문을 붙여 이어서 물어볼 수 있습니다.':'관련 조문도 찾지 못했습니다. 아래 AI에 질문만 보내 물어볼 수 있습니다.'}</p>`
      :`<p class="an">${A.length?'답을 확실하게 정리하지 못해, 관련된 근거만 보여 드립니다.':'담당자가 볼 수 있게 질문만 이름 없이 남겨 두었습니다. 아래 항목을 보거나, 다른 AI에 이어서 물어보세요.'}</p>`)+
+   (st.t==='ajou'&&!yes?'<p class="an">국가연구개발사업 기준에는 답이 있을 수 있습니다.</p><button type="button" class="btn" data-alltab>전체 규정에서 찾기</button>':'')+
    (A.length?`<h4>${A.some(o=>o.c.s==='case')?'근거':off?'포켓북이 찾은 조문':'근거 조문'}</h4>${A.map((o,i)=>`<details class="ar" data-ar="${i+1}"${sem.o&&sem.o.has(i+1)?' open':''}><summary><em>${i+1}</em><span><b>${esc(SN(o.c.s))} ${esc(o.n)}</b>${o.ok?`<u>${OKI}담당자 확인</u>`:''}<q>${esc(o.t.replace(/\s+/g,' ').slice(0,150))}${o.t.length>150?'…':''}</q></span><i></i></summary><pre>${o.m?esc(o.c.x).replace(esc(o.m),m=>'<mark>'+m+'</mark>'):esc(o.c.x)}</pre></details>`).join('')}`:'')+
    (yes?'<p class="an">AI가 쓴 답이라 틀릴 수 있습니다. 근거 조문을 눌러 원문을 확인하고, 과제 협약이나 지원기관 기준이 다르면 그 기준을 따르세요.</p>':'')+
    (A.some(o=>o.c.s==='case')?'<p class="an">Q&amp;A 사례집은 2026년 6월에 나온 안내 자료이며 규정이 아닙니다. 그 뒤에 바뀐 규정이나 교내 규정이 다르면 규정을 따르세요.</p>':'')+
@@ -896,11 +904,11 @@ function ansHTML(sem){
 const ASKS=/[?？]\s*$|(나요|까요|가요|은지|는지|을지|ㄹ지|한지|인지|될지|할지)[^가-힣]*$|(궁금|알고 싶|알려 ?주|문의|여쭤|여쭙|확인 부탁)/;
 function gist(q){const l=q.split(/([.?!？。]\s+)/).reduce((a,x,i)=>(i%2?a[a.length-1]+=x.trim():a.push(x),a),[]).filter(Boolean);if(q.length<70||l.length<2)return q;
   let at=l.map((x,i)=>ASKS.test(x)?i:-1).filter(i=>i>=0);if(!at.length)at=[l.length-1];const on=new Set(at);for(const i of at)if(i>0&&l[i].length<25)on.add(i-1);return l.filter((_,i)=>on.has(i)).join(' ')}
-function aiLinks(sem){const q=st.q.trim(),was=aty;aty=['nrd','ind','loc'].includes(st.t)?st.t:'all';
-  const pv=privOf(q),got=(sem.p||[]).map(x=>D.find(d=>d.t===x.t)).filter(Boolean),refs=got.length?got:rank(gist(q)),own=[...new Set((sem.r||[]).map(o=>o.c))],arts=[...own,...rankArts(gist(q),refs).filter(c=>!own.includes(c)).slice(0,3)],l=promptLinks(q,refs,arts,pv);
+function aiLinks(sem){const q=st.q.trim(),was=aty;aty=['nrd','ind','loc','ajou'].includes(st.t)?st.t:'all';
+  const pv=privOf(q),got=(sem.p||[]).map(x=>inTab().find(d=>d.t===x.t)).filter(Boolean),refs=got.length?got:rank(gist(q)),own=[...new Set((sem.r||[]).map(o=>o.c))],arts=[...own,...rankArts(gist(q),refs).filter(c=>!own.includes(c)).slice(0,3)],l=promptLinks(q,refs,arts,pv);
   aty=was;return {...l,ajou:'https://ajoullm.ajou.ac.kr/dashboard/chat',gem:'https://gemini.google.com/app'}}
 function render(){semPlan();
-  FIX=[];let ts=terms(st.q);const pool=D.filter(d=>st.t==='all'||d.ty.includes(st.t));
+  FIX=[];let ts=terms(st.q);const pool=inTab();
   let all=pool.filter(d=>ts.every(w=>d.h.includes(w)));let nl=false;
   if(ts.length)all=all.map((d,i)=>({d,i,t:ts.reduce((n,w)=>{const tl=(d.t+' '+d.c).toLowerCase();return n+(hasW(tl,w)?2:tl.includes(w)?1:0)},0)})).sort((a,b)=>b.t-a.t||a.i-b.i).map(x=>x.d);
   if(ts.length>=2||(ts.length===1&&!all.length)){const r=nlSearch(st.q,pool);if(ts.length>=2||r.rows.length){nl=true;all=r.rows;if(r.hits.length)ts=r.hits}}
@@ -911,7 +919,7 @@ function render(){semPlan();
   $('#cnt').innerHTML=home?'':(all.length?`${all.length}개`+(FIX.length?` · 오타 보정: ${FIX.map(([a,b])=>`${esc(a)} → ${esc(b)}`).join(', ')}`:nl?' · 문장 속 낱말로 찾음':''):'');
   const mb=$('#more');mb.hidden=home&&!(all.length>rows.length)&&!D.some(d=>FAV.has(d.t));mb.textContent=home?`전체 ${all.length}개 항목 보기`:(D.some(d=>FAV.has(d.t)&&(st.t==='all'||d.ty.includes(st.t)))?'즐겨찾기만 보기':'자주 찾는 항목만 보기');
   $('.sbox').classList.toggle('has',!!st.q);growQ();
-  const favAll=D.filter(d=>FAV.has(d.t)&&(st.t==='all'||d.ty.includes(st.t)));
+  const favAll=pool.filter(d=>FAV.has(d.t));
   const showFav=home&&favAll.length>0;
   $('#favsec').hidden=!showFav;
   if(showFav){$('#fcnt').textContent=`${favAll.length}개`;$('#flist').innerHTML=favAll.map(d=>cardHTML(d,ts,favAll.length)).join('');rows=[]}
@@ -942,6 +950,7 @@ $('#q').addEventListener('input',e=>{const was=st.q.trim();st.q=e.target.value;i
 $('#q').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||e.shiftKey)return;e.preventDefault();if(!st.q.trim())return;semPlan(true);render();if(matchMedia('(pointer:coarse)').matches)e.target.blur()});
 $('#aians').addEventListener('click',async e=>{
   if(e.target.closest('[data-pcopy]')){toast(await copyText(aiLinks(SEM).full)?'질문을 복사했습니다':'복사하지 못했습니다. 위 글을 길게 눌러 복사하세요');return}
+  if(e.target.closest('[data-alltab]')){document.querySelector('#v-find .tab[data-t=all]').click();return}
   if(e.target.closest('[data-aishow]')){SEM.s='ok';st.open.clear();render();return}
   const f=e.target.closest('.rf');if(f){const d=$('#aians').querySelector(`[data-ar="${f.dataset.rf}"]`);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'nearest'})}return}
   const a=e.target.closest('[data-ai]');if(a){const l=aiLinks(SEM),k=a.dataset.ai,ok=await copyText(l.full);
@@ -1009,7 +1018,7 @@ const JOSA=/(으로부터|에게서|으로서|으로써|에서는|에서도|까�
 function qterms(q){return [...new Set(q.toLowerCase().replace(/[^0-9a-z가-힣\s]/g,' ').split(/\s+/).filter(Boolean).map(w=>w.length>2?w.replace(JOSA,''):w).filter(w=>w.length>=2&&!/^(있나요|있나|되나요|되나|가능|가능한가요|가능한지|어떻게|어떤|하나요|하나|해야|하려면|해도|되는지|건가요|인가요|인가|합니까|경우|관련|문의|질문|궁금|궁금해요|알려|주세요|넘는|이상|이하|수|할|있|없|때)$/.test(w)))]}
 function hasW(t,w){if(w.length>=3)return t.includes(w);return new RegExp('(^|[^가-힣])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(t)}
 function rank(q){const ts=qterms(q);if(!ts.length)return [];
-  return D.map(d=>{let sc=0;const tl=(d.t+' '+d.c).toLowerCase();for(const w of ts){const ws=[w,w.length>3?w.slice(0,-1):null].filter(Boolean);for(const v of ws){if(hasW(tl,v)){sc+=3;break}if(hasW(d.h,v)){sc+=1;break}}}
+  return (aty==='ajou'?inTab():D).map(d=>{let sc=0;const tl=(d.t+' '+d.c).toLowerCase();for(const w of ts){const ws=[w,w.length>3?w.slice(0,-1):null].filter(Boolean);for(const v of ws){if(hasW(tl,v)){sc+=3;break}if(hasW(d.h,v)){sc+=1;break}}}
     if(aty!=='all'&&d.ty.includes(aty))sc+=1.5;if(aty!=='all'&&!d.ty.includes(aty)&&!d.ty.includes('ajou'))sc-=2;return {d,sc}})
    .filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).filter((x,i,arr)=>x.sc>=Math.max(1.5,arr[0].sc*0.4)).slice(0,4).map(x=>x.d)}
 
@@ -1125,7 +1134,7 @@ function loadRT(){if(RTP)return RTP;RTP=fetch('data/rules_text.json',{cache:'no-
 const SN=k=>(S[k]&&S[k].n)||({case:'정부연구비 사용 Q&A 사례집',lcd:'지방자치단체를 당사자로 하는 계약에 관한 법률 시행령',aj1:'아주대 교외연구비 관리기준',aj2:'아주대 산학협력단 학생연구자 지원규정',aj3:'아주대 연구시설·장비비 통합관리 기준',acc:'산학협력단회계처리규칙',std:'국가연구개발사업 연구개발비 사용 기준',trv:'공무원 여비 규정',law:'국가연구개발혁신법',dec:'국가연구개발혁신법 시행령',eqg:'국가연구개발 시설·장비의 관리 등에 관한 표준지침',sh:'산업교육진흥 및 산학연협력촉진에 관한 법률',lc:'지방자치단체를 당사자로 하는 계약에 관한 법률',vat:'부가가치세법',lsb:'지방자치단체 보조금 관리에 관한 법률',ajbud:'아주대학교 산학협력단 예산 및 회계규정',ajbuy:'아주대학교 산학협력단 구매관재규칙',ajeq:'아주대학교 연구장비심의위원회 규칙',ajsec:'아주대학교 연구보안 관리기준',ajdel:'아주대학교 산학협력단 위임전결규칙'})[k]||k;
 function rankArts(q,refs){if(!RT||!RT.length)return [];q=q.replace(/3\s*책(\s*5\s*공)?|삼책\s*오공/g,' 연구개발과제 수의 제한 동시에 수행할 ');const ts=qterms(q);if(!ts.length)return [];
   const fav=new Set(refs.flatMap(d=>d.r.map(r=>r[0])));
-  const out=RT.map(c=>{let sc=0,hit=0;for(const w of ts){const ws=[w,w.length>3?w.slice(0,-1):null].filter(Boolean);let got=false;
+  const out=(aty==='ajou'?RT.filter(c=>isSchool(c.s)):RT).map(c=>{let sc=0,hit=0;for(const w of ts){const ws=[w,w.length>3?w.slice(0,-1):null].filter(Boolean);let got=false;
       for(const v of ws){if(hasW(c.al,v)){sc+=4;got=true;break}}
       for(const v of ws){let n=0,i=-1;while(n<3&&(i=c.xl.indexOf(v,i+1))>=0)n++;if(n){sc+=n;got=true;break}}
       if(got)hit++}
@@ -1138,7 +1147,7 @@ function rankArts(q,refs){if(!RT||!RT.length)return [];q=q.replace(/3\s*책(\s*5
 /* 학내 전용(비공개) 규정: 원문을 포켓북에 두지 않고 아주LLM에서만 쓰도록 안내 */
 const PRIV=[{k:'ajstip',n:'아주대학교 이공계 연구생활장려금 지원 사업 운영규정',re:/장려금|스타이펜드|stipend|연구생활/i}];
 function privOf(q){return PRIV.filter(p=>p.re.test(q))}
-function buildPrompt(q,refs,full,arts=[],priv=[]){const TY={all:'모름',nrd:'국가연구개발사업(국가R&D)',ind:'산업체 과제',loc:'지자체 용역'};
+function buildPrompt(q,refs,full,arts=[],priv=[]){const TY={all:'모름',nrd:'국가연구개발사업(국가R&D)',ind:'산업체 과제',loc:'지자체 용역',ajou:'교내 규정만 확인(국가 기준은 제외하고 답해 주세요)'};
   const body=refs.map((d,i)=>{const pts=full?d.p:d.p.slice(0,4).map(x=>x.length>110?x.slice(0,108)+'…':x);
     return `[${i+1}] ${d.t}\n- 요약: ${d.s}\n${pts.map(x=>'- '+x).join('\n')}\n- 근거: ${d.r.map(([k,a])=>(S[k]?S[k].n:k)+' '+a).join('; ')}`}).join('\n\n');
   const art=full?arts.map((c,i)=>`〔조문 ${i+1}〕 ${SN(c.s)} ${c.a}\n${c.x}`).join('\n\n'):arts.map((c,i)=>`〔조문 ${i+1}〕 ${SN(c.s)} ${c.a}`).join('\n');
