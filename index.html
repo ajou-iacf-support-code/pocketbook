@@ -572,8 +572,6 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
 }
 @media(prefers-reduced-motion:no-preference){.card.open .body{animation:fd .18s ease-out}@keyframes fd{from{opacity:0;transform:translateY(-4px)}}}
 .hotw{margin:10px 2px 0;font-size:12.5px;color:var(--mute)}.hotw[hidden]{display:none}.hotw small{display:block;margin-top:7px;font-size:11.5px}
-.hot{display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}.hot[hidden]{display:none}.hot b{flex:none;margin-right:2px;font-weight:700}.hot button{flex:none;min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--navy);font:inherit;font-weight:600;cursor:pointer}
-.toclip{display:flex;align-items:center;gap:12px;margin:12px 0;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);text-decoration:none}.toclip[hidden]{display:none}.toclip span{min-width:0}.toclip b{display:block;font-size:15px}.toclip small{color:var(--mute)}.toclip i{flex:none;margin-left:auto;font-style:normal;font-weight:700;color:var(--navy)}
 /* CLIP에서 담당자가 확정한 조문 */
 .aok{margin:0 0 18px;padding:16px 18px 14px;border:1.5px solid light-dark(#9db7ea,#40609f);border-radius:16px;background:light-dark(#f3f7ff,#17233f)}
 .aok[hidden]{display:none}
@@ -638,7 +636,7 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
     </div>
   </div>
   <div id="aians" aria-live="polite"></div>
-  <div class="hotw" id="hotw"><div class="hot" id="hot" hidden></div><small>문장으로 물으면 클립 AI가 규정에서 답을 찾아 드려요. 질문은 외부 AI 서비스로 보내고 더 나은 답을 위해 클립에 저장하니 개인정보는 적지 마세요. 누가 물었는지는 남기지 않습니다.</small></div>
+  <div class="hotw" id="hotw"><small>문장으로 물으면 클립 AI가 규정에서 답을 찾아 드려요. 질문은 외부 AI 서비스로 보내고 더 나은 답을 위해 클립에 저장하니 개인정보는 적지 마세요. 누가 물었는지는 남기지 않습니다.</small></div>
   <div class="sec kwsec"><div class="sh kwsh"><div class="kwnav"><button type="button" class="kwb" data-d="-1" aria-label="이전 키워드">‹</button><button type="button" class="kwb" data-d="1" aria-label="다음 키워드">›</button></div></div>
   <div class="kw" id="chips" aria-label="비목별 바로가기"></div></div>
   <div class="sec" id="quick"><div class="qk">
@@ -649,7 +647,6 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
   <div class="sec" id="favsec" hidden><div class="sh"><h3><span class="fstar" aria-hidden="true">★</span> 내 즐겨찾기</h3><div class="count" id="fcnt"></div></div><div id="flist"></div></div>
   <div class="sec"><div class="sh"><h3 id="lh">자주 찾는 항목</h3><div class="count" id="cnt" aria-live="polite"></div></div>
   <div id="list"></div>
-  <a class="toclip" id="toclip" target="_blank" rel="noopener" hidden><span><b></b><small></small></span><i>찾기 →</i></a>
   <button type="button" class="more" id="more" hidden></button></div>
   <div class="instw" id="inst" hidden><div class="inst"><img src="icons/icon-192.png?v=2" alt="" width="36" height="36"><span class="it" id="inst-msg">홈 화면에 <b>포켓북</b> 추가하기</span><button type="button" class="btn pri" id="inst-go">추가</button><button type="button" class="ix" id="inst-x" aria-label="안내 닫기">×</button></div><small class="inote"><span>파일을 내려받지 않는 바로가기예요 · 권한 요청 없음</span></small></div> 
 </section>
@@ -936,19 +933,10 @@ function cardHTML(d,ts,n,line=''){
     const o=st.open.has(d.i)||(ts.length&&n<=3);
     const f=FAV.has(d.t);return `<article class="card${o?' open':''}" data-i="${d.i}"><button type="button" class="fav" data-ft="${esc(d.t)}" aria-pressed="${f}" aria-label="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}" title="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></button><button type="button" class="ch" aria-expanded="${o}"><div class="ct">${hl(d.t,ts)}</div><div class="cs${XX(d)?' hasx':''}">${hl(d.s,ts)}</div>${line?`<span class="hitl"><b>질문과 맞는 내용</b>${esc(line)}</span>`:''}${d.x&&d.x.kn&&d.x.kn.length?`<div class="kn">${d.x.kn.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<div class="badges">${d.ty.map(t=>`<span class="b ${t}">${TN[t]}</span>`).join('')}<span class="b cat">${esc(d.c)}</span></div></button><div class="body">${XX(d)?`<div class="x3">${[['ok','되는 것'],['no','안 되는 것'],['ev','챙길 서류']].filter(([k])=>XX(d)[k].length).map(([k,n])=>`<div class="xg x${k}"><h4>${n}</h4><ul>${XX(d)[k].map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul></div>`).join('')}</div><details class="more2"><summary>자세히 보기 · 근거 조문</summary><ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`:`<ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`}${d.w?`<div class="warn">확인 필요 · ${esc(d.w)}</div>`:''}<div class="refs">${d.r.map(([k,a])=>`<div class="ref"><span><b>${esc(S[k].n)}</b> ${esc(a)}</span><span class="ra">${RTC.has(k)&&ARTREF(a)?`<button type="button" class="artbtn" data-k="${esc(k)}" data-a="${esc(a)}" aria-expanded="false">조문 보기</button>`:''}${S[k].u?`<a href="${esc(S[k].u)}" target="_blank" rel="noopener">${/etcResourceDown/.test(S[k].u)?'내려받기':'원문'}</a>`:''}</span></div><div class="artbox" hidden></div>`).join('')}</div>${XX(d)?'</details>':''}</div></article>`}
 /* CLIP과 검색 기록 주고받기: 검색어와 열어 본 근거 조문만 보냄(누가 찾았는지는 보내지 않음). CLIP이 안 열려도 포켓북은 그대로 동작 */
-const CLIP='https://ajou-clip.vercel.app';let LASTN=0,HOT=[],HOTV=[],qT=0;const SENT=new Set();
+const CLIP='https://ajou-clip.vercel.app';let LASTN=0,qT=0;const SENT=new Set();
 function sig(o){const k=JSON.stringify(o);if(SENT.has(k))return;SENT.add(k);try{navigator.sendBeacon(CLIP+'/api/signal',k)}catch(e){}}
 function sigQ(){clearTimeout(qT);qT=0;const q=st.q.trim();if(q.length>=2&&q.length<=40)sig({t:LASTN?'q':'miss',q})}
 function sigOpen(refs){const q=st.q.trim();if(q.length<2||q.length>40||!refs.length)return;if(qT)sigQ();sig({t:'open',q,refs:refs.slice(0,8)})}
-function toClip(home){const q=st.q.trim(),a=$('#toclip');$('#hotw').hidden=!home;a.hidden=home||!q;if(a.hidden)return;
-  a.href=CLIP+'/search?q='+encodeURIComponent(q);const s=q.length>14?q.slice(0,14)+'…':q;
-  a.querySelector('b').textContent=`CLIP에서 ‘${s}’ ${LASTN?'더 찾기':'찾기'}`;
-  a.querySelector('small').textContent=LASTN?'교내 규정·법령 원문과 업무팁까지':'학사·인사·구매 등 모든 분야의 규정을 찾아요'}
-async function loadHot(){try{const r=await fetch(CLIP+'/api/signal');if(!r.ok)return;HOT=((await r.json()).terms||[]).filter(t=>typeof t==='string');drawHot()}catch(e){}}
-/* 포켓북에 항목이 있는 말만, 세 개 이상 모였을 때 보여 줌 */
-function drawHot(){HOTV=HOT.filter(t=>{const ts=terms(t);return ts.length&&D.some(d=>ts.every(w=>d.h.includes(w)))}).slice(0,3);const h=$('#hot');h.hidden=HOTV.length<3;
-  h.innerHTML='<b>많이 찾는 검색어</b>'+HOTV.map((t,i)=>`<button type="button" data-i="${i}">${esc(t)}</button>`).join('')}
-$('#hot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(qT);qT=0;st.q=HOTV[+b.dataset.i];$('#q').value=st.q;homeReset();render()});
 /* 문장으로 찾기: 먼저 이 화면에서 찾은 것을 보여 주고, CLIP의 AI가 뜻이 맞는 항목을 고르면 맨 앞에 놓음. AI는 항목 번호만 고르고 글은 쓰지 않음.
    AI를 쓸 수 없으면(횟수 끝·연결 안 됨) 이 화면에서 찾은 결과를 그대로 둠 */
 let SEM={k:'',s:''},semT=0,semC=null,TOPS=[];const SEMS=new Map();
@@ -962,7 +950,7 @@ function semPlan(now){const q=st.q.trim(),k=semK();if(SEM.k===k&&!(now&&['plan',
   if(now)semGo(k,q);else{SEM={k,s:'plan'};semT=setTimeout(()=>semGo(k,q),1200)}}
 async function semGo(k,q){clearTimeout(semT);SEM={k,s:'wait'};const c=semC=new AbortController(),t=setTimeout(()=>c.abort(),30000);let s='off',o=null;
   setTimeout(()=>{if(SEM.k===k&&SEM.s==='wait')render()},0);
-  try{const r=await fetch(CLIP+'/api/signal',{method:'POST',body:JSON.stringify({t:'find',q:q.slice(0,200),ty:st.t,tops:TOPS}),signal:c.signal});
+  try{const r=await fetch(CLIP+'/api/signal',{method:'POST',body:JSON.stringify({t:'find',q:q.slice(0,200),ty:st.t,tops:TOPS,book:1}),signal:c.signal});
     if(r.status===200){const j=await r.json();if(j.state==='ok'&&Array.isArray(j.picks)&&Array.isArray(j.arts)&&Array.isArray(j.answer)){await loadRT();s='ok';
       const A=j.arts.filter(a=>a&&typeof a.t==='string'&&typeof a.s==='string').map(a=>({...okArt(a),n0:a.n,ok:a.ok===true}));
       o={p:j.picks,a:j.answer.map(x=>({s:String(x.s||''),r:(x.r||[]).map(n=>A.findIndex(y=>y.n0===n)+1).filter(Boolean)})),r:A};SEMS.set(k,o)}}}catch(e){}
@@ -977,12 +965,13 @@ function ansHTML(sem){
   if(sem.s==='priv')return '<section class="aic"><h3>학내 전용 규정에 관한 질문입니다</h3><p class="an">공개하지 않는 규정이라 포켓북에는 원문과 답이 없습니다. <a href="#ask" class="toask">질문 메뉴</a>에서 아주LLM으로 물어보는 방법을 확인하세요.</p></section>';
   if(sem.s!=='ok')return '';
   const A=sem.r,yes=sem.a.length>0,L=A.length?aiLinks(sem):null;
-  return `<section class="aic"><h3>${yes?'클립 AI가 찾은 답':A.length?'클립 AI가 찾은 조문':'규정에서 답을 찾지 못했어요'}${yes||A.length?`<span class="aib">${yes?'AI 답':'AI가 고름'} · 담당자 확인 전</span>`:''}</h3>`+
+  return `<section class="aic"><h3>${yes?'클립 AI가 찾은 답':A.length?A.every(o=>o.c.s==='case')?'클립 AI가 찾은 사례':'클립 AI가 찾은 조문':'규정에서 답을 찾지 못했어요'}${yes||A.length?`<span class="aib">${yes?'AI 답':'AI가 고름'} · 담당자 확인 전</span>`:''}</h3>`+
    (yes?`<p class="aia">${sem.a.map(x=>esc(x.s)+x.r.map(n=>`<button type="button" class="rf" data-rf="${n}" aria-label="근거 ${n} 보기">${n}</button>`).join('')).join(' ')}</p>`
-     :`<p class="an">${A.length?'답을 확실하게 정리하지 못해, 관련된 조문만 보여 드립니다.':'담당자가 볼 수 있게 질문만 이름 없이 남겨 두었습니다. 아래 항목을 보거나, 다른 AI에 이어서 물어보세요.'}</p>`)+
-   (A.length?`<h4>근거 조문</h4>${A.map((o,i)=>`<details class="ar" data-ar="${i+1}"${sem.o&&sem.o.has(i+1)?' open':''}><summary><em>${i+1}</em><span><b>${esc(SN(o.c.s))} ${esc(o.n)}</b>${o.ok?`<u>${OKI}담당자 확인</u>`:''}<q>${esc(o.t.replace(/\s+/g,' ').slice(0,150))}${o.t.length>150?'…':''}</q></span><i></i></summary><pre>${o.m?esc(o.c.x).replace(esc(o.m),m=>'<mark>'+m+'</mark>'):esc(o.c.x)}</pre></details>`).join('')}`:'')+
+     :`<p class="an">${A.length?'답을 확실하게 정리하지 못해, 관련된 근거만 보여 드립니다.':'담당자가 볼 수 있게 질문만 이름 없이 남겨 두었습니다. 아래 항목을 보거나, 다른 AI에 이어서 물어보세요.'}</p>`)+
+   (A.length?`<h4>${A.some(o=>o.c.s==='case')?'근거':'근거 조문'}</h4>${A.map((o,i)=>`<details class="ar" data-ar="${i+1}"${sem.o&&sem.o.has(i+1)?' open':''}><summary><em>${i+1}</em><span><b>${esc(SN(o.c.s))} ${esc(o.n)}</b>${o.ok?`<u>${OKI}담당자 확인</u>`:''}<q>${esc(o.t.replace(/\s+/g,' ').slice(0,150))}${o.t.length>150?'…':''}</q></span><i></i></summary><pre>${o.m?esc(o.c.x).replace(esc(o.m),m=>'<mark>'+m+'</mark>'):esc(o.c.x)}</pre></details>`).join('')}`:'')+
    (yes?'<p class="an">AI가 쓴 답이라 틀릴 수 있습니다. 근거 조문을 눌러 원문을 확인하고, 과제 협약이나 지원기관 기준이 다르면 그 기준을 따르세요.</p>':'')+
-   `<div class="mo"><b>더 알아보기</b><span>질문${A.length?'과 찾은 조문을':'을'} 붙여 다른 AI에 이어서 물어봅니다.</span><div class="ai4">${[['ajou','아주LLM','아주대 구성원'],['claude','Claude','무료'],['gpt','ChatGPT','무료'],['gem','Gemini','무료']].map(([k,n,t])=>`<a class="btn" data-ai="${k}" href="${esc((L||aiLinks(sem))[k])}" target="_blank" rel="noopener">${n}<small>${t}</small></a>`).join('')}</div></div></section>`}
+   (A.some(o=>o.c.s==='case')?'<p class="an">Q&amp;A 사례집은 2026년 6월에 나온 안내 자료이며 규정이 아닙니다. 그 뒤에 바뀐 규정이나 교내 규정이 다르면 규정을 따르세요.</p>':'')+
+   `<div class="mo"><b>더 알아보기</b><span>질문${A.length?'과 찾은 근거를':'을'} 붙여 다른 AI에 이어서 물어봅니다.</span><div class="ai4">${[['ajou','아주LLM','아주대 구성원'],['claude','Claude','무료'],['gpt','ChatGPT','무료'],['gem','Gemini','무료']].map(([k,n,t])=>`<a class="btn" data-ai="${k}" href="${esc((L||aiLinks(sem))[k])}" target="_blank" rel="noopener">${n}<small>${t}</small></a>`).join('')}</div></div></section>`}
 function aiLinks(sem){const q=st.q.trim(),was=aty;aty=['nrd','ind','loc'].includes(st.t)?st.t:'all';
   const refs=sem.p.map(x=>D.find(d=>d.t===x.t)).filter(Boolean),own=[...new Set(sem.r.map(o=>o.c))],arts=[...own,...rankArts(q,refs).filter(c=>!own.includes(c)).slice(0,3)],l=promptLinks(q,refs,arts,[]);
   aty=was;return {...l,ajou:'https://ajoullm.ajou.ac.kr/dashboard/chat',gem:'https://gemini.google.com/app'}}
@@ -1010,7 +999,7 @@ function render(){semPlan();
     $('#list').innerHTML=pk.map(x=>cardHTML(x.d,x.l?[]:ts,x.l?9:pk.length,x.l)).join('')+(rest.length?'<div class="semn sub">낱말이 비슷한 다른 항목</div>'+rest.map(d=>cardHTML(d,ts,9)).join(''):'')}
   else $('#list').innerHTML=(rows.length?rows.map(d=>cardHTML(d,ts,rows.length)).join('')
   :`<div class="report tip empty"><img src="img/chito-study.png" alt="" width="48" height="52"><div><b>찾는 항목이 없습니다</b><span>단어를 줄이거나 ‘전체’ 탭에서 다시 찾아보세요. 상황을 문장으로 <a href="#ask" class="toask">질문</a>할 수도 있습니다.</span></div></div>`);
-  LASTN=all.length;toClip(home);
+  LASTN=all.length;$('#hotw').hidden=!home;
   document.querySelectorAll('#v-find .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===st.t));
   document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.q));
 }
@@ -1192,7 +1181,7 @@ function nlSearch(q,pool){let rest=' '+q.replace(/[‘’“”'"「」]/g,' ')+
   if(!G.length||NOITEM.some(re=>{const m=q.match(re);return m&&!D.some(d=>re.test(d.t+' '+d.k+' '+d.s))}))return {rows:[],hits:[]};
   /* 덩어리(뜻)마다 가장 잘 맞는 말 하나로 점수. 드문 말일수록, 제목·요약에 있을수록 크게. 비슷한 말은 적은 말보다 조금 낮게 */
   const sc=pool.map(d=>{let s=0,m=0;const t=(d.t+' '+d.c).toLowerCase(),u=(d.s+' '+(d.k||'')).toLowerCase();
-    for(const g of G){let top=0,sum=0;g.vs.forEach((v,i)=>{const at=hasW(t,v)?3:hasW(u,v)?2:hasW(d.h,v)?1:0;if(!at)return;hits.add(v);const x=at*idf(v)*(g.say||i===0?1:.8);sum+=x;if(x>top)top=x});if(top){m++;s+=top+(sum-top)*.35}}
+    for(const g of G){let top=0,sum=0;g.vs.forEach((v,i)=>{const at=hasW(t,v)?3:hasW(u,v)?2:hasW(d.h,v)?1:0;if(!at)return;hits.add(v);const x=at*idf(v)*(g.say?1:i===0?at===3?1.5:1:.8);sum+=x;if(x>top)top=x});if(top){m++;s+=top+(sum-top)*.35}}
     return {d,m,s:s*(.6+.4*m/G.length)}}).filter(x=>x.m).sort((a,b)=>b.s-a.s||a.d.i-b.d.i);
   if(!sc.length)return {rows:[],hits:[]};
   return {rows:sc.filter(x=>x.s>=sc[0].s*.38).slice(0,8).map(x=>x.d),hits:[...hits].filter(h=>h.length>=2)}}
@@ -1206,7 +1195,7 @@ function fixWord(w){if(!/[가-힣]/.test(w)||w.length<2)return null;const jw=jam
 /* 규정 원문(조문) 검색: data/rules_text.json */
 let RT=null,RTP=null;
 function loadRT(){if(RTP)return RTP;RTP=fetch('data/rules_text.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{RT=d.chunks.map(c=>({...c,al:c.a.toLowerCase(),xl:c.x.toLowerCase()}));return RT}).catch(()=>{RT=[];return RT});return RTP}
-const SN=k=>(S[k]&&S[k].n)||({lcd:'지방자치단체를 당사자로 하는 계약에 관한 법률 시행령',aj1:'아주대 교외연구비 관리기준',aj2:'아주대 산학협력단 학생연구자 지원규정',aj3:'아주대 연구시설·장비비 통합관리 기준',acc:'산학협력단회계처리규칙',std:'국가연구개발사업 연구개발비 사용 기준',trv:'공무원 여비 규정',law:'국가연구개발혁신법',dec:'국가연구개발혁신법 시행령',eqg:'국가연구개발 시설·장비의 관리 등에 관한 표준지침',sh:'산업교육진흥 및 산학연협력촉진에 관한 법률',lc:'지방자치단체를 당사자로 하는 계약에 관한 법률',vat:'부가가치세법',lsb:'지방자치단체 보조금 관리에 관한 법률',ajbud:'아주대학교 산학협력단 예산 및 회계규정',ajbuy:'아주대학교 산학협력단 구매관재규칙',ajeq:'아주대학교 연구장비심의위원회 규칙',ajsec:'아주대학교 연구보안 관리기준',ajdel:'아주대학교 산학협력단 위임전결규칙'})[k]||k;
+const SN=k=>(S[k]&&S[k].n)||({case:'정부연구비 사용 Q&A 사례집',lcd:'지방자치단체를 당사자로 하는 계약에 관한 법률 시행령',aj1:'아주대 교외연구비 관리기준',aj2:'아주대 산학협력단 학생연구자 지원규정',aj3:'아주대 연구시설·장비비 통합관리 기준',acc:'산학협력단회계처리규칙',std:'국가연구개발사업 연구개발비 사용 기준',trv:'공무원 여비 규정',law:'국가연구개발혁신법',dec:'국가연구개발혁신법 시행령',eqg:'국가연구개발 시설·장비의 관리 등에 관한 표준지침',sh:'산업교육진흥 및 산학연협력촉진에 관한 법률',lc:'지방자치단체를 당사자로 하는 계약에 관한 법률',vat:'부가가치세법',lsb:'지방자치단체 보조금 관리에 관한 법률',ajbud:'아주대학교 산학협력단 예산 및 회계규정',ajbuy:'아주대학교 산학협력단 구매관재규칙',ajeq:'아주대학교 연구장비심의위원회 규칙',ajsec:'아주대학교 연구보안 관리기준',ajdel:'아주대학교 산학협력단 위임전결규칙'})[k]||k;
 function rankArts(q,refs){if(!RT||!RT.length)return [];q=q.replace(/3\s*책(\s*5\s*공)?|삼책\s*오공/g,' 연구개발과제 수의 제한 동시에 수행할 ');const ts=qterms(q);if(!ts.length)return [];
   const fav=new Set(refs.flatMap(d=>d.r.map(r=>r[0])));
   const out=RT.map(c=>{let sc=0,hit=0;for(const w of ts){const ws=[w,w.length>3?w.slice(0,-1):null].filter(Boolean);let got=false;
@@ -1268,7 +1257,10 @@ async function clipArts(q){let L=CLIPA.get(q);
   if(!L){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);const r=await fetch(CLIP+'/api/signal',{method:'POST',body:JSON.stringify({t:'ask',q:q.slice(0,300)}),signal:c.signal});if(r.status!==200){clearTimeout(t);return []}L=((await r.json()).arts||[]).filter(a=>a&&typeof a.t==='string'&&typeof a.s==='string');clearTimeout(t);CLIPA.set(q,L)}catch(e){return []}}
   await loadRT();return L.map(okArt)}
 /* CLIP이 준 항·호를 포켓북 조문 원문에서 찾아 짝지음. 없으면(개정 등) CLIP이 준 글만 보여 줌 */
-function okArt(a){const [x,y]=String(a.slug||'').replace(/^annex-/,'').split('-'),ann=/^annex-/.test(a.slug),no=ann?`별표${x}${y?'의'+y:''}`:`제${x}조${y?'의'+y:''}`;
+function okArt(a){
+  /* 사례집: 규정이 아니므로 받은 질문과 답을 그대로 보여 줌 */
+  if(a.s==='case'){const n=`Q${String(a.slug||'').replace(/\D/g,'')}(${String(a.sub||'')})`;return {c:{s:'case',a:n,x:`질문: ${a.q||a.sub}\n\n답: ${a.t}`},n,t:a.t,m:''}}
+  const [x,y]=String(a.slug||'').replace(/^annex-/,'').split('-'),ann=/^annex-/.test(a.slug),no=ann?`별표${x}${y?'의'+y:''}`:`제${x}조${y?'의'+y:''}`;
   const sq=s=>s.replace(/[\s·ㆍ・･‧⋅|]/g,''),own=c=>c.s===a.s&&c.a.startsWith(no)&&!/^(의?\d)/.test(c.a.slice(no.length));
   const said=ann?a.t.split(' › ').pop().replace(/^\([^)]*\)\s*/,''):a.t,key=sq(said).slice(0,40);
   const c=(RT||[]).find(c=>own(c)&&key.length>5&&sq(c.x).includes(key))||null;
@@ -1505,7 +1497,7 @@ function route(){const h=(location.hash||'#find').slice(1);const k=V[h]?h:'find'
   if(k==='stat')initStat();
   scrollTo(0,0)}
 addEventListener('hashchange',route);
-bindNews();bindAsk();bindAex();bindCalc();render();rq();news();route();load().then(drawHot);loadHot();loadAuto();
+bindNews();bindAsk();bindAex();bindCalc();render();rq();news();route();load();loadAuto();
 }
 </script>
 <div class="toast" id="toast" role="status"></div>
