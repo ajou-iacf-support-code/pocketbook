@@ -591,6 +591,27 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
 .aok .rep{margin:0;padding-top:10px;border-top:1px solid light-dark(#d3dff5,#2c4069);font-size:12.5px;color:var(--mute)}
 .asend{margin:8px 2px 0;font-size:12.5px;line-height:1.5;color:var(--mute)}
 @media(max-width:899px){.aok{margin-top:16px}}
+/* 찾기: 문장의 뜻으로 찾기 */
+.hitl{display:block;margin:9px 0 2px;padding:9px 12px;border-left:3px solid var(--navy);border-radius:0 10px 10px 0;background:light-dark(#f0f5ff,#1b2948);font-size:14px;line-height:1.6;font-weight:400;color:var(--ink)}
+.hitl b{display:block;margin-bottom:1px;font-size:12.5px;color:var(--navy)}
+.semn{grid-column:1/-1;margin:4px 0;font-size:13.5px;line-height:1.55;color:var(--mute)}.semn b{color:var(--ink)}.semn.sub{margin-top:14px;font-weight:700;color:var(--ink);font-size:15px}
+/* 답이 나와 있는 동안에는 바로가기를 접어 답과 항목이 이어지게 함 */
+.asking .kwsec,.asking #quick,.asking .hotw{display:none}
+.aic{margin:16px 0 20px;padding:18px 18px 16px;border:1.5px solid var(--navy);border-radius:16px;background:var(--paper)}
+.aic h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;font-size:18px;color:var(--navy)}.aic h4{margin:16px 0 2px;font-size:14px}
+.aib{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:light-dark(#FFF3C4,#4a3f14);color:light-dark(#5c4700,#ffe79a)}
+.aia{margin:10px 0 0;font-size:16.5px;line-height:1.75;max-width:68ch}.an{margin:10px 0 0;font-size:13.5px;line-height:1.6;color:var(--mute)}
+.rf{font:700 11.5px/1 inherit;font-family:inherit;min-width:20px;height:20px;margin:0 1px 0 3px;padding:0 5px;border:0;border-radius:6px;background:var(--soft);color:var(--navy);cursor:pointer;vertical-align:2px;position:relative}.rf:after{content:'';position:absolute;inset:-10px -4px}
+.ar{border-top:1px solid var(--line)}.ar summary{display:flex;gap:10px;align-items:flex-start;padding:11px 0;cursor:pointer;list-style:none}.ar summary::-webkit-details-marker{display:none}
+.ar em{flex:none;font-style:normal;font-weight:700;font-size:12px;min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:6px;background:var(--soft);color:var(--navy);margin-top:1px}
+.ar span{flex:1;min-width:0}.ar b{font-size:14.5px}.ar q{display:block;quotes:none;margin-top:3px;font-size:13.5px;line-height:1.55;color:var(--mute)}.ar u{display:inline-flex;align-items:center;gap:3px;margin-left:8px;text-decoration:none;font-size:12px;font-weight:700;color:light-dark(#0b7a43,#6fdca4)}.ar u svg{width:14px;height:14px}
+.ar i{flex:none;width:9px;height:9px;margin:6px 4px 0;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg)}.ar[open] i{transform:rotate(225deg);margin-top:10px}
+.ar pre{margin:0 0 12px;padding:12px 14px;max-height:320px;overflow:auto;white-space:pre-wrap;font:inherit;font-size:13.5px;line-height:1.7;border-radius:10px;background:var(--bg)}
+.mo{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.mo>b{font-size:14.5px;margin-right:8px}.mo>span{font-size:13.5px;color:var(--mute)}
+.ai4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}.ai4 .btn{text-decoration:none;text-align:center;padding:9px 4px;font-size:14px;line-height:1.3}.ai4 .btn small{display:block;font-weight:400;font-size:11.5px;color:var(--mute)}
+@media(max-width:480px){.ai4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.aic.wait{border-color:var(--line)}.aic.wait .btn{margin-top:10px}.spin{width:15px;height:15px;border:2px solid var(--line);border-top-color:var(--navy);border-radius:50%;animation:semr .8s linear infinite}
+@keyframes semr{to{transform:rotate(1turn)}}@media(prefers-reduced-motion:reduce){.spin{animation:none}}
 </style>
 </head>
 <body>
@@ -606,7 +627,7 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
   <div class="hero"><div class="ht"><span class="eb">2026.12.9. 기준</span><h2>연구비 사용 전, 궁금한 규정을 찾아보세요</h2><p>국연사·산업체·지자체·교내 규정을 한 번에 찾습니다.</p></div></div>
   <div class="search">
     <div class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="예: 회의비 식대, 자문료, 장비 3천만원" aria-label="규정 검색" autocomplete="off">
+      <input id="q" type="search" placeholder="예: 회의할 때 밥값 써도 되나요?" enterkeyhint="search" aria-label="규정 검색" autocomplete="off">
       <button class="btn" id="clr" type="button" aria-label="검색어 지우기">지우기</button></div>
     <div class="tabs" role="group" aria-label="과제 유형">
       <button class="tab" data-t="all" aria-pressed="true">전체</button>
@@ -616,7 +637,8 @@ header{padding-left:calc(max(0px,(100% - 1240px)/2) + max(5vw,18px));padding-rig
       <button class="tab" data-t="ajou" aria-pressed="false">교내<span class="lgt"> 규정</span></button>
     </div>
   </div>
-  <div class="hotw" id="hotw"><div class="hot" id="hot" hidden></div><small>검색어는 누가 찾았는지 남기지 않고 검색을 개선하는 데 씁니다.</small></div>
+  <div id="aians" aria-live="polite"></div>
+  <div class="hotw" id="hotw"><div class="hot" id="hot" hidden></div><small>문장으로 물으면 클립 AI가 규정에서 답을 찾아 드려요. 질문은 외부 AI 서비스로 보내고 더 나은 답을 위해 클립에 저장하니 개인정보는 적지 마세요. 누가 물었는지는 남기지 않습니다.</small></div>
   <div class="sec kwsec"><div class="sh kwsh"><div class="kwnav"><button type="button" class="kwb" data-d="-1" aria-label="이전 키워드">‹</button><button type="button" class="kwb" data-d="1" aria-label="다음 키워드">›</button></div></div>
   <div class="kw" id="chips" aria-label="비목별 바로가기"></div></div>
   <div class="sec" id="quick"><div class="qk">
@@ -910,9 +932,9 @@ async function toggleArts(btn){const box=btn.closest('.ref').nextElementSibling;
 const XX=d=>{const x=d.x;return x&&(x.ok.length||x.no.length||x.ev.length)?x:null};
 let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem('rp_fav')||'[]'))}catch(e){}
 const saveFav=()=>{try{localStorage.setItem('rp_fav',JSON.stringify([...FAV]))}catch(e){}};
-function cardHTML(d,ts,n){
+function cardHTML(d,ts,n,line=''){
     const o=st.open.has(d.i)||(ts.length&&n<=3);
-    const f=FAV.has(d.t);return `<article class="card${o?' open':''}" data-i="${d.i}"><button type="button" class="fav" data-ft="${esc(d.t)}" aria-pressed="${f}" aria-label="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}" title="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></button><button type="button" class="ch" aria-expanded="${o}"><div class="ct">${hl(d.t,ts)}</div><div class="cs${XX(d)?' hasx':''}">${hl(d.s,ts)}</div>${d.x&&d.x.kn&&d.x.kn.length?`<div class="kn">${d.x.kn.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<div class="badges">${d.ty.map(t=>`<span class="b ${t}">${TN[t]}</span>`).join('')}<span class="b cat">${esc(d.c)}</span></div></button><div class="body">${XX(d)?`<div class="x3">${[['ok','되는 것'],['no','안 되는 것'],['ev','챙길 서류']].filter(([k])=>XX(d)[k].length).map(([k,n])=>`<div class="xg x${k}"><h4>${n}</h4><ul>${XX(d)[k].map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul></div>`).join('')}</div><details class="more2"><summary>자세히 보기 · 근거 조문</summary><ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`:`<ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`}${d.w?`<div class="warn">확인 필요 · ${esc(d.w)}</div>`:''}<div class="refs">${d.r.map(([k,a])=>`<div class="ref"><span><b>${esc(S[k].n)}</b> ${esc(a)}</span><span class="ra">${RTC.has(k)&&ARTREF(a)?`<button type="button" class="artbtn" data-k="${esc(k)}" data-a="${esc(a)}" aria-expanded="false">조문 보기</button>`:''}${S[k].u?`<a href="${esc(S[k].u)}" target="_blank" rel="noopener">${/etcResourceDown/.test(S[k].u)?'내려받기':'원문'}</a>`:''}</span></div><div class="artbox" hidden></div>`).join('')}</div>${XX(d)?'</details>':''}</div></article>`}
+    const f=FAV.has(d.t);return `<article class="card${o?' open':''}" data-i="${d.i}"><button type="button" class="fav" data-ft="${esc(d.t)}" aria-pressed="${f}" aria-label="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}" title="${f?'즐겨찾기에서 빼기':'즐겨찾기에 담기'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg></button><button type="button" class="ch" aria-expanded="${o}"><div class="ct">${hl(d.t,ts)}</div><div class="cs${XX(d)?' hasx':''}">${hl(d.s,ts)}</div>${line?`<span class="hitl"><b>질문과 맞는 내용</b>${esc(line)}</span>`:''}${d.x&&d.x.kn&&d.x.kn.length?`<div class="kn">${d.x.kn.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}<div class="badges">${d.ty.map(t=>`<span class="b ${t}">${TN[t]}</span>`).join('')}<span class="b cat">${esc(d.c)}</span></div></button><div class="body">${XX(d)?`<div class="x3">${[['ok','되는 것'],['no','안 되는 것'],['ev','챙길 서류']].filter(([k])=>XX(d)[k].length).map(([k,n])=>`<div class="xg x${k}"><h4>${n}</h4><ul>${XX(d)[k].map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul></div>`).join('')}</div><details class="more2"><summary>자세히 보기 · 근거 조문</summary><ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`:`<ul>${d.p.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>`}${d.w?`<div class="warn">확인 필요 · ${esc(d.w)}</div>`:''}<div class="refs">${d.r.map(([k,a])=>`<div class="ref"><span><b>${esc(S[k].n)}</b> ${esc(a)}</span><span class="ra">${RTC.has(k)&&ARTREF(a)?`<button type="button" class="artbtn" data-k="${esc(k)}" data-a="${esc(a)}" aria-expanded="false">조문 보기</button>`:''}${S[k].u?`<a href="${esc(S[k].u)}" target="_blank" rel="noopener">${/etcResourceDown/.test(S[k].u)?'내려받기':'원문'}</a>`:''}</span></div><div class="artbox" hidden></div>`).join('')}</div>${XX(d)?'</details>':''}</div></article>`}
 /* CLIP과 검색 기록 주고받기: 검색어와 열어 본 근거 조문만 보냄(누가 찾았는지는 보내지 않음). CLIP이 안 열려도 포켓북은 그대로 동작 */
 const CLIP='https://ajou-clip.vercel.app';let LASTN=0,HOT=[],HOTV=[],qT=0;const SENT=new Set();
 function sig(o){const k=JSON.stringify(o);if(SENT.has(k))return;SENT.add(k);try{navigator.sendBeacon(CLIP+'/api/signal',k)}catch(e){}}
@@ -927,7 +949,44 @@ async function loadHot(){try{const r=await fetch(CLIP+'/api/signal');if(!r.ok)re
 function drawHot(){HOTV=HOT.filter(t=>{const ts=terms(t);return ts.length&&D.some(d=>ts.every(w=>d.h.includes(w)))}).slice(0,3);const h=$('#hot');h.hidden=HOTV.length<3;
   h.innerHTML='<b>많이 찾는 검색어</b>'+HOTV.map((t,i)=>`<button type="button" data-i="${i}">${esc(t)}</button>`).join('')}
 $('#hot').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;clearTimeout(qT);qT=0;st.q=HOTV[+b.dataset.i];$('#q').value=st.q;homeReset();render()});
-function render(){
+/* 문장으로 찾기: 먼저 이 화면에서 찾은 것을 보여 주고, CLIP의 AI가 뜻이 맞는 항목을 고르면 맨 앞에 놓음. AI는 항목 번호만 고르고 글은 쓰지 않음.
+   AI를 쓸 수 없으면(횟수 끝·연결 안 됨) 이 화면에서 찾은 결과를 그대로 둠 */
+let SEM={k:'',s:''},semT=0,semC=null,TOPS=[];const SEMS=new Map();
+const semK=()=>st.t+'|'+st.q.trim().replace(/\s+/g,' ');
+const isSent=q=>q.length>=8&&/\s/.test(q)&&/([?？]|나요|까요|가요|해요|돼요|되요|예요|이에요|어요|아요|워요|나|까|려면|하죠|되죠|는지|은지|을지|싶어|방법|어떻게)\s*[.?？!]*$/.test(q);
+function semPlan(now){const q=st.q.trim(),k=semK();if(SEM.k===k&&!(now&&['plan','','off'].includes(SEM.s)))return;clearTimeout(semT);if(semC){semC.abort();semC=null}
+  if(SEMS.has(k)){SEM={k,s:'ok',...SEMS.get(k)};return}
+  /* 비공개 규정을 묻는 질문은 밖으로 보내지 않음 */
+  if(privOf(q).length&&(now||isSent(q))){SEM={k,s:'priv'};return}
+  if(!(now?/\s/.test(q)&&q.length>=5&&/[가-힣]/.test(q):isSent(q))){SEM={k,s:now?'':'plan'};return}
+  if(now)semGo(k,q);else{SEM={k,s:'plan'};semT=setTimeout(()=>semGo(k,q),1200)}}
+async function semGo(k,q){clearTimeout(semT);SEM={k,s:'wait'};const c=semC=new AbortController(),t=setTimeout(()=>c.abort(),30000);let s='off',o=null;
+  setTimeout(()=>{if(SEM.k===k&&SEM.s==='wait')render()},0);
+  try{const r=await fetch(CLIP+'/api/signal',{method:'POST',body:JSON.stringify({t:'find',q:q.slice(0,200),ty:st.t,tops:TOPS}),signal:c.signal});
+    if(r.status===200){const j=await r.json();if(j.state==='ok'&&Array.isArray(j.picks)&&Array.isArray(j.arts)&&Array.isArray(j.answer)){await loadRT();s='ok';
+      const A=j.arts.filter(a=>a&&typeof a.t==='string'&&typeof a.s==='string').map(a=>({...okArt(a),n0:a.n,ok:a.ok===true}));
+      o={p:j.picks,a:j.answer.map(x=>({s:String(x.s||''),r:(x.r||[]).map(n=>A.findIndex(y=>y.n0===n)+1).filter(Boolean)})),r:A};SEMS.set(k,o)}}}catch(e){}
+  clearTimeout(t);if(SEM.k!==k||semC!==c)return;semC=null;
+  /* 기다리는 동안 카드를 펼쳐 읽고 있으면 화면을 바꾸지 않고, 답이 나왔다고만 알림 */
+  SEM={k,s:s==='ok'&&st.open.size?'hold':s,...o};render()}
+/* CLIP의 A.I.가 쓴 답. 근거 조문은 포켓북에 있는 원문으로 보여 주고, 다른 무료 A.I.로 이어 묻게 함 */
+const OKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.3 3 3 6-6.3"/></svg>';
+function ansHTML(sem){
+  if(sem.s==='wait')return '<section class="aic wait"><h3><i class="spin"></i>클립 AI가 규정에서 답을 찾고 있어요</h3><p class="an">조금 걸릴 수 있어요. 그동안 아래 항목을 먼저 보셔도 됩니다.</p></section>';
+  if(sem.s==='hold')return '<section class="aic wait"><h3>클립 AI가 답을 찾았어요</h3><button type="button" class="btn" data-aishow>답 보기</button></section>';
+  if(sem.s==='priv')return '<section class="aic"><h3>학내 전용 규정에 관한 질문입니다</h3><p class="an">공개하지 않는 규정이라 포켓북에는 원문과 답이 없습니다. <a href="#ask" class="toask">질문 메뉴</a>에서 아주LLM으로 물어보는 방법을 확인하세요.</p></section>';
+  if(sem.s!=='ok')return '';
+  const A=sem.r,yes=sem.a.length>0,L=A.length?aiLinks(sem):null;
+  return `<section class="aic"><h3>${yes?'클립 AI가 찾은 답':A.length?'클립 AI가 찾은 조문':'규정에서 답을 찾지 못했어요'}${yes||A.length?`<span class="aib">${yes?'AI 답':'AI가 고름'} · 담당자 확인 전</span>`:''}</h3>`+
+   (yes?`<p class="aia">${sem.a.map(x=>esc(x.s)+x.r.map(n=>`<button type="button" class="rf" data-rf="${n}" aria-label="근거 ${n} 보기">${n}</button>`).join('')).join(' ')}</p>`
+     :`<p class="an">${A.length?'답을 확실하게 정리하지 못해, 관련된 조문만 보여 드립니다.':'담당자가 볼 수 있게 질문만 이름 없이 남겨 두었습니다. 아래 항목을 보거나, 다른 AI에 이어서 물어보세요.'}</p>`)+
+   (A.length?`<h4>근거 조문</h4>${A.map((o,i)=>`<details class="ar" data-ar="${i+1}"${sem.o&&sem.o.has(i+1)?' open':''}><summary><em>${i+1}</em><span><b>${esc(SN(o.c.s))} ${esc(o.n)}</b>${o.ok?`<u>${OKI}담당자 확인</u>`:''}<q>${esc(o.t.replace(/\s+/g,' ').slice(0,150))}${o.t.length>150?'…':''}</q></span><i></i></summary><pre>${o.m?esc(o.c.x).replace(esc(o.m),m=>'<mark>'+m+'</mark>'):esc(o.c.x)}</pre></details>`).join('')}`:'')+
+   (yes?'<p class="an">AI가 쓴 답이라 틀릴 수 있습니다. 근거 조문을 눌러 원문을 확인하고, 과제 협약이나 지원기관 기준이 다르면 그 기준을 따르세요.</p>':'')+
+   `<div class="mo"><b>더 알아보기</b><span>질문${A.length?'과 찾은 조문을':'을'} 붙여 다른 AI에 이어서 물어봅니다.</span><div class="ai4">${[['ajou','아주LLM','아주대 구성원'],['claude','Claude','무료'],['gpt','ChatGPT','무료'],['gem','Gemini','무료']].map(([k,n,t])=>`<a class="btn" data-ai="${k}" href="${esc((L||aiLinks(sem))[k])}" target="_blank" rel="noopener">${n}<small>${t}</small></a>`).join('')}</div></div></section>`}
+function aiLinks(sem){const q=st.q.trim(),was=aty;aty=['nrd','ind','loc'].includes(st.t)?st.t:'all';
+  const refs=sem.p.map(x=>D.find(d=>d.t===x.t)).filter(Boolean),own=[...new Set(sem.r.map(o=>o.c))],arts=[...own,...rankArts(q,refs).filter(c=>!own.includes(c)).slice(0,3)],l=promptLinks(q,refs,arts,[]);
+  aty=was;return {...l,ajou:'https://ajoullm.ajou.ac.kr/dashboard/chat',gem:'https://gemini.google.com/app'}}
+function render(){semPlan();
   FIX=[];let ts=terms(st.q);const pool=D.filter(d=>st.t==='all'||d.ty.includes(st.t));
   let all=pool.filter(d=>ts.every(w=>d.h.includes(w)));let nl=false;
   if(ts.length)all=all.map((d,i)=>({d,i,t:ts.reduce((n,w)=>{const tl=(d.t+' '+d.c).toLowerCase();return n+(hasW(tl,w)?2:tl.includes(w)?1:0)},0)})).sort((a,b)=>b.t-a.t||a.i-b.i).map(x=>x.d);
@@ -945,8 +1004,12 @@ function render(){
   if(showFav){$('#fcnt').textContent=`${favAll.length}개`;$('#flist').innerHTML=favAll.map(d=>cardHTML(d,ts,favAll.length)).join('');rows=[]}
   $('#lh').closest('.sec').classList.toggle('onlymore',showFav);
   if(home&&!FAV.size)$('#cnt').innerHTML='<span class="fhint">☆를 누르면 즐겨찾기에 담겨요</span>';
-  $('#list').innerHTML=rows.length?rows.map(d=>cardHTML(d,ts,rows.length)).join('')
-  :`<div class="report tip empty"><img src="img/chito-study.png" alt="" width="48" height="52"><div><b>찾는 항목이 없습니다</b><span>단어를 줄이거나 ‘전체’ 탭에서 다시 찾아보세요. 상황을 문장으로 <a href="#ask">질문</a>할 수도 있습니다.</span></div></div>`;
+  const sem=!home&&SEM.k===semK()?SEM:{s:''},pk=sem.s==='ok'?sem.p.map(x=>{const d=pool.find(d=>d.t===x.t);return d&&{d,l:d.p.includes(x.line)?x.line:''}}).filter(Boolean):[];
+  TOPS=all.slice(0,2).map(d=>d.t);{const h=ansHTML(sem);$('#aians').innerHTML=h;$('#v-find').classList.toggle('asking',!!h)}
+  if(pk.length){const rest=rows.filter(d=>!pk.some(x=>x.d===d)).slice(0,4);all=[...pk.map(x=>x.d),...rest];$('#lh').textContent='관련 항목';$('#cnt').textContent=`${pk.length}개 · AI가 고름`;
+    $('#list').innerHTML=pk.map(x=>cardHTML(x.d,x.l?[]:ts,x.l?9:pk.length,x.l)).join('')+(rest.length?'<div class="semn sub">낱말이 비슷한 다른 항목</div>'+rest.map(d=>cardHTML(d,ts,9)).join(''):'')}
+  else $('#list').innerHTML=(rows.length?rows.map(d=>cardHTML(d,ts,rows.length)).join('')
+  :`<div class="report tip empty"><img src="img/chito-study.png" alt="" width="48" height="52"><div><b>찾는 항목이 없습니다</b><span>단어를 줄이거나 ‘전체’ 탭에서 다시 찾아보세요. 상황을 문장으로 <a href="#ask" class="toask">질문</a>할 수도 있습니다.</span></div></div>`);
   LASTN=all.length;toClip(home);
   document.querySelectorAll('#v-find .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===st.t));
   document.querySelectorAll('#chips .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===st.q));
@@ -958,6 +1021,16 @@ document.querySelector('[data-calc]').addEventListener('click',()=>setTimeout(()
 const homeReset=()=>{if(!st.q.trim()){st.all=false;st.open.clear()}};
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;clearTimeout(qT);qT=0;st.q=st.q===b.dataset.c?'':b.dataset.c;$('#q').value=st.q;homeReset();render()});
 $('#q').addEventListener('input',e=>{const was=st.q.trim();st.q=e.target.value;if(was||!st.q.trim())homeReset();render();clearTimeout(qT);qT=st.q.trim()?setTimeout(sigQ,2500):0});
+$('#q').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||!st.q.trim())return;semPlan(true);render();if(matchMedia('(pointer:coarse)').matches)e.target.blur()});
+/* 찾던 문장을 질문 메뉴로 옮겨 적음 */
+$('#aians').addEventListener('click',async e=>{
+  if(e.target.closest('.toask')){$('#aq').value=st.q.trim();return}
+  if(e.target.closest('[data-aishow]')){SEM.s='ok';st.open.clear();render();return}
+  const f=e.target.closest('.rf');if(f){const d=$('#aians').querySelector(`[data-ar="${f.dataset.rf}"]`);if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'nearest'})}return}
+  const a=e.target.closest('[data-ai]');if(a){const l=aiLinks(SEM),k=a.dataset.ai,ok=await copyText(l.full);
+    toast(k==='gem'||k==='ajou'||!l.fits?(ok?'질문을 복사했습니다. 열린 창에 붙여 넣으세요':'복사하지 못했습니다. 질문 메뉴에서 복사해 주세요'):'질문이 입력된 창을 엽니다(전체 질문도 복사됨)')}});
+$('#aians').addEventListener('toggle',e=>{const n=+e.target.dataset.ar;if(n){SEM.o=SEM.o||new Set();e.target.open?SEM.o.add(n):SEM.o.delete(n)}},true);
+$('#list').addEventListener('click',e=>{if(e.target.closest('.toask')&&st.q.trim())$('#aq').value=st.q.trim()});
 $('#clr').addEventListener('click',()=>{clearTimeout(qT);qT=0;st.q='';$('#q').value='';homeReset();render();$('#q').focus()});
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;st.t=b.dataset.t;try{localStorage.setItem('rp_t',st.t)}catch(x){}render()});
 const onList=async e=>{const fb=e.target.closest('.fav');if(fb){const t=fb.dataset.ft;FAV.has(t)?FAV.delete(t):FAV.add(t);saveFav();render();return}const ab=e.target.closest('.artbtn');if(ab){if(ab.getAttribute('aria-expanded')!=='true')sigOpen([[ab.dataset.k,ab.dataset.a]]);await toggleArts(ab);return}const b=e.target.closest('.card>button.ch');if(!b)return;const c=b.parentElement,i=+c.dataset.i;c.classList.toggle('open');const o=c.classList.contains('open');b.setAttribute('aria-expanded',o);o?st.open.add(i):st.open.delete(i);if(o&&D[i])sigOpen(D[i].r)};
@@ -1051,18 +1124,78 @@ const SYN=[
  [['혁신비'],['연구혁신비']],
  [['술','주류','유흥'],['주류','유흥']],
  [['지자체','시청','도청','군청'],['지자체']],
+ [['책상','의자','가구','비품','수납장','보관장','시약장','에어컨','냉장고','공유기','멀티탭','마우스','키보드','허브','usb','외장하드'],['연구실운영비','사무용','비품']],
+ [['화상회의','온라인회의','비대면','대면회의','줌회의','회의실','회의장','상품권','기프티콘'],['회의비','회의']],
+ [['저작권','저작권료','삽화','커버','투고','게재','게재료','교정료'],['논문게재료']],
+ [['연구근접지원인력','연구지원인력','행정인력','행정직원','육아휴직','출산휴가','4대보험','퇴직금','퇴직충당금','겸직','시간강사'],['인건비','연구근접지원인력']],
+ [['수료생','휴학','졸업','진학','입학','인턴십','군사훈련','예비군','입대'],['학생인건비','학생연구자']],
+ [['공동실험실습관','공동기기원','분석료','장비사용료','사용료'],['공동활용']],
+ [['내부거래','교내업체'],['내부거래']],
+ [['현물'],['현물']],
+ [['버스','대절','주유비','톨게이트','주차비'],['출장','여비','차량']],
+ [['문헌','서적','학술지'],['문헌','도서']],
+ [['설문','답례품','사례비','사례금'],['답례품','전문가 활용비']],
+ [['이자'],['발생이자','이자']],
+ [['지폐','주화','동전'],['현금']],
+ [['메모리','ssd','그래픽카드','gpu'],['연구재료비','사무용']],
+ [['능률성과급'],['능률성과급','간접비']],
+ [['지식재산권','특허'],['간접비','지식재산']],
  [['기업','산업체','회사'],['산업체']]
 ];
 function synOf(w){for(const [ks,vs] of SYN)if(ks.some(k=>w===k||(k.length>=2&&w.startsWith(k))))return vs;return []}
-function qgroups(q){q=(' '+q+' ').replace(/(\s)술(?=[\s을이은값도]|$)/g,'$1주류 ').replace(/(\s)밥(?=[\s을이은값도]|$)/g,'$1식대 ').replace(/(\s)돈(?=[\s을이은도]|$)/g,'$1잔액 ');return qterms(q).map(w=>{const v=[w];if(w.length>3)v.push(w.slice(0,-1));for(const x of synOf(w))if(!v.includes(x))v.push(x);if(!v.some(x=>D.some(d=>d.h.includes(x)))){const f=fixWord(w)||(w.length>3?fixWord(w.slice(0,-1)):null);if(f){FIX.push([w,f]);v.push(f);for(const x of synOf(f))if(!v.includes(x))v.push(x)}}return v})}
-function nlSearch(q,pool){const G=qgroups(q);if(!G.length)return {rows:[],hits:[]};const hits=new Set();
-  const sc=pool.map(d=>{let m=0,s=0;const tl=(d.t+' '+d.c+' '+(d.k||'')).toLowerCase();
-    for(const g of G){let got=0;for(const v of g){if(hasW(tl,v)){got=3;hits.add(v);break}if(hasW(d.h,v)){got=Math.max(got,1);hits.add(v)}}if(got){m++;s+=got}}
-    return {d,m,s}}).filter(x=>x.m>0);
+function qgroups(q){q=(' '+q+' ').replace(/(\s)술(?=[\s을이은값도]|$)/g,'$1주류 ').replace(/(\s)밥(?=[\s을이은값도]|$)/g,'$1식대 ').replace(/(\s)돈(?=[\s을이은도]|$)/g,'$1잔액 ');return qterms(q).map(w=>{const v=[w];if(w.length>3)v.push(w.slice(0,-1));for(const x of synOf(w))if(!v.includes(x))v.push(x);if(!v.some(x=>D.some(d=>d.h.includes(x)))){const f=w.length<3?null:fixWord(w)||(w.length>3?fixWord(w.slice(0,-1)):null);if(f){FIX.push([w,f]);v.push(f);for(const x of synOf(f))if(!v.includes(x))v.push(x)}}return v})}
+/* 여러 낱말로 풀어 말한 뜻 → 규정에서 쓰는 말. 문장 그대로 맞춰 보고, 맞은 말은 따로 떼어 냄 */
+const SAY=[
+ [/강사[가-힣]*\s*.{0,14}인건비[가-힣]*/,['인건비','강사']],
+ [/(계획서|계획)[가-힣]*\s*(에|에는)?\s*(없|안\s*적|명시하지|반영되지|반영하지|빠진)[가-힣]*/,['계획서','사전승인','변경']],
+ [/(화상|온라인|비대면|줌)[가-힣]*\s*(회의|미팅)[가-힣]*/,['회의비','회의']],
+ [/(책상|의자|가구|컴퓨터|노트북|프린터|모니터|비품|사무용\s*기기)[가-힣]*\s*(수리|고장|고치|고쳐|as|부품)[가-힣]*/,['연구실운영비','사무용']],
+ [/(공동|공용)\s*(실험|활용|기기|장비)[가-힣]*(\s*장비[가-힣]*)?(\s*를?\s*(사용|이용|쓸|쓰)[가-힣]*)?(\s*장비\s*사용료[가-힣]*)?/,['공동활용 장비 사용료','공동활용']],
+ [/(협약|과제|연구)[가-힣]*\s*(시작\s*)?전에?\s*(미리\s*)?(구입|구매|산\s|샀|결제)[가-힣]*/,['사용기간','중복계상']],
+ [/(우리|연구실|연구팀|팀|참여\s*연구)[가-힣]*\s*(사람|식구|인원|팀원|연구자|연구원|멤버)?[가-힣]*\s*(끼리|만\s*모)/,['참여연구자','회의']],
+ [/(밤|저녁|새벽|주말|휴일|늦게|\d+시)[가-힣]*\s*(까지|에)?\s*(나와|남아|일하|일한|일했|실험|근무)[가-힣]*/,['야근','특근']],
+ [/(몇\s*년|얼마나|언제까지|얼마\s*동안)[가-힣]*\s*(보관|가지고|갖고|모아|남겨)[가-힣]*/,['보관']],
+ [/(쓰고\s*)?남(은|는|긴)\s*(돈|연구비|금액|예산)[가-힣]*/,['잔액','정산']],
+ [/(돈|연구비|금액|잔액)[가-힣]*\s*(돌려\s*[주줘드]|반납)[가-힣]*/,['반납','회수','정산']],
+ [/(엉뚱한|다른|딴)\s*(데|곳|용도|목적)[가-힣]*\s*(쓰|써|사용)[가-힣]*|잘못\s*(쓰|써|사용)[가-힣]*/,['용도','부정','제재']],
+ [/처벌|벌금|벌칙|불이익|징계|패널티/,['제재','참여제한','부정']],
+ [/(거짓|허위|가짜|안\s*(간|다녀온))[가-힣]*\s*(출장)?[가-힣]*/,['거짓','부정','징수']],
+ [/(학생|제자|연구원|대학원생)[가-힣]*\s*(통장|계좌|월급|인건비|돈)[가-힣]*\s*.{0,14}(걷|돌려받|모아|모으|거둬|일부|같이\s*쓰|나눠\s*쓰)[가-힣]*/,['회수','공동관리','인건비','학생인건비']],
+ [/(연구|과제)[가-힣]*\s*(의\s*)?(일부|일부분)[가-힣]*|나눠\s*맡[가-힣]*/,['위탁']],
+ [/(허락|승낙|허가|동의)[가-힣]*/,['사전승인','승인']],
+ [/(다음\s*해|내년|다음\s*연도)[가-힣]*\s*.{0,8}(넘기|넘겨|이월|쓰)[가-힣]*/,['이월','사전승인']],
+ [/(예산|항목|비목)[가-힣]*\s*.{0,6}(옮기|옮겨|바꾸|바꿔|전용|돌려)[가-힣]*/,['변경','사전승인']],
+ [/(다른|딴)\s*사람[가-힣]*\s*(으로)?\s*(바꾸|바꿔|교체)[가-힣]*|(연구원|연구자|사람)[가-힣]*\s*.{0,8}(교체|바꾸|바꿔)[가-힣]*/,['교체','참여연구자','변경']],
+ [/(그만\s*두|중단|멈추|포기)[가-힣]*/,['연구중단','중단','변경']],
+ [/(끝난|끝나고|종료된|종료하고|지난|지나고)\s*(뒤|후|다음)?[가-힣]*|(끝난|종료)\s*(뒤|후)[가-힣]*/,['종료','사용기간']],
+ [/(비행기|항공)[가-힣]*\s*.{0,6}(비즈니스|일등석|퍼스트)[가-힣]*|비즈니스석/,['국외','항공','비즈니스']],
+ [/(시내|관내|가까운\s*(데|곳)|근처)[가-힣]*/,['근무지 내','시내출장']],
+ [/(정해진|한도|상한)[가-힣]*\s*(금액|돈)?[가-힣]*\s*.{0,4}(더\s*나|넘|초과)[가-힣]*/,['상한','초과','추가']],
+ [/(차|차량|렌터카|렌트카)[가-힣]*\s*(빌리|빌려|대여|렌트)[가-힣]*|렌터카|렌트카/,['렌트','출장','차량']],
+ [/(새로|올해|2026년)[가-힣]*\s*.{0,8}(생긴|신설|만들어진)[가-힣]*/,['신설','연구혁신비']],
+ [/(고장|수리|고치|고쳐|as)[가-힣]*/,['유지보수','장비']],
+ [/(기관|학교|산단|산학협력단)[가-힣]*\s*.{0,4}(가져가|떼|떼어)[가-힣]*/,['간접비']],
+ [/(혼자|한\s*(명|사람))[가-힣]*\s*.{0,8}(몰아|많이|다\s*주)[가-힣]*/,['연구수당','70%']],
+ [/(회사|기업|업체)[가-힣]*\s*(에서|이|가)?\s*.{0,4}(받은|준|맡긴|돈|과제|용역)[가-힣]*/,['산업체']],
+ [/(시|구|도|군)청[가-힣]*\s*(에서)?\s*(준|받은|맡긴|발주)?[가-힣]*/,['지자체','용역']],
+ [/(서류|증빙|영수증)[가-힣]*\s*.{0,4}(잃어버|분실|없)[가-힣]*/,['영수증','증빙']]
+];
+/* 규정을 가리키지 않는 말 (문장일 때만 버림) */
+const VOIDW=/^(우리|저희|제가|내가|그냥|혹시|정말|이미|아직|지금|나중|먼저|다시|같이|함께|조금|많이|급하게|직접적|이거|그거|이런|그런|저런|뭐|뭐부터|뭔가|무엇|누가|누구|어디|언제|얼마|얼마나|얼마예|얼마까지|며칠|몇|최대|최소|보통|경우|정도|부분|처리|처리돼|청구|인정|가능할까|싶은데|싶어|싶|해야|하면|되면|했는데|있는데|인데|받을|받은|받아야|드려|드리나|주나|줄|주려면|내도|내줄|쓰나|써도|쓰면|쓰는|쓰고|사도|사려면|사고|사는|따라야|따르나|그대로|들어간|나왔|나왔는데|나오나|넣을|놓고|옮기려면|바꾸려면|늘릴|줄일|나|돈|금액|과제|연구|연구비|연구비로|규정|기준|사람|사람들|교수님|선생님|있을까|될까|되죠|돼|되|합니|궁금해|필요한|필요|하루|한달|달|매달|년|원|만원|퍼센트|다른|같은|맡기|맡긴|하나|두|번|것|거|건|데|때문|통해|대해|안에|밖에)$/;
+/* 자주 묻지만 아직 항목이 없는 주제: 엉뚱한 항목을 보여 주는 대신 '못 찾음'으로 안내. 시트에 항목(제목·요약·검색어)이 생기면 저절로 풀림 */
+const NOITEM=[/3\s*책(\s*5\s*공)?|삼책|동시\s*수행/,/보안\s*(수당|과제)/,/연구\s*노트/];
+let IDF=null,IDFD=null;
+function idf(v){if(IDFD!==D){IDF=new Map();IDFD=D}if(!IDF.has(v)){const n=D.filter(d=>hasW(d.h,v)).length;IDF.set(v,n?Math.log(1+D.length/n):0)}return IDF.get(v)}
+function nlSearch(q,pool){let rest=' '+q.replace(/[‘’“”'"「」]/g,' ')+' ';const G=[],hits=new Set();
+  for(const [re,vs] of SAY){const m=rest.match(re);if(!m)continue;G.push({vs:vs.map(v=>v.toLowerCase()),say:true});if(!/출장|비행기|국외/.test(m[0]))rest=rest.replace(m[0],' ')}
+  const ws=qgroups(rest),keep=ws.filter(g=>!VOIDW.test(g[0]));for(const g of (keep.length||G.length?keep:ws))G.push({vs:g});
+  if(!G.length||NOITEM.some(re=>{const m=q.match(re);return m&&!D.some(d=>re.test(d.t+' '+d.k+' '+d.s))}))return {rows:[],hits:[]};
+  /* 덩어리(뜻)마다 가장 잘 맞는 말 하나로 점수. 드문 말일수록, 제목·요약에 있을수록 크게. 비슷한 말은 적은 말보다 조금 낮게 */
+  const sc=pool.map(d=>{let s=0,m=0;const t=(d.t+' '+d.c).toLowerCase(),u=(d.s+' '+(d.k||'')).toLowerCase();
+    for(const g of G){let top=0,sum=0;g.vs.forEach((v,i)=>{const at=hasW(t,v)?3:hasW(u,v)?2:hasW(d.h,v)?1:0;if(!at)return;hits.add(v);const x=at*idf(v)*(g.say||i===0?1:.8);sum+=x;if(x>top)top=x});if(top){m++;s+=top+(sum-top)*.35}}
+    return {d,m,s:s*(.6+.4*m/G.length)}}).filter(x=>x.m).sort((a,b)=>b.s-a.s||a.d.i-b.d.i);
   if(!sc.length)return {rows:[],hits:[]};
-  const top=Math.max(...sc.map(x=>x.m));const need=G.length>=2?Math.max(1,top-1):top;
-  const rows=sc.filter(x=>x.m>=need).sort((a,b)=>b.s-a.s||b.m-a.m).map(x=>x.d);
-  return {rows,hits:[...hits].filter(h=>h.length>=2)}}
+  return {rows:sc.filter(x=>x.s>=sc[0].s*.38).slice(0,8).map(x=>x.d),hits:[...hits].filter(h=>h.length>=2)}}
 
 /* 오타 보정: 자모 단위로 가장 가까운 낱말을 찾음 (예: 회이비 → 회의비) */
 let FIX=[],VOC=null;
@@ -1074,7 +1207,7 @@ function fixWord(w){if(!/[가-힣]/.test(w)||w.length<2)return null;const jw=jam
 let RT=null,RTP=null;
 function loadRT(){if(RTP)return RTP;RTP=fetch('data/rules_text.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{RT=d.chunks.map(c=>({...c,al:c.a.toLowerCase(),xl:c.x.toLowerCase()}));return RT}).catch(()=>{RT=[];return RT});return RTP}
 const SN=k=>(S[k]&&S[k].n)||({lcd:'지방자치단체를 당사자로 하는 계약에 관한 법률 시행령',aj1:'아주대 교외연구비 관리기준',aj2:'아주대 산학협력단 학생연구자 지원규정',aj3:'아주대 연구시설·장비비 통합관리 기준',acc:'산학협력단회계처리규칙',std:'국가연구개발사업 연구개발비 사용 기준',trv:'공무원 여비 규정',law:'국가연구개발혁신법',dec:'국가연구개발혁신법 시행령',eqg:'국가연구개발 시설·장비의 관리 등에 관한 표준지침',sh:'산업교육진흥 및 산학연협력촉진에 관한 법률',lc:'지방자치단체를 당사자로 하는 계약에 관한 법률',vat:'부가가치세법',lsb:'지방자치단체 보조금 관리에 관한 법률',ajbud:'아주대학교 산학협력단 예산 및 회계규정',ajbuy:'아주대학교 산학협력단 구매관재규칙',ajeq:'아주대학교 연구장비심의위원회 규칙',ajsec:'아주대학교 연구보안 관리기준',ajdel:'아주대학교 산학협력단 위임전결규칙'})[k]||k;
-function rankArts(q,refs){if(!RT||!RT.length)return [];const ts=qterms(q);if(!ts.length)return [];
+function rankArts(q,refs){if(!RT||!RT.length)return [];q=q.replace(/3\s*책(\s*5\s*공)?|삼책\s*오공/g,' 연구개발과제 수의 제한 동시에 수행할 ');const ts=qterms(q);if(!ts.length)return [];
   const fav=new Set(refs.flatMap(d=>d.r.map(r=>r[0])));
   const out=RT.map(c=>{let sc=0,hit=0;for(const w of ts){const ws=[w,w.length>3?w.slice(0,-1):null].filter(Boolean);let got=false;
       for(const v of ws){if(hasW(c.al,v)){sc+=4;got=true;break}}
@@ -1115,13 +1248,15 @@ ${body||'(관련 항목을 찾지 못함)'}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){try{const x=document.createElement('textarea');x.value=t;x.style.position='fixed';x.style.opacity='0';document.body.appendChild(x);x.select();const ok=document.execCommand('copy');x.remove();return ok}catch(e2){return false}}}
 function setLinks(q,refs,arts=[],priv=[]){
-  APROMPT=buildPrompt(q,refs,true,arts,priv);$('#aprompt').textContent=APROMPT;
+  const l=promptLinks(q,refs,arts,priv);APROMPT=l.full;$('#aprompt').textContent=APROMPT;
+  $('#go-claude').href=l.claude;$('#go-gpt').href=l.gpt;
+  $('#go-claude').dataset.fit=$('#go-gpt').dataset.fit=l.fits?'1':'';
+}
+function promptLinks(q,refs,arts,priv){
   let short=buildPrompt(q,refs,false,arts,priv);
   for(let n=refs.length;encodeURIComponent(short).length>7000&&n>0;n--)short=buildPrompt(q,refs.slice(0,n-1),false,arts,priv);
   const enc=encodeURIComponent(short),fits=enc.length<=7000;
-  $('#go-claude').href=fits?'https://claude.ai/new?q='+enc:'https://claude.ai/new';
-  $('#go-gpt').href=fits?'https://chatgpt.com/?q='+enc:'https://chatgpt.com/';
-  $('#go-claude').dataset.fit=$('#go-gpt').dataset.fit=fits?'1':'';
+  return {full:buildPrompt(q,refs,true,arts,priv),fits,claude:fits?'https://claude.ai/new?q='+enc:'https://claude.ai/new',gpt:fits?'https://chatgpt.com/?q='+enc:'https://chatgpt.com/'};
 }
 const AEX=[['국가R&D 과제에서 참여연구자끼리 회의하고 식사해도 되나요?','nrd'],['산업체 과제에서 같은 연구실 박사후연구원에게 자문료를 줄 수 있나요?','ind'],['계획에 없던 4천만원짜리 장비를 사려면 어떤 절차가 필요한가요?','nrd'],['학생인건비를 연구실 공동경비로 모아서 써도 되나요?','all'],['학회 출장에서 식사가 제공되면 식비를 받을 수 있나요?','all'],['지자체 용역 과제에서 일반관리비와 이윤은 어떻게 잡나요?','loc']];
 const TYN={all:'유형 모름',nrd:'국연사',ind:'산업체',loc:'지자체'};
