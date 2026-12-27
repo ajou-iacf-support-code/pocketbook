@@ -1,44 +1,56 @@
 {
- "updated": "2026-12-27T14:33+09:00",
+ "updated": "2026-12-28T08:23+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-27T14:33+09:00",
+   "at": "2026-12-28T08:23+09:00",
    "ok": true,
-   "count": 19,
+   "count": 20,
    "note": ""
   },
   "msit": {
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-27T14:33+09:00",
-   "ok": false,
+   "at": "2026-12-28T08:23+09:00",
+   "ok": true,
    "count": 10,
-   "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
+   "note": ""
   },
   "moe": {
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-27T14:33+09:00",
-   "ok": false,
+   "at": "2026-12-28T08:23+09:00",
+   "ok": true,
    "count": 10,
-   "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
+   "note": ""
   },
   "motir": {
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-27T14:33+09:00",
-   "ok": false,
+   "at": "2026-12-28T08:23+09:00",
+   "ok": true,
    "count": 10,
-   "note": "접속 시간 초과(사이트가 해외·클라우드 서버 접속을 막는 것으로 보임)"
+   "note": ""
   }
  },
  "items": [
+  {
+   "t": "2027년 신규 블루카본(갯벌, 해조류, 조하대퇴적물 등) 산정 고도화 및 활용기술 개발 사업 신규과제 선정계획 공고",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025818&ancmPrg=",
+   "d": "2026-12-28",
+   "pin": false,
+   "via": "기후에너지환경부 > 해양수산과학기술진흥원",
+   "start": "2026-12-28",
+   "end": "2027-02-01",
+   "seen": "2026-12-28",
+   "src": "iris",
+   "g": "iris"
+  },
   {
    "t": "2027년도 치매의료기술연구개발사업 1차 신규과제 공모",
    "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025797&ancmPrg=",
