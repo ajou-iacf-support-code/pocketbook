@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-28T14:49+09:00",
+ "updated": "2026-12-29T08:30+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-28T14:49+09:00",
+   "at": "2026-12-29T08:30+09:00",
    "ok": true,
    "count": 23,
    "note": ""
@@ -14,17 +14,16 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-28T14:49+09:00",
+   "at": "2026-12-29T08:30+09:00",
    "ok": true,
    "count": 10,
-   "note": "",
-   "debug": "<main id=\"skiphome\" tabindex=\"-1\"> <!-- <form name=\"actionForm\" id=\"search-form\" method=\"post\" action=\"/bbs/list.do\" enctype=\"multipart/form-data\"> --> <form action=\"/bbs/list.do\" enctype=\"multipart/form-data\" id=\"search-form\" method=\"get\" name=\"actionForm\"> <input name=\"sCode\" type=\"hidden\" value=\"user\"/> <input name=\"mId\" type=\"hidden\" value=\"307\"/> <input name=\"mPid\" type=\"hidden\" value=\"208\"/> <input name=\"pageIndex\" type=\"hidden\"/> <input id=\"bbsSeqNo\" name=\"bbsSeqNo\" type=\"hidden\" value=\"94\"/> <input id=\"nttSeqNo\" name=\"nttSeqNo\" type=\"hidden\" value=\"\"/> <!-- 검색영역 s --> <div class=\"board_head\"> <div class=\"board_search\"> <div aria-label=\"게시글 수\" class=\"bd_total\">총 <span class=\"navy\"> 17,903</span>건</div> <div class=\"form\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --> <!-- (2025-08 품질개선) 검색영역 label 추가 (end) --> <span class=\"input_select\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --"
+   "note": ""
   },
   "moe": {
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-28T14:49+09:00",
+   "at": "2026-12-29T08:30+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -33,13 +32,37 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-28T14:49+09:00",
+   "at": "2026-12-29T08:30+09:00",
    "ok": true,
    "count": 10,
    "note": ""
   }
  },
  "items": [
+  {
+   "t": "2027년도 북극항로 운항선 추진발전시스템의 안전환경 기술개발 및 실증사업 신규과제 선정계획 공고",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025881&ancmPrg=",
+   "d": "2026-12-28",
+   "pin": false,
+   "via": "해양수산부 > 해양수산과학기술진흥원",
+   "start": "2026-12-28",
+   "end": "2027-02-05",
+   "seen": "2026-12-29",
+   "src": "iris",
+   "g": "iris"
+  },
+  {
+   "t": "2026년도 기술사업화지원사업 「농식품 우수·융복합기술 창업활성화 지원」후속연구",
+   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025878&ancmPrg=",
+   "d": "2026-12-28",
+   "pin": false,
+   "via": "농림축산식품부 > 농림식품기술기획평가원",
+   "start": "2026-12-28",
+   "end": "2027-01-06",
+   "seen": "2026-12-29",
+   "src": "iris",
+   "g": "iris"
+  },
   {
    "t": "2027년도 제1차 백신실용화기술개발사업단 신규지원 대상과제 공고",
    "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025857&ancmPrg=",
@@ -48,18 +71,6 @@
    "via": "보건복지부 > 한국보건산업진흥원",
    "start": "2026-12-28",
    "end": "2027-01-26",
-   "seen": "2026-12-28",
-   "src": "iris",
-   "g": "iris"
-  },
-  {
-   "t": "2027년 신규 블루카본(갯벌, 해조류, 조하대퇴적물 등) 산정 고도화 및 활용기술 개발 사업 신규과제 선정계획 공고",
-   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025818&ancmPrg=",
-   "d": "2026-12-28",
-   "pin": false,
-   "via": "기후에너지환경부 > 해양수산과학기술진흥원",
-   "start": "2026-12-28",
-   "end": "2027-02-01",
    "seen": "2026-12-28",
    "src": "iris",
    "g": "iris"
@@ -84,18 +95,6 @@
    "via": "농촌진흥청 > 농촌진흥청",
    "start": "2026-12-28",
    "end": "2027-01-26",
-   "seen": "2026-12-28",
-   "src": "iris",
-   "g": "iris"
-  },
-  {
-   "t": "2027년도 미래감염병 mRNA항체치료제 개발지원사업 신규지원 대상과제 공고",
-   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025677&ancmPrg=",
-   "d": "2026-12-28",
-   "pin": false,
-   "via": "질병관리청 > 한국보건산업진흥원",
-   "start": "2026-12-28",
-   "end": "2027-01-27",
    "seen": "2026-12-28",
    "src": "iris",
    "g": "iris"
@@ -317,9 +316,18 @@
    "g": "iris"
   },
   {
+   "t": "2026년, 국민성장펀드는 총 34.7조원의 자금을 첨단전략산업에 공급하였습니다.",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188158",
+   "d": "2026-12-29",
+   "pin": false,
+   "seen": "2026-12-29",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
    "t": "｢제16회 원자력 안전 및 진흥의 날｣ 기념행사 개최",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188154",
-   "d": "",
+   "d": "2026-12-29",
    "pin": false,
    "seen": "2026-12-28",
    "src": "msit",
@@ -328,7 +336,7 @@
   {
    "t": "국립전파연구원 오정택 정보운영과장 제12회 대한민국 공무원상(근정포장) 수상",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188155",
-   "d": "",
+   "d": "2026-12-29",
    "pin": false,
    "seen": "2026-12-28",
    "src": "msit",
@@ -398,12 +406,12 @@
    "g": "gov"
   },
   {
-   "t": "민간 첨단기술을 미래국방의 핵심전력으로! 과기정통부, 국방부, 방사청이 힘을 모은다.",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188148",
-   "d": "2026-12-24",
+   "t": "2026년 국제교육교류 성과 한자리에, 유공자 표창 및 국제교육협력 우수사례 공유",
+   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108189&lev=0&m=020402&s=moe",
+   "d": "2026-12-29",
    "pin": false,
-   "seen": "2026-12-23",
-   "src": "msit",
+   "seen": "2026-12-29",
+   "src": "moe",
    "g": "gov"
   },
   {
@@ -488,12 +496,21 @@
    "g": "gov"
   },
   {
-   "t": "대한민국의 미래를 이끌 청년 인재, 2026년 대한민국 인재상 수여",
-   "u": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=108143&lev=0&m=020402&s=moe",
-   "d": "2026-12-22",
+   "t": "산업부 장관, 통영 활어 수입 현장 및 양식장 방문",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172593/view",
+   "d": "2026-12-28",
    "pin": false,
-   "seen": "2026-12-22",
-   "src": "moe",
+   "seen": "2026-12-29",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "『5극3특 全권역별 현장행보 ⓫』2026년 5극3특 현장행보 부산에서 마무리 1년간 들은 현장의 목소리, 내년 성과로 잇는다",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172592/view",
+   "d": "2026-12-28",
+   "pin": false,
+   "seen": "2026-12-29",
+   "src": "motir",
    "g": "gov"
   },
   {
@@ -565,24 +582,6 @@
    "d": "2026-12-23",
    "pin": false,
    "seen": "2026-12-24",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "수출기업의 해외 기술규제와 인증 부담, 범부처가 함께 푼다",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172583/view",
-   "d": "2026-12-23",
-   "pin": false,
-   "seen": "2026-12-23",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "융합특례인증, 신기술-현행 기준 시차 해소하고 시장진출 길 열어",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172582/view",
-   "d": "2026-12-23",
-   "pin": false,
-   "seen": "2026-12-23",
    "src": "motir",
    "g": "gov"
   }
