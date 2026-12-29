@@ -172,6 +172,7 @@ details.pv{margin-top:10px}details.pv pre{white-space:pre-wrap;font-size:13px;ba
 .dd{font-weight:700;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--bg);color:var(--ink)}
 .dd.warm{background:#fff1d6;color:#8a5300}.dd.hot{background:#fde2df;color:#b42318}.dd.over{opacity:.6}
 @media(prefers-color-scheme:dark){.dd.warm{background:#4a3712;color:#f6d28c}.dd.hot{background:#4d1d1a;color:#ffb4ab}}
+.dpn{display:flex;align-items:center;gap:12px;margin:12px 0 4px;padding:12px 14px;border-radius:12px;background:var(--dpn,#fff6d6);color:#4a3b00;font-size:14px;line-height:1.55}.dpn p{margin:0;flex:1}.dpn .btn{flex:none;background:#fff;color:#1b2f8a}@media(max-width:520px){.dpn{flex-direction:column;align-items:stretch;gap:10px}}
 /* ===== 계산기 ===== */
 .cbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:10px}
 .cbox h3{margin:0 0 10px;font-size:18px}
@@ -890,6 +891,9 @@ async function semGo(k,q){clearTimeout(semT);SEM={k,s:'wait'};const c=semC=new A
 const OKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.3 3 3 6-6.3"/></svg>';
 /* 다른 AI로 보낼 질문을 미리 보고 복사하기 */
 const pvHTML=sem=>`<details class="pv"${sem.v?' open':''}><summary>보낼 질문 보기</summary><pre>${esc(aiLinks(sem).full)}</pre><button type="button" class="btn" data-pcopy>전체 복사</button></details>`;
+/* '교내 규정' 탭에서 부처 과제를 물으면, 그 부처가 따로 정한 기준이 있다고 알림 */
+const DEPT=[[/산업(통상)?(자원)?부|산자부|산기평|산업기술(평가|진흥|혁신)|KEIT|KIAT/i,'산업통상부'],[/농촌진흥청|농진청/,'농촌진흥청'],[/방위사업청|방사청|부품국산화/,'방위사업청'],[/과학기술정보통신부|과기정통부|과기부/,'과학기술정보통신부']];
+const deptOf=q=>(DEPT.find(d=>d[0].test(q.replace(/\s/g,'')))||[])[1]||'';
 function ansHTML(sem){
   if(sem.s==='wait')return '<section class="aic wait"><h3><i class="spin"></i>클립 AI가 규정에서 답을 찾고 있어요</h3><p class="an">조금 걸릴 수 있어요. 그동안 아래 항목을 먼저 보셔도 됩니다.</p></section>';
   if(sem.s==='hold')return '<section class="aic wait"><h3>클립 AI가 답을 찾았어요</h3><button type="button" class="btn" data-aishow>답 보기</button></section>';
@@ -897,13 +901,14 @@ function ansHTML(sem){
    <ol class="pst"><li>아래 버튼을 누르면 질문이 복사되고 아주LLM이 열립니다.</li><li>아주LLM에 규정 파일을 첨부합니다.</li><li>복사한 질문을 붙여 넣습니다.</li></ol>
    <a class="btn pri pgo" data-ai="ajou" href="${esc(aiLinks(sem).ajou)}" target="_blank" rel="noopener">아주LLM에서 묻기</a>${pvHTML(sem)}</section>`;
   if(sem.s!=='ok'&&sem.s!=='off'||!sem.r)return '';
-  const A=sem.r,yes=sem.a.length>0,off=sem.s==='off',L=aiLinks(sem);
+  const A=sem.r,yes=sem.a.length>0,off=sem.s==='off',L=aiLinks(sem),dp=st.t==='ajou'?deptOf(st.q):'';
   return `<section class="aic"><h3>${off?'지금은 클립 AI의 답을 볼 수 없어요':yes?'클립 AI가 찾은 답':A.length?A.every(o=>o.c.s==='case')?'클립 AI가 찾은 사례':'클립 AI가 찾은 조문':st.t==='ajou'?'교내 규정에서 답을 찾지 못했어요':'규정에서 답을 찾지 못했어요'}${!off&&(yes||A.length)?`<span class="aib">${yes?'AI 답':'AI가 고름'} · 담당자 확인 전</span>`:''}</h3>`+
    (yes?`<p class="aia">${sem.a.map(x=>esc(x.s)+x.r.map(n=>`<button type="button" class="rf" data-rf="${n}" aria-label="근거 ${n} 보기">${n}</button>`).join('')).join(' ')}</p>`
      
      :off?`<p class="an">${A.length?'대신 포켓북이 관련 조문을 찾았습니다. 아래 AI를 누르면 질문에 조문을 붙여 이어서 물어볼 수 있습니다.':'관련 조문도 찾지 못했습니다. 아래 AI에 질문만 보내 물어볼 수 있습니다.'}</p>`
      :`<p class="an">${A.length?'답을 확실하게 정리하지 못해, 관련된 근거만 보여 드립니다.':'담당자가 볼 수 있게 질문만 이름 없이 남겨 두었습니다. 아래 항목을 보거나, 다른 AI에 이어서 물어보세요.'}</p>`)+
    (st.t==='ajou'&&!yes?'<p class="an">국가연구개발사업 기준에는 답이 있을 수 있습니다.</p><button type="button" class="btn" data-alltab>전체 규정에서 찾기</button>':'')+
+   (dp&&yes?`<div class="dpn"><p><b>교내 기준만 본 답입니다.</b> ${dp} 과제에는 따로 정한 기준이 있을 수 있으니 함께 확인하세요.</p><button type="button" class="btn" data-alltab>전체 규정에서 찾기</button></div>`:'')+
    (A.length?`<h4>${A.some(o=>o.c.s==='case')?'근거':off?'포켓북이 찾은 조문':'근거 조문'}</h4>${A.map((o,i)=>`<details class="ar" data-ar="${i+1}"${sem.o&&sem.o.has(i+1)?' open':''}><summary><em>${i+1}</em><span><b>${esc(SN(o.c.s))} ${esc(o.n)}</b>${o.ok?`<u>${OKI}담당자 확인</u>`:''}<q>${esc(o.t.replace(/\s+/g,' ').slice(0,150))}${o.t.length>150?'…':''}</q></span><i></i></summary><pre>${o.m?esc(o.c.x).replace(esc(o.m),m=>'<mark>'+m+'</mark>'):esc(o.c.x)}</pre></details>`).join('')}`:'')+
    (yes?'<p class="an">AI가 쓴 답이라 틀릴 수 있습니다. 근거 조문을 눌러 원문을 확인하고, 과제 협약이나 지원기관 기준이 다르면 그 기준을 따르세요.</p>':'')+
    (A.some(o=>o.c.s==='case')?'<p class="an">Q&amp;A 사례집은 2026년 6월에 나온 안내 자료이며 규정이 아닙니다. 그 뒤에 바뀐 규정이나 교내 규정이 다르면 규정을 따르세요.</p>':'')+
