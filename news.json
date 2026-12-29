@@ -1,30 +1,29 @@
 {
- "updated": "2026-12-29T15:16+09:00",
+ "updated": "2026-12-30T08:24+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-29T15:16+09:00",
+   "at": "2026-12-30T08:24+09:00",
    "ok": true,
-   "count": 23,
+   "count": 22,
    "note": ""
   },
   "msit": {
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-29T15:16+09:00",
+   "at": "2026-12-30T08:24+09:00",
    "ok": true,
    "count": 10,
-   "note": "",
-   "debug": "<main id=\"skiphome\" tabindex=\"-1\"> <!-- <form name=\"actionForm\" id=\"search-form\" method=\"post\" action=\"/bbs/list.do\" enctype=\"multipart/form-data\"> --> <form action=\"/bbs/list.do\" enctype=\"multipart/form-data\" id=\"search-form\" method=\"get\" name=\"actionForm\"> <input name=\"sCode\" type=\"hidden\" value=\"user\"/> <input name=\"mId\" type=\"hidden\" value=\"307\"/> <input name=\"mPid\" type=\"hidden\" value=\"208\"/> <input name=\"pageIndex\" type=\"hidden\"/> <input id=\"bbsSeqNo\" name=\"bbsSeqNo\" type=\"hidden\" value=\"94\"/> <input id=\"nttSeqNo\" name=\"nttSeqNo\" type=\"hidden\" value=\"\"/> <!-- 검색영역 s --> <div class=\"board_head\"> <div class=\"board_search\"> <div aria-label=\"게시글 수\" class=\"bd_total\">총 <span class=\"navy\"> 17,910</span>건</div> <div class=\"form\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --> <!-- (2025-08 품질개선) 검색영역 label 추가 (end) --> <span class=\"input_select\"> <!-- (2025-08 품질개선) 검색영역 label 추가 (start) --"
+   "note": ""
   },
   "moe": {
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-29T15:16+09:00",
+   "at": "2026-12-30T08:24+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -33,7 +32,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-29T15:16+09:00",
+   "at": "2026-12-30T08:24+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -84,18 +83,6 @@
    "via": "보건복지부 > 한국보건산업진흥원",
    "start": "2026-12-28",
    "end": "2027-01-26",
-   "seen": "2026-12-28",
-   "src": "iris",
-   "g": "iris"
-  },
-  {
-   "t": "2027년 반려동물난치성질환극복기술개발사업 시행계획 공고(본연구,사업화연구)",
-   "u": "https://www.iris.go.kr/contents/retrieveBsnsAncmView.do?ancmId=025684&ancmPrg=",
-   "d": "2026-12-28",
-   "pin": false,
-   "via": "농림축산식품부 > 농림식품기술기획평가원",
-   "start": "2026-12-28",
-   "end": "2026-12-29",
    "seen": "2026-12-28",
    "src": "iris",
    "g": "iris"
@@ -319,7 +306,7 @@
   {
    "t": "과기정통부, 국내 주요 클라우드 기업(CSP) 보안 간담회 개최",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188161",
-   "d": "",
+   "d": "2026-12-30",
    "pin": false,
    "seen": "2026-12-29",
    "src": "msit",
@@ -337,7 +324,7 @@
   {
    "t": "한국과학기술원-제주대 공동대학원 출범, 4대 과기원과 제주도가 과학기술 핵심인재 양성 위해 손잡는다",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188159",
-   "d": "",
+   "d": "2026-12-30",
    "pin": false,
    "seen": "2026-12-29",
    "src": "msit",
@@ -346,7 +333,7 @@
   {
    "t": "일상으로 스며든 인공지능 교육 '2026년 인공지능 디지털 배움터 성과 공유회' 개최",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188160",
-   "d": "",
+   "d": "2026-12-30",
    "pin": false,
    "seen": "2026-12-29",
    "src": "msit",
@@ -355,7 +342,7 @@
   {
    "t": "성공적인 인공지능 전환을 위한 「인공지능 데이터 구축·활용 안내서」 발간",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188164",
-   "d": "",
+   "d": "2026-12-30",
    "pin": false,
    "seen": "2026-12-29",
    "src": "msit",
@@ -364,7 +351,7 @@
   {
    "t": "과기정통부, 교육부, 학교에서 안전한 생성형 인공지능 활용을 위한 안내서 배포",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188162",
-   "d": "",
+   "d": "2026-12-30",
    "pin": false,
    "seen": "2026-12-29",
    "src": "msit",
