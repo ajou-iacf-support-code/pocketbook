@@ -717,7 +717,9 @@ const SHEET_ID='1WZ1Om9V409mtPY_PvCTBYdu7YZhbGGWPH05auFGe8rs';
 /* 브이월드 지도 인증키: vworld.kr에서 발급받은 키를 따옴표 안에 붙여 넣으세요. 비워 두면 OpenStreetMap 지도를 씁니다. */
 const VWORLD_KEY='50A6C921-A909-4645-BAE6-6892B0DDFAF4'
 const FALLBACK=JSON.parse(document.getElementById('fallback').textContent);
-let S=FALLBACK.S, D=FALLBACK.D;
+/* 시트에 줄이 없어도 보이는 규정. 시트 '규정' 탭에 같은 코드가 있으면 시트의 것을 씀 */
+const MORE={vatd:{n:'부가가치세법 시행령',d:'대통령령 제36133호, 2026.4.1. 시행',u:'https://www.law.go.kr/법령/부가가치세법시행령',st:'일부 수록'},vatr:{n:'부가가치세법 시행규칙',d:'재정경제부령 제9호, 2026.4.1. 시행',u:'https://www.law.go.kr/법령/부가가치세법시행규칙',st:'일부 수록'}};
+let S={...MORE,...FALLBACK.S}, D=FALLBACK.D;
 const CODE={'국연사':'nrd','국가R&D':'nrd','국가r&d':'nrd','산업체':'ind','지자체 용역':'loc','지자체':'loc','교내 규정':'ajou','교내':'ajou'};
 function parseCSV(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
   if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
@@ -731,7 +733,7 @@ async function load(){
   if(!SHEET_ID){status('시트 연결 전: 내장 데이터(2026.11.26. 기준)로 표시 중');return}
   try{
     const [items,regs]=await Promise.all([sheet('항목'),sheet('규정')]);
-    const nS={};for(const r of regs){if(r['코드'])nS[r['코드']]={n:r['규정명'],d:r['설명'],u:/^https:\/\//.test(r['원문링크'])?r['원문링크']:'',st:r['수록상태']||'링크'}}
+    const nS={...MORE};for(const r of regs){if(r['코드'])nS[r['코드']]={n:r['규정명'],d:r['설명'],u:/^https:\/\//.test(r['원문링크'])?r['원문링크']:'',st:r['수록상태']||'링크'}}
     const nD=items.filter(r=>(r['사용']||'Y').toUpperCase()!=='N'&&r['제목']).sort((a,b)=>(+a['번호']||999)-(+b['번호']||999)).map(r=>({
       t:r['제목'],ty:(r['과제유형']||'').split(/[,，\/]/).map(x=>CODE[x.trim().toLowerCase()]||CODE[x.trim()]).filter(Boolean),c:r['분류'],s:r['요약'],
       p:lines(r['세부내용']),r:lines(r['근거']).map(x=>{const [k,...a]=x.split('|');return [k.trim(),a.join('|').trim()]}).filter(x=>x[0]),w:r['확인필요'],k:r['검색어'],f:parseInt(String(r['자주찾는']||'').replace(/[^0-9]/g,''))||0,x:{kn:lines(r['핵심수치']),ok:lines(r['되는것']),no:lines(r['안되는것']),ev:lines(r['챙길서류'])}}));
@@ -824,7 +826,7 @@ function hay(d){return (d.t+' '+d.s+' '+d.p.join(' ')+' '+d.k+' '+d.c+' '+d.r.ma
 function prep(){D.forEach((d,i)=>{d.i=i;d.ty=[...new Set(d.ty)];d.r=d.r.filter(x=>S[x[0]]);d.h=hay(d)})}
 prep();
 /* 찾기 카드의 '근거' → 조문 원문 바로 보기 (data/rules_text.json 재사용) */
-const RTC=new Set(['aj1','aj2','aj3','acc','std','trv','law','dec','eqg','sh','lc','vat','lsb','ajbud','ajbuy','ajeq','ajsec','ajdel','ajtrv']);
+const RTC=new Set(['aj1','aj2','aj3','acc','std','trv','law','dec','eqg','sh','lc','vat','vatd','vatr','lsb','ajbud','ajbuy','ajeq','ajsec','ajdel','ajtrv']);
 /* 조문 번호 읽기: '제12·19·24조', '제3·5조', '제31조, 제32조', '제10조의2' 모두 낱개 조문으로 */
 function artNums(ref){const out=[];for(const m of ref.matchAll(/제\s*(\d+(?:\s*[·ㆍ,~]\s*\d+)*)\s*조(?:\s*의\s*(\d+))?/g)){const g=m[1];
   if(/~/.test(g)&&!/[·ㆍ,]/.test(g)){const [a,b]=g.split('~').map(Number);for(let i=a;i<=b&&i-a<20;i++)out.push('제'+i+'조(')}
@@ -1033,7 +1035,7 @@ $('#qs').addEventListener('click',e=>{const b=e.target.closest('button[data-q]')
 $('#reset').addEventListener('click',()=>{ans={};rq();scrollTo(0,0)});
 
 /* 규정 목록 */
-const RGRP=[['교내 규정',['aj1','aj2','aj3','ajbud','ajbuy','ajeq','ajsec','ajtrv']],['법률',['law','sh','nc','lc','lsb','vat']],['시행령·시행규칙',['dec','trv','ncd','lcd','lawr','ncr']],['행정규칙(고시·훈령·예규)',['std','eqg','note','sim','acc','lcr']],['사업별 규정·지침',['mot','msit','eqm','rda','dtaq']]];
+const RGRP=[['교내 규정',['aj1','aj2','aj3','ajbud','ajbuy','ajeq','ajsec','ajtrv']],['법률',['law','sh','nc','lc','lsb','vat']],['시행령·시행규칙',['dec','trv','ncd','lcd','vatd','lawr','ncr','vatr']],['행정규칙(고시·훈령·예규)',['std','eqg','note','sim','acc','lcr']],['사업별 규정·지침',['mot','msit','eqm','rda','dtaq']]];
 /* 규정 목록에서 뺀 규정: 구글 시트에 줄이 남아 있어도 보이지 않음 */
 const RGONE=['ajtrd','ajstip','semi','ajdel'];
 /* 교내 규정, 법률, 시행령, 행정규칙 순서. 묶음 안은 가나다순. 시트에 새로 넣은 규정이 위 목록에 없으면 맨 아래 '그 밖의 규정'에 보임 */
@@ -1161,7 +1163,7 @@ function fixWord(w){if(!/[가-힣]/.test(w)||w.length<2)return null;const jw=jam
 /* 규정 원문(조문) 검색: data/rules_text.json */
 let RT=null,RTP=null;
 function loadRT(){if(RTP)return RTP;RTP=fetch('data/rules_text.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{RT=d.chunks.map(c=>({...c,al:c.a.toLowerCase(),xl:c.x.toLowerCase()}));return RT}).catch(()=>{RT=[];return RT});return RTP}
-const SN=k=>(S[k]&&S[k].n)||({case:'정부연구비 사용 Q&A 사례집',lcd:'지방자치단체를 당사자로 하는 계약에 관한 법률 시행령',aj1:'아주대 교외연구비 관리기준',aj2:'아주대 산학협력단 학생연구자 지원규정',aj3:'아주대 연구시설·장비비 통합관리 기준',acc:'산학협력단회계처리규칙',std:'국가연구개발사업 연구개발비 사용 기준',trv:'공무원 여비 규정',law:'국가연구개발혁신법',dec:'국가연구개발혁신법 시행령',eqg:'국가연구개발 시설·장비의 관리 등에 관한 표준지침',sh:'산업교육진흥 및 산학연협력촉진에 관한 법률',lc:'지방자치단체를 당사자로 하는 계약에 관한 법률',vat:'부가가치세법',lsb:'지방자치단체 보조금 관리에 관한 법률',ajbud:'아주대학교 산학협력단 예산 및 회계규정',ajbuy:'아주대학교 산학협력단 구매관재규칙',ajeq:'아주대학교 연구장비심의위원회 규칙',ajsec:'아주대학교 연구보안 관리기준',ajdel:'아주대학교 산학협력단 위임전결규칙'})[k]||k;
+const SN=k=>(S[k]&&S[k].n)||({case:'정부연구비 사용 Q&A 사례집',lcd:'지방자치단체를 당사자로 하는 계약에 관한 법률 시행령',aj1:'아주대 교외연구비 관리기준',aj2:'아주대 산학협력단 학생연구자 지원규정',aj3:'아주대 연구시설·장비비 통합관리 기준',acc:'산학협력단회계처리규칙',std:'국가연구개발사업 연구개발비 사용 기준',trv:'공무원 여비 규정',law:'국가연구개발혁신법',dec:'국가연구개발혁신법 시행령',eqg:'국가연구개발 시설·장비의 관리 등에 관한 표준지침',sh:'산업교육진흥 및 산학연협력촉진에 관한 법률',lc:'지방자치단체를 당사자로 하는 계약에 관한 법률',vat:'부가가치세법',vatd:'부가가치세법 시행령',vatr:'부가가치세법 시행규칙',lsb:'지방자치단체 보조금 관리에 관한 법률',ajbud:'아주대학교 산학협력단 예산 및 회계규정',ajbuy:'아주대학교 산학협력단 구매관재규칙',ajeq:'아주대학교 연구장비심의위원회 규칙',ajsec:'아주대학교 연구보안 관리기준',ajdel:'아주대학교 산학협력단 위임전결규칙'})[k]||k;
 function rankArts(q,refs){if(!RT||!RT.length)return [];q=q.replace(/3\s*책(\s*5\s*공)?|삼책\s*오공/g,' 연구개발과제 수의 제한 동시에 수행할 ');const ts=qterms(q);if(!ts.length)return [];
   const fav=new Set(refs.flatMap(d=>d.r.map(r=>r[0])));
   const out=(aty==='ajou'?RT.filter(c=>isSchool(c.s)):RT).map(c=>{let sc=0,hit=0;for(const w of ts){const ws=[w,w.length>3?w.slice(0,-1):null].filter(Boolean);let got=false;
