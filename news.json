@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-31T08:25+09:00",
+ "updated": "2026-12-31T14:42+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-31T08:25+09:00",
+   "at": "2026-12-31T14:42+09:00",
    "ok": true,
    "count": 24,
    "note": ""
@@ -14,7 +14,7 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-31T08:25+09:00",
+   "at": "2026-12-31T14:42+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -23,7 +23,7 @@
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-31T08:25+09:00",
+   "at": "2026-12-31T14:42+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -32,7 +32,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-31T08:25+09:00",
+   "at": "2026-12-31T14:42+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -328,6 +328,24 @@
    "g": "iris"
   },
   {
+   "t": "[동정] 과기정통부, 어르신 대상 ‘모두의 AI’ 교육 현장 참관",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188179",
+   "d": "2026-12-31",
+   "pin": false,
+   "seen": "2026-12-31",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
+   "t": "2025년도 기술무역 규모 436억 달러로 5년 연속 증가",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188178",
+   "d": "2026-12-31",
+   "pin": false,
+   "seen": "2026-12-31",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
    "t": "외국 투자가를 위한 「한국 데이터센터 투자 가이드북」 발간",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188177",
    "d": "2026-12-31",
@@ -394,24 +412,6 @@
    "t": "공공분야 AI에이전트 전화상담 「긴급 가이드라인」 마련",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188168",
    "d": "2026-12-31",
-   "pin": false,
-   "seen": "2026-12-30",
-   "src": "msit",
-   "g": "gov"
-  },
-  {
-   "t": "과기정통부, 기업의 자율적인 인공지능 신뢰성 확보를 위한 「고영향 인공지능 신뢰성 검·인증 활용안내서」 발간",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188167",
-   "d": "2026-12-31",
-   "pin": false,
-   "seen": "2026-12-30",
-   "src": "msit",
-   "g": "gov"
-  },
-  {
-   "t": "연구실에서 온 양자칩, ‘양자세대’ 기획전에서 만난다",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188166",
-   "d": "2026-12-30",
    "pin": false,
    "seen": "2026-12-30",
    "src": "msit",
@@ -508,6 +508,33 @@
    "g": "gov"
   },
   {
+   "t": "외국투자가를 위한 ‘한국 데이터센터 투자 가이드북’ 발간",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172608/view",
+   "d": "2026-12-31",
+   "pin": false,
+   "seen": "2026-12-31",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "2026년 「산업기술인력 수급 실태조사」 결과 발표",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172607/view",
+   "d": "2026-12-31",
+   "pin": false,
+   "seen": "2026-12-31",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "산업통상부, 2026년을 빛낸 우수성과 적극 보상",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172606/view",
+   "d": "2026-12-31",
+   "pin": false,
+   "seen": "2026-12-31",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
    "t": "전 산업단지의 M.AX 확산을 위해정부·기관·대학이 함께 뛴다",
    "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172605/view",
    "d": "2026-12-30",
@@ -567,33 +594,6 @@
    "d": "2026-12-30",
    "pin": false,
    "seen": "2026-12-30",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "직류전력 활용 건물, 지속가능항공유 원재료 수입요건 간소화 등 규제샌드박스 승인",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172597/view",
-   "d": "2026-12-30",
-   "pin": false,
-   "seen": "2026-12-30",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "자원 공급망 전반으로 민관합동 위기 대응체계 강화",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172596/view",
-   "d": "2026-12-29",
-   "pin": false,
-   "seen": "2026-12-29",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "중견기업의 글로벌 도약 이끌 10대 초격차 기술 확정",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172595/view",
-   "d": "2026-12-29",
-   "pin": false,
-   "seen": "2026-12-29",
    "src": "motir",
    "g": "gov"
   }
