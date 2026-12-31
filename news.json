@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-31T14:42+09:00",
+ "updated": "2027-01-01T08:25+09:00",
  "sources": {
   "iris": {
    "name": "IRIS 사업공고",
    "group": "iris",
    "home": "https://www.iris.go.kr/contents/retrieveBsnsAncmBtinSituListView.do",
-   "at": "2026-12-31T14:42+09:00",
+   "at": "2027-01-01T08:25+09:00",
    "ok": true,
    "count": 24,
    "note": ""
@@ -14,7 +14,7 @@
    "name": "과기정통부",
    "group": "gov",
    "home": "https://www.msit.go.kr/bbs/list.do?sCode=user&mPid=208&mId=307",
-   "at": "2026-12-31T14:42+09:00",
+   "at": "2027-01-01T08:25+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -23,7 +23,7 @@
    "name": "교육부",
    "group": "gov",
    "home": "https://www.moe.go.kr/boardCnts/listRenew.do?boardID=294&m=020402&s=moe",
-   "at": "2026-12-31T14:42+09:00",
+   "at": "2027-01-01T08:25+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -32,7 +32,7 @@
    "name": "산업통상부",
    "group": "gov",
    "home": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c",
-   "at": "2026-12-31T14:42+09:00",
+   "at": "2027-01-01T08:25+09:00",
    "ok": true,
    "count": 10,
    "note": ""
@@ -328,6 +328,15 @@
    "g": "iris"
   },
   {
+   "t": "첨단 GPU 약 3천장, 산·학·연 과제 공모 개시",
+   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188180",
+   "d": "2026-12-31",
+   "pin": false,
+   "seen": "2027-01-01",
+   "src": "msit",
+   "g": "gov"
+  },
+  {
    "t": "[동정] 과기정통부, 어르신 대상 ‘모두의 AI’ 교육 현장 참관",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188179",
    "d": "2026-12-31",
@@ -402,15 +411,6 @@
   {
    "t": "과기정통부, ’26년 하반기 생활제품‧환경 전자파 측정결과 공개",
    "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188169",
-   "d": "2026-12-31",
-   "pin": false,
-   "seen": "2026-12-30",
-   "src": "msit",
-   "g": "gov"
-  },
-  {
-   "t": "공공분야 AI에이전트 전화상담 「긴급 가이드라인」 마련",
-   "u": "https://www.msit.go.kr/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=3188168",
    "d": "2026-12-31",
    "pin": false,
    "seen": "2026-12-30",
@@ -508,6 +508,24 @@
    "g": "gov"
   },
   {
+   "t": "(참고자료)휘발유 최고가격, 2027년 1월 1일부로 해제",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172610/view",
+   "d": "2027-01-01",
+   "pin": false,
+   "seen": "2027-01-01",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
+   "t": "산업부 장관, 알래스카 신임 주지사와 한-알래스카 협력방안 논의",
+   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172609/view",
+   "d": "2026-12-31",
+   "pin": false,
+   "seen": "2027-01-01",
+   "src": "motir",
+   "g": "gov"
+  },
+  {
    "t": "외국투자가를 위한 ‘한국 데이터센터 투자 가이드북’ 발간",
    "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172608/view",
    "d": "2026-12-31",
@@ -573,24 +591,6 @@
   {
    "t": "'26년 11월 주요 유통업체 매출 동향",
    "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172601/view",
-   "d": "2026-12-30",
-   "pin": false,
-   "seen": "2026-12-30",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "K-스틸 도약을 위한 첫 청사진 나온다",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172599/view",
-   "d": "2026-12-30",
-   "pin": false,
-   "seen": "2026-12-30",
-   "src": "motir",
-   "g": "gov"
-  },
-  {
-   "t": "로봇·반도체 등 28개 기업 사업재편 승인",
-   "u": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172598/view",
    "d": "2026-12-30",
    "pin": false,
    "seen": "2026-12-30",
